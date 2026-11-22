@@ -1,0 +1,12 @@
+project:
+  type: default
+  output-dir: _output
+
+lang: cs
+author: Ing. Jaroslav Sýkora
+
+format:
+  pptx:
+    reference-doc: templates/zcu-reference.pptx
+    slide-level: 2
+    incremental: false

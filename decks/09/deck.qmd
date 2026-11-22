@@ -1,0 +1,12 @@
+---
+title: "Podniková energetika a Energetika 4.0"
+subtitle: "Člověk a energie — 9. cvičení"
+date: 2026-11-24
+output-file: 9cviceni-CE-Sýkora-2026
+---
+
+# Podniková energetika
+
+## Placeholder
+
+- Stub so the build can be tested. Content comes from Richter's `ce_cv9_podklady.docx` and `ce_cv9_prezentace.pptx`.
