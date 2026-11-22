@@ -1,0 +1,258 @@
+---
+title: "KKE/CE – Člověk a Energie"
+subtitle: |
+  ZS 2026/2027\
+  2. cvičení
+output-file: 2cviceni-CE-Sýkora-2026
+---
+
+<!--
+Převedeno z 2cviceni-CE-Sýkora-2026.pptx (ruční verze na NASu).
+Obrázky sNN = snímek NN původní prezentace. Rovnice (v originále OMML) přepsány
+jako text, protože LibreOffice je v PDF z pandocu nevykreslí.
+-->
+
+## Plán cvičení – termodynamika
+
+- Opakování
+- Termika a molekulová fyzika
+- Ideální plyn
+- Zákony ideálního plynu (izoděje, Daltonův zákon)
+- Stavová rovnice, látkové množství, plynová konstanta
+- 1\. věta termodynamiky
+- Adiabatický děj
+- Tepelná kapacita (Mayerův vztah, Poissonova konstanta)
+- Tepelný stroj (úvod ke 3. cvičení)
+- Příklady 1–3
+
+::: notes
+Termika a molekulová fyzika se zabývá studiem vlastností látek a jejich změn souvisejících s teplotou. Pro popis stavů těles a látek (ve formě tuhé látky, kapalné, plynné a ve formě plazmy) a termodynamických dějů v termice slouží molekulová (molekulární) fyzika. Molekulová fyzika využívá nástroje teorie matematické pravděpodobnosti a statistiky, protože se často zabývá obrovským množstvím částic látky.
+
+Základem molekulové fyziky je kinetická teorie látek. Molekulová fyzika se snaží najít vztahy mezi makroskopickým chováním látky na základě vzájemného působení a pohybu velkého množství částic, ze kterých se látky skládají.
+:::
+
+## Opakování
+
+- **Tepelná energie** – je dána kinetickou energií chaotického pohybu mikročástic hmotnosti, tj. částic atomů samotných a molekul,
+- **Teplo** – je to přenášená tepelná energie – mírou je tepelný tok [W/m^2^]. Lidské smysly vnímají právě tepelný tok nikoli teplotu.
+- **Práce** – práce plynu (soustavy) souvisí se změnou objemu a ten je vyvolán tlakem, který vyvolá sílu F posouvající pohyblivý píst.
+- **Stavové veličiny** – popisuje stav termodynamického systému. Stavová veličina tedy závisí pouze na počátečním a konečném stavu, ale nikoliv na způsobu, jakým se systém dostal z počátečního stavu do stavu konečného.
+
+::: notes
+Tepelná energie je dána kinetickou energií chaotického pohybu mikročástic hmotnosti, tj. částic atomů samotných a molekul, které konají nějaký pohyb, který si dneska ukážeme. Neuspořádanost zařazuje tepelnou energii na nejnižší stupeň hierarchie energií, protože ostatní energie jsou uspořádanější. Uspořádanost se snadno mění na neuspořádanost a tedy všechny energie se lehce, často samovolně mění na tepelnou energii. Naopak přeměna tepelné energie na ostatní druhy probíhá obtížně a vyžaduje speciální zařízení. Tepelná energie vypovídá o momentálním stavu látky, je to tedy stavová veličina. Mírou tepelné energie je teplota.
+
+Je známý pokus: připraví se 3 lázně různě teplé, člověk dá levou ruku do nejstudenější, pravou do nejteplejší. Potom vloží obě ruce do středně teplé, ta se podle levé ruky zdá teplejší než podle pravé, protože tepelný tok z lázně do ní zatím co u vyhřáté pravé ruky jde naopak do lázně. Samozřejmě, že takový pocit korigujeme zkušeností a rozumem
+
+Množství tepla, které musíme ohřívané (ochlazované) látce dodat (odebrat), závisí na její hmotnosti, jejím měrném teplu, rozdílu teplot, o který ji chceme ohřát (ochladit) a způsobu přivádění (odvádění) tepla.
+
+Stavová veličina neboli veličina kvality je veličina, která popisuje stav termodynamického systému. Stavové veličiny se dělí na vnější (extenzivní) a vnitřní (intenzivní). Vnější veličiny závisí na velikosti termodynamického systému, vnitřní veličiny jsou na velikosti termodynamického systému nezávislé.
+
+Mezi stavové veličiny vnější patří objem, hmotnost, látkové množství, vnitřní energie, entalpie, počet částic, entropie
+
+Mezi stavové veličiny vnitřní patří tlak, teplota, hustota
+:::
+
+## Termika - dělení
+
+- **Termometrie** – Zabývá se měřením teploty a používanými měřícími metodami.
+- **Kalorimetrie** – Zabývá se určováním tepelného obsahu (tepla) látek z makroskopického hlediska.
+- **Kinetická teorie látek** – Zabývá se vztahem mezi strukturou látky na molekulární úrovni a jejím tepelným chováním.
+- **Termodynamika** – Zabývá se zákony, kterým podléhá přeměna tepelné energie v jiné druhy energie (a naopak).
+- **Šíření tepla (termokinetika)** – Zabývá se způsoby, kterými se teplo šíří prostředím.
+
+::: notes
+Dotykové měření teploty: elektrické (odporové kovové, odporové polovodičové, termoelektrické) – pracují na principu změny elektrického odporu nebo Peltier-Seebeckovo jevu.
+
+dilatační (kapalinové, plynové, bimetalové, kovové) – pracují většinou na principu délkové nebo objemové roztažnosti látek vlivem změny teploty.
+
+Bezdotykové měření teploty: pyrometry radiační a spektrální – pracují na principu změny tepelného záření povrchu tělesa
+
+Kalorimetrie – používá se kalorimetr umožňující pokusně provádět tepelnou výměnu mezi tělesy a měřit potřebné tepelné veličiny (přenesené množství tepla a teplota).
+
+Způsoby sdílení tepla – vedení (kondukce), proudění (konvekce), sálání (radiace)
+:::
+
+## Molekulový pohyb
+
+- Molekulový pohyb základních stavebních částic dané látky (molekuly, atomy) má souvislost s makroskopickým stavem látky, který je vnímán jako tepelný, jelikož je vyjadřován teplotou. Pohyb částic je tedy ovlivněn teplotou, a proto se označuje jako tepelný (termický) pohyb.
+- 3 druhy molekulového pohybu:
+  - **translační (posuvný)**
+  - **rotační (otáčivý)**
+  - **vibrační (kmitavý)**
+
+## Ideální plyn
+
+- Ideální plyn je soubor velkého množství zanedbatelně malých částic – molekul, které jsou v neustálém pohybu a vzájemně spolu neinteragují, až na nepatrné okamžiky dokonale pružných srážek.
+- Z této definice plyne, že díky limitně nulové velikosti molekul (v podstatě hmotné body), platí stavová rovnice v celém (nekonečném) rozsahu stavových veličin, **tedy že ideální plyn nezkapalní**.
+- Díky nulové vzájemné silové interakci molekul je potom také **nulová potenciální energie každé molekuly**. Z toho dále plyne, že celková mechanická energie (každé) molekuly je tedy tvořena pouze její energií kinetickou, a že **vnitřní energie plynu** jako součet všech energií všech jeho molekul je pak dána **celkovou kinetickou energií** těchto molekul.
+
+::: notes
+Plyn = soustava velkého počtu nepatrných hmotných částic – molekul, které jsou v neustálém pohybu (tzv. neuspořádaný pohyb), a pomocí mechanických vlastností těchto částic (jejich hmotnosti, rychlosti, hybnosti, mechanické energie) vysvětluje termodynamické veličiny plynu (tlak a teplotu plynu, jeho vnitřní energii, a také pojem tepelné energie). Základní a zároveň nejjednodušší je aplikace kinetické teorie na tzv. ideální plyn.
+
+Vnitřní energie - extenzivní veličina představující v makroskopickém popisu souhrn energií všech částic, z nichž se těleso skládá. Jde především o jejich kinetickou a potenciální energii, ale může jít také o elektrickou či chemickou energii, apod.
+
+kinetická energie plynu je přímo úměrná termodynamické teplotě
+:::
+
+## Zákony ideálního plynu
+
+![](img/s07-1.png)
+
+::: notes
+Zákonitosti chování plynů se zkoumají už od konce 17. století, avšak jejich úplná platnost byla určena až díky kinetické teorii plynů – tedy díky definici ideálního plynného tělesa, protože tyto zákony platí pouze pro ideální plyn. Jedná se studium vzájemných závislostí základních stavových parametrů plynu – objemu, tlaku a teploty.
+:::
+
+## Zákony ideálního plynu – izoděje
+
+- **Boyleův–Mariottův zákon** (T = konst. → izotermický děj):  p~1~·V~1~ = p~0~·V~0~  ⇒  p·V = konst.
+  - ideální plyn je dokonale stlačitelný a nezkapalní; reálný plyn při nízkých teplotách či vysokých tlacích zkapalní
+  - stlačitelnost:  V = V~0~·(1 − ε·p),  ε … izotermický součinitel objemové stlačitelnosti [Pa^−1^]
+- **Gay-Lussacův zákon** (p = konst. → izobarický děj):  V = V~0~·(1 + γ·t)  ⇒  V / T = konst.
+  - γ … izobarický součinitel objemové roztažnosti, pro ideální plyn γ = 1/273,15 °C^−1^
+- **Charlesův zákon** (V = konst. → izochorický děj):  p = p~0~·(1 + β·t)  ⇒  p / T = konst.
+  - β … izochorický součinitel tlakové rozpínavosti, β = γ = 1/273,15 °C^−1^
+- Výraz 273,15 + t má význam absolutní (termodynamické) teploty T [K].
+
+## Izokřivky
+
+![](img/s09.png)
+
+## Zákony ideálního plynu
+
+**Daltonův zákon**
+
+- K zákonům ideální plynu se řadí také Daltonův zákon parciálních tlaků pro směs chemicky netečných plynů. Výsledný (celkový, totální) tlak plynu tvořeného směsí několika vzájemně nereagujících plynných složek je roven součtu všech parciálních (částečných) tlaků jednotlivých složek. Matematický zápis:
+
+**p = p~1~ + p~2~ + ⋯ = Σ p~i~**
+
+::: notes
+Kde p je celkový (totální) tlak plynu ve směsi a p~i~ jsou parciální (částečné) tlaky jednotlivých složek směsi. Přitom parciální tlak složky směsi je definován jako tlak, který by se ve stejném objemu (a za stejné teploty) vytvořil tehdy, když by tento objem zaujala pouze daná složka.
+:::
+
+## Stavová rovnice
+
+![](img/s11-2.png)
+
+## Látkové množství a plynová konstanta
+
+- **Látkové množství** n [mol] – 1 mol obsahuje tolik částic, kolik je atomů ve 12 g izotopu ^12^C
+  - Avogadrova konstanta N~A~ = 6,022·10^23^ mol^−1^
+  - n = N / N~A~ = m / M~mol~ = V~0~ / V~mol~   (M~mol~ … molární hmotnost [g/mol])
+- **Molární objem** za normálních podmínek (p~0~ = 101 325 Pa, T~0~ = 273,15 K): V~mol~ = 22,414 l/mol
+  - Avogadrův zákon: stejné objemy všech plynů obsahují za stejného tlaku a teploty stejný počet molekul
+- **Molární plynová konstanta:**  R = p~0~·V~mol~ / T~0~ = 1,01325·10^5^ · 22,414·10^−3^ / 273,15 ≈ 8,314 J·K^−1^·mol^−1^
+- **Boltzmannova konstanta:**  k = R / N~A~ ≈ 1,38·10^−23^ J·K^−1^
+
+## Stavová rovnice
+
+- Stavová rovnice ve tvaru popisujícím přechod ze stavu 1 (p~1~, V~1~, T~1~) do stavu 2 (p~2~, V~2~, T~2~):\
+  **p~1~·V~1~ / T~1~ = p~2~·V~2~ / T~2~**
+- Tvar pro n látkové množství (platný pro všechny 4 stavové veličiny ):\
+  **p·V / T = n·R  ⇒  p·V = n·R·T**
+- Stavová rovnice pro počet částic:\
+  **p·V = n·R·T  ⇒  p·V = (N / N~A~)·R·T  ⇒  p·V = N·k·T**
+- Nejjednodušší tvar (objemová koncentrace):\
+  **p = ν·k·T**
+
+## 1. věta termodynamiky
+
+- Vztah mezi předaným teplem, vykonanou/dodanou prací a vnitřní energií.
+- Dodané teplo Q zvyšuje vnitřní energii plynu (soustavy) o stejnou hodnotu a naopak práce plynu vykonaná A vnitřní energii o stejnou hodnotu snižuje. **1. věta termodynamická tak vlastně představuje zákon zachování energie termodynamické soustavy (plynu)!**
+- **Zobecnění: Termodynamická soustava může konat mechanickou práci pouze přeměnou z jiných forem energie => není možné sestrojit perpetuum mobile 1. druhu, tedy stroj, který by konal práci, aniž by spotřebovával ekvivalentní množství jiné energie !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!**
+
+::: notes
+Již víme, že látka při vyšší teplotě obsahuje částice (atomy, molekuly) pohybující se většími rychlostmi (tj. látka má větší vnitřní energii) než látka o nižší teplotě, v níž se částice pohybují pomaleji, tj. látka má nižší vnitřní energii. Z toho plyne, že dodáme-li/odebereme-li plynu (termodynamické soustavě) určité množství tepla, zvýší/sníží se jeho vnitřní energie o stejnou hodnotu. Z definice práce navíc víme, že s dodáním určitého množství tepla termodynamické soustavě částice plynu narážejí na pohyblivou stěnu nádoby (tj. plyn působí tlakem) a předávají ji část své kinetické energie (plyn koná práci), čímž se částice plynu zpomalují, tj. klesá vnitřní energie plynu o stejnou hodnotu. Naopak při dodávání práce (stlačování plynu) se částice plynu urychlí, tj. zvýší se vnitřní energie plynu o stejnou hodnotu.
+:::
+
+## 1. věta termodynamiky – další zápisy
+
+- Diferenciální tvar:  dU = dQ − dA
+- Integrální tvar (přechod ze stavu 1 do stavu 2):  ΔU = Q − A
+- Z pohledu okolí (−A = práce vykonaná okolím):  ΔU = Q + (−A)
+- Dodané teplo se spotřebuje na zvýšení vnitřní energie a na práci soustavy:  Q = ΔU + A
+- Soustava koná práci přeměnou dodaného tepla nebo na úkor své vnitřní energie (technicky nejvýznamnější zápis):  A = Q − ΔU
+- ⇒ **nelze sestrojit perpetuum mobile 1. druhu**
+
+## Adiabatický děj
+
+:::: {.columns}
+::: {.column}
+- Jedná se o **tepelně izolovaný** termodynamický systém, tj. plyn si nevyměňuje teplo se svým okolím (nebo děj probíhá natolik rychle, že si plyn a okolí nestačí teplo vyměňovat). => systém koná práci na úkor své vnitřní energie (například parní turbína).
+- **Poissonova rovnice adiabatického děje**:\
+  **p~1~·V~1~^κ^ = p~2~·V~2~^κ^**
+
+Adiabata je strmější, tj. klesá rychleji než izoterma, protože platí: κ = c~p~ / c~V~ ∧ c~p~ > c~V~ ⇒ κ > 1
+:::
+::: {.column}
+![](img/s16-2.png)
+:::
+::::
+
+::: notes
+Již víme, že látka při vyšší teplotě obsahuje částice (atomy, molekuly) pohybující se většími rychlostmi (tj. látka má větší vnitřní energii) než látka o nižší teplotě, v níž se částice pohybují pomaleji, tj. látka má nižší vnitřní energii. Z toho plyne, že dodáme-li/odebereme-li plynu (termodynamické soustavě) určité množství tepla, zvýší/sníží se jeho vnitřní energie o stejnou hodnotu. Z definice práce navíc víme, že s dodáním určitého množství tepla termodynamické soustavě částice plynu narážejí na pohyblivou stěnu nádoby (tj. plyn působí tlakem) a předávají ji část své kinetické energie (plyn koná práci), čímž se částice plynu zpomalují, tj. klesá vnitřní energie plynu o stejnou hodnotu. Naopak při dodávání práce (stlačování plynu) se částice plynu urychlí, tj. zvýší se vnitřní energie plynu o stejnou hodnotu.
+:::
+
+## Tepelná kapacita
+
+- Tepelná kapacita je množství tepla potřebného k ohřátí 1 kilogramu látky o 1 teplotní stupeň.
+  - Měrná tepelná kapacita jednotkové hmotnosti látky (v SI 1 kg). Bývá označováno malým „c“.
+  - Molární tepelná kapacita jednotkového látkového množství (v SI 1 mol). Označováno velkým „C“.
+- U plynů se rozlišuje tepelná kapacita definovaná při stálém tlaku, která se označuje c~p~ (C~p~) a tepelná kapacita při stálém objemu, která se označuje c~V~ (C~V~).
+
+::: notes
+Tepelná kapacita (ve starší literatuře též měrné teplo nebo specifické teplo) je množství tepla potřebného k ohřátí 1 kilogramu látky o 1 teplotní stupeň (1 kelvin nebo 1 stupeň Celsia). Měrná tepelná kapacita je mírně teplotně závislá, proto je nutné u přesnějších hodnot uvádět, k jaké teplotě látky se vztahuje.
+:::
+
+## Tepelná kapacita – Poissonova konstanta + Mayerův vztah
+
+Vztah mezi těmito tepelnými kapacitami (při konstantním tlaku a objemu) udává Poissonova konstanta a Mayerův vztah.
+
+![](img/s18-2.png)
+
+## Tepelný stroj
+
+- Zařízení, které přeměňuje dodávanou tepelnou energii (teplo) na mechanickou práci.
+- Pracuje periodicky (cyklicky) – využívá uzavřený (kruhový) termodynamický cyklus.
+- Pro uzavřený cyklus by z 1. věty termodynamiky platilo A = Q, tj. 100% účinnost…
+- …v praxi (parní stroje) je však tepelná účinnost mnohem menší.
+- Vysvětlení dává **2. věta termodynamiky** – doplňuje 1. větu o podmínky, které musí termodynamické procesy splňovat.
+- Tepelný stroj a 2. věta termodynamiky → **téma 3. cvičení**
+
+## Příklad 1
+
+**Zadání:** Zjistěte, kolik molekul obsahuje 1 cm^3^ libovolného plynu za normálních podmínek.
+
+**Nápověda:** molární objem V~mol~ = 22,414 l/mol, Avogadrova konstanta N~A~
+
+**Výsledek:** N ≈ 2,7·10^19^ molekul
+
+## Příklad 2
+
+**Zadání:** V nádobě s vnitřním objemem 8,3 m^3^ je vodík H~2~ s hmotností 200 g a teplotou 27 °C. Určete jeho tlak.
+
+**Nápověda:** M~mol~(H~2~) = 2 g/mol, stavová rovnice p·V = n·R·T, teplotu převést na K
+
+**Výsledek:** p ≈ 30 kPa
+
+## Příklad 3
+
+**Zadání:** Pára je napuštěna do válce parního stroje při stálém tlaku 3 MPa. Zdvih pístu je 0,3 m a příslušná změna objemu je 9·10^−3^ m^3^. Jakou práci vykoná pára při jednom zdvihu? Jakou tlakovou silou působí pára na píst?
+
+**Nápověda:** A = p·ΔV, plocha pístu S = ΔV / zdvih, F = p·S
+
+**Výsledek:** A = 27 kJ, F = 90 kN
+
+## Cvičný test
+
+- Nakreslete do p-V diagramu izotermu.
+- Co je absolutní tlak?
+- Vyjádřete min. 3 odvozené jednotky pomocí základních jednotek SI.
+- Uveďte vztah pro výpočet práce plynu při stálém tlaku.
+- Napište Daltonův zákon.
+
+## Děkuji za pozornost
+
+**Why don't perpetual motion machines ever work?** (TED-Ed, YouTube)\
+<https://www.youtube.com/watch?v=A-QgGXbDyR0>
+
+![](img/s24.png)

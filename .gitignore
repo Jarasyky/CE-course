@@ -1,4 +1,6 @@
 _output/
 .quarto/
-templates/zcu-reference.pptx
 *_files/
+
+/.quarto/
+**/*.quarto_ipynb

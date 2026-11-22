@@ -1,0 +1,400 @@
+---
+title: "KKE/CE – Člověk a Energie"
+subtitle: |
+  ZS 2026/2027\
+  4. cvičení
+output-file: 4cviceni-CE-Sýkora-2026
+---
+
+<!--
+Převedeno z 4cviceni-CE-Sýkora-2026.pptx (ruční verze na NASu).
+Obrázky sNN = snímek NN původní prezentace; víc obrázků z jednoho snímku je složeno do jednoho.
+-->
+
+## Plán cvičení – mechanika tekutin
+
+- Opakování
+- Statika
+  - Archimédův zákon, Pascalův zákon
+  - hydrostatický tlak (Eulerova rovnice), tlak v kapalině
+- Dynamika
+  - proudění, rovnice kontinuity, Bernoulliho rovnice
+  - charakter proudění, obtékání těles
+- Reálné tekutiny – voda a vodní pára
+- Příklady 1–3
+
+## Opakování
+
+- Tlak: **p = F / S** – síla působící kolmo na jednotku plochy.
+- Ideální plyn – dokonale stlačitelný, nevazký.
+- Izo-křivky v p-V a T-s diagramu.
+- pVT diagram.
+
+**p = F / S**\
+[p] = Pa = N·m^−2^\
+1 bar = 10^5^ Pa
+
+## Mechanika tekutin
+
+- Používá **model kontinua** – neuvažuje se částicový charakter, předpokládá se spojité prostředí.
+
+**Statika**\
+Tekutina je v relativním klidu (žádné změny v čase).
+
+**Dynamika**\
+Tekutina je v relativním pohybu (dějí se změny v čase).
+
+**Dynamika plynů**\
+Úzká souvislost s termodynamikou a stavovou rovnicí.
+
+## Řešení úloh
+
+**Fyzikální modelování** – experimenty + teorie fyzikální podobnosti (kritéria: Machovo a Reynoldsovo číslo).
+
+**Matematické modelování** – analytické metody (statika) + CFD – numerické řešení, náročné na výpočetní výkon; výsledek je nutné ověřit experimentem.
+
+![](img/s05.png)
+
+## Tekutina
+
+:::: {.columns}
+::: {.column}
+Částice se vzájemně snadno přemisťují.
+
+**Kapaliny**
+
+- stálý objem (při n. p.) + kapilární vlastnosti
+- ideální kapalina ⇒ dokonale nestlačitelná + nevazká
+
+**Plyny**
+
+- žádný vlastní tvar ani objem
+- ideální plyn ⇒ dokonale stlačitelný + nevazký
+:::
+::: {.column}
+![](img/s06-2.png)
+:::
+::::
+
+## Archimédův zákon (statika)
+
+:::: {.columns}
+::: {.column}
+Těleso ponořené do tekutiny v klidu je nadlehčováno silou rovnou **tíze tekutiny** stejného objemu, jako je ponořená část tělesa.
+
+F~G~ = m·g = V·ρ~t~·g\
+F~VZ~ = V·ρ~k~·g\
+F = F~G~ − F~VZ~ = V·g·(ρ~t~ − ρ~k~)
+
+**ρ~t~ > ρ~k~** – výslednice směřuje dolů, těleso klesá.\
+**ρ~t~ = ρ~k~** – rovnováha sil, těleso se vznáší.\
+**ρ~t~ < ρ~k~** – výslednice směřuje vzhůru, těleso stoupá a plave (část se vynoří).
+:::
+::: {.column}
+![](img/s07-2.png)
+:::
+::::
+
+## Pascalův zákon (statika)
+
+:::: {.columns}
+::: {.column}
+- Tlak vyvolaný vnější silou na kapalinu v uzavřené nádobě se šíří **všemi směry rovnoměrně** a je v každém místě kapaliny stejný.
+- Tlak se nikde neztrácí (u ideální kapaliny platí zcela přesně).
+- Využití: **hydraulický lis**.
+
+**p = F~1~ / S~1~ = F~2~ / S~2~ ⇒ F~2~ = F~1~·S~2~ / S~1~**
+
+Je-li plocha S~2~ desetkrát větší než S~1~, působí na ni desetkrát větší síla.
+:::
+::: {.column}
+![](img/s08-2.png)
+:::
+::::
+
+## Eulerova rovnice statiky – hydrostatický tlak
+
+:::: {.columns}
+::: {.column}
+- Hydrostatický tlak ve stejnorodé kapalině je ve stejné hloubce všude stejný – závisí jen na **hustotě** a **hloubce** (ne na tvaru nádoby).
+
+**p~h~ = ρ·g·h**
+
+h [m] … výška (hloubka) sloupce kapaliny, ρ [kg·m^−3^] … hustota, g [m·s^−2^] … tíhové zrychlení
+:::
+::: {.column}
+![](img/s09.png)
+:::
+::::
+
+## Tlak v kapalině (statika)
+
+:::: {.columns}
+::: {.column}
+- **Statický tlak** = celkový účinek vnějších sil (vnější tlak p~v~) a vlastní tíhy kapaliny (hydrostatický tlak p~h~).
+- Volná hladina: p~v~ = atmosférický tlak p~b~; napjatá hladina: p~v~ ≠ p~b~.
+
+**p~s~ = p~v~ + p~h~ = p~v~ + ρ·g·h**
+
+Když se to nepovede: <https://m.youtube.com/watch?v=lU04l5c2Bfk>
+:::
+::: {.column}
+![](img/s10-2.png)
+:::
+::::
+
+## Dynamika tekutin
+
+:::: {.columns}
+::: {.column}
+**Podle ustálenosti**
+
+- **ustálená** (stacionární) – nemění se s časem, ale může v místě
+- **neustálená** (nestacionární) – mění se v čase i v místě
+
+**Podle stlačitelnosti**
+
+- **nestlačitelná** – kapaliny při běžných stlačeních, plyny (Ma < 0,2)
+- **stlačitelná** – kapaliny při velkých tlacích, plyny při rychlostech zvuku a vyšších (Ma ≫ 1)
+
+Ma = v / c  (rychlost proudění / rychlost zvuku)
+:::
+::: {.column}
+![](img/s11.png)
+:::
+::::
+
+## Vazkost – odolnost vůči tečení
+
+:::: {.columns}
+::: {.column}
+- Vnitřním třením se kinetická energie molekul proudící tekutiny přeměňuje na **teplo**.
+- Vnitřní tření vyvolává **tečné napětí τ** – je vyšší tam, kde je větší rozdíl rychlostí myšlených vrstev, a závisí na **dynamické vazkosti μ**.
+- Vazkost plynu s teplotou **roste**, vazkost kapaliny **klesá**.
+
+**τ = μ · dv / dy**\
+kinematická vazkost **ν = μ / ρ**
+:::
+::: {.column}
+![](img/s12.png)
+:::
+::::
+
+## Vazkost – podmínka ulpívání (no-slip)
+
+:::: {.columns}
+::: {.column}
+![](img/s13-2.png)
+:::
+::: {.column}
+- Díky vazkosti platí **no-slip condition** – ulpívání na stěně.
+- Na obtékané stěně (y = 0) má proudící tekutina vždy **nulovou rychlost**.
+- Směrem od stěny rychlost narůstá – vzniká **rychlostní profil**.
+
+<https://www.youtube.com/watch?v=cUTkqZeiMow>
+:::
+::::
+
+## Průtočné množství
+
+:::: {.columns}
+::: {.column}
+- Pro ustálené proudění je objemový a hmotnostní průtok:
+
+Q~V~ = V / t = S·v\
+Q~m~ = m / t = Q~V~·ρ = S·v·ρ
+
+Q~V~ [m^3^·s^−1^] objemový průtok, Q~m~ [kg·s^−1^] hmotnostní průtok, S [m^2^] průtočný průřez, v [m·s^−1^] střední rychlost, ρ [kg·m^−3^] hustota
+
+**Vizualizace proudění**\
+**Proudnice** – v každém bodě tečná ke směru rychlosti; v ustáleném proudění splývá s dráhou částice. Svazek proudnic tvoří **proudovou trubici**, kterou částice neopouští.
+:::
+::: {.column}
+![](img/s14-2.png)
+:::
+::::
+
+## Rovnice kontinuity
+
+:::: {.columns}
+::: {.column}
+- Zákon zachování hmotnosti: hmota vstupující = hmota vystupující.
+
+**ρ~1~·S~1~·v~1~ = ρ~2~·S~2~·v~2~ = ρ·S·v = konst.**\
+nestlačitelné proudění: S~1~·v~1~ = S~2~·v~2~
+
+- Průřezem S~1~ proteče stejné množství tekutiny jako průřezem S~2~, jen průřezem S~2~ proteče menší rychlostí.
+:::
+::: {.column}
+![](img/s15-2.png)
+:::
+::::
+
+## Bernoulliho rovnice
+
+- Pro ustálené proudění ideální tekutiny v 1-D:
+
+**p + ½·ρ·v² + ρ·g·h = konst.**
+
+**Tlaková energie** – statický tlak p
+
+**Kinetická energie** – dynamický tlak p~d~ = ½·ρ·v^2^
+
+**Polohová energie** – hydrostatický člen ρ·g·h
+
+- Zákon zachování mechanické energie. Roste-li rychlost, klesá statický tlak (využití např. při měření průtoku škrticími orgány).
+
+## Režimy proudění
+
+:::: {.columns}
+::: {.column}
+- Charakter proudění určuje **Reynoldsovo číslo** – poměr setrvačných a třecích sil:
+
+**Re = v·L / ν**   (v … rychlost, L … charakteristický rozměr, ν … kinematická vazkost)
+
+**Re < 2 000 – laminární:** vrstvy se nemíchají, převládají třecí síly
+
+**Re 2 000 – 20 000 – přechodová oblast:** kritické Re ≈ 2 300 (voda, vzduch)
+
+**Re > 10^5^ – turbulentní:** víry, promíchávání, převládají setrvačné síly
+:::
+::: {.column}
+![](img/s17.png)
+:::
+::::
+
+## Obtékání těles
+
+:::: {.columns}
+::: {.column}
+- Obtékané těleso má **třecí** a **tvarový odpor** – proudnice se odtrhávají od povrchu a vzniká **úplav**.
+- Ve **stagnačním bodě** je rychlost nulová – kinetická energie se mění na tlakovou: p~2~ = p~1~ + ½·ρ·v^2^.
+- Princip rychlostních sond: v = √(2·(p~2~ − p~1~) / ρ).
+
+p~2~ … celkový tlak (po směru proudění), p~1~ … statický tlak (kolmo na směr)
+:::
+::: {.column}
+![](img/s18-2.png)
+:::
+::::
+
+## Voda v energetice
+
+:::: {.columns}
+::: {.column}
+**Ideální plyn / kapalina**\
+neměnné vlastnosti, jednoduché zákony (pV/T = konst.)
+
+**Reálné tekutiny (voda – pára)**\
+klíčové pro parní turbíny a kotle; složitější chování kvůli fázovým přechodům
+
+řezy pVT plochy: p-V (vlevo) a p-T diagram vody (vpravo)
+:::
+::: {.column}
+![](img/s19.png)
+:::
+::::
+
+## p-V a T-s diagramy vody-páry
+
+:::: {.columns}
+::: {.column}
+![](img/s20.png)
+:::
+::: {.column}
+**Kritický bod**\
+**(Podchlazená) kapalina** – voda v kapalném skupenství\
+**Sytá kapalina** – voda na začátku varu\
+**Mokrá pára** – směs páry a vody (var)\
+**Sytá pára** – pára na konci varu (začátek kondenzace)\
+**(Přehřátá) pára** – voda v plynném skupenství
+
+vlevo p-V diagram, vpravo T-s diagram
+:::
+::::
+
+## Izo-křivky v reálné tekutině
+
+Při fázové přeměně se dodané teplo spotřebuje na **latentní teplo** – teplota ani tlak se nemění, proto jsou izotermy a izobary v oblasti mokré páry vodorovné.
+
+| Oblast | Izoterma (p-V diagram) | Izobara (T-s diagram) |
+|---|---|---|
+| Kapalina | – | vypadá podobně jako v ideálním plynu |
+| Pára | vypadá podobně jako v ideálním plynu | – |
+| Kritický bod | lze vidět malou deformaci | lze vidět malou deformaci |
+| Mokrá pára | deformace na izobaru | deformace na izotermu |
+
+## Co si zapamatovat
+
+**Statika**\
+Nehybnost tekutiny – hydrostatický tlak, Archimédův zákon, Pascalův zákon.
+
+**Dynamika**\
+Tekutina v pohybu – vazkost, průtok, Bernoulliho rovnice, laminární / turbulentní proudění.
+
+**Voda v energetice**\
+Fázové přechody – kapalina, mokrá pára, pára.
+
+## Příklad 1
+
+:::: {.columns}
+::: {.column}
+**Zadání:** Hydraulický lis má menší píst s kruhovou podstavou o poloměru 4 cm. Jaký průměr musí mít kruhová podstava většího pístu, abychom silou 80 N vyvolali tlakovou sílu 11 520 N?
+
+**Nápověda:** Pascalův zákon F~1~/S~1~ = F~2~/S~2~, S = π·r^2^.
+
+**Výsledek:** S~2~/S~1~ = 144 ⇒ r~2~ = 12·r~1~ = 48 cm ⇒ d~2~ = 96 cm.
+:::
+::: {.column}
+![](img/s23-2.png)
+:::
+::::
+
+## Příklad 2
+
+**Zadání:** V tlakové nádobě se nachází kapalina a nad kapalinou je vzduchový polštář o tlaku 0,025 MPa. Kapalina má hladinu dva metry ode dna nádoby a její hustota činí 1,2 kg/l. Vypočítejte: a) hydrostatický tlak vyvolaný kapalinou u dna, b) celkový (statický) tlak u dna, c) výšku vodního sloupce, který by vyvolal tlak vzduchového polštáře (tlaková výška), d) výšku vodního sloupce, který by vyvolal celkový tlak (statická výška).
+
+**Nápověda:** p~h~ = ρ·g·h;  p~s~ = p~v~ + p~h~;  h = p / (ρ~vody~·g);  g = 9,81 m·s^−2^, ρ~vody~ = 1 000 kg·m^−3^.
+
+**Výsledek:** a) p~h~ ≈ 23,5 kPa;  b) p~s~ ≈ 48,5 kPa;  c) h ≈ 2,55 m;  d) h ≈ 4,95 m. (S hustotou kapaliny 1 200 kg·m^−3^ by vyšlo 2,12 m a 4,12 m.)
+
+## Příklad 3
+
+:::: {.columns}
+::: {.column}
+**Zadání:** Určete vnější a statický tlak v kapalině v dané hladinové ploše tlakové nádoby. h~1~ = 1,2 m; h~2~ = 0,45 m; h~0~ = 0,3 m; ρ~1~ = 1 150 kg·m^−3^ (roztok); ρ~2~ = 13 600 kg·m^−3^ (Hg); atmosférický tlak p~b~ = 1,02 bar.
+
+**Nápověda:** rovnováha tlaků v srovnávací hladině: p~v~ + ρ~1~·g·h~1~ = p~b~ + ρ~2~·g·h~2~ + ρ~1~·g·h~0~.
+
+**Výsledek:** p~v~ ≈ 152 kPa;  p~s~ = p~v~ + ρ~1~·g·h~1~ ≈ 165 kPa.
+:::
+::: {.column}
+![](img/s25-2.png)
+:::
+::::
+
+## Příště
+
+- Test 2.
+
+![](img/s26.png)
+
+## Závěrem… zpětná vazba
+
+:::: {.columns}
+::: {.column}
+- Krátký anonymní formulář – zabere pár minut.
+- Pomůže nastavit další cvičení (tempo, příklady, exkurze).
+- Naskenujte QR kód.
+:::
+::: {.column}
+![](img/s27-2.png)
+:::
+::::
+
+## Děkuji za pozornost
+
+**How do airplanes actually fly? (TED-Ed, YouTube)**\
+<https://www.youtube.com/watch?v=p4VHMsIuPmk>
+
+![](img/s28.png)
