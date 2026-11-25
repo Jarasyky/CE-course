@@ -38,7 +38,7 @@ Navázání na 8. cvičení.
 
 ## Průmysl 4.0
 
-- Digitalizace a automatizace výroby; kyberneticko-fyzikální systémy.
+- 4\. průmyslová revoluce: digitalizace a automatizace výroby; kyberneticko-fyzikální systémy.
 - Propojení strojů, měření a řízení; změna pracovních činností a kvalifikace.
 
 ![](img/s02-1.png)
@@ -53,7 +53,7 @@ Jednotlivé celky, například výrobní linka nebo kompresorovna, mohou ve vyme
 
 **Přínosy:** úspora času a zdrojů, vyšší flexibilita firem; možnost omezit negativní vlivy.
 
-**Rizika a podmínky:** kybernetické útoky, zneužití dat; potřeba kvalitní sítě a hardwaru.
+**Rizika a nevýhody:** kybernetické útoky, zneužití dat; potřeba kvalitní sítě a hardwaru.
 
 | Prostředek | Využití |
 |---|---|
@@ -65,6 +65,19 @@ Jednotlivé celky, například výrobní linka nebo kompresorovna, mohou ve vyme
 Internet věcí propojuje samotná zařízení. Senzory a řídicí jednotky si předávají informace a umožňují sledování i ovládání na dálku. Internet služeb na těchto datech staví služby, například vzdálenou diagnostiku nebo analýzu provozu. Mohou využívat cloud, tedy vzdálené výpočetní prostředky a úložiště. Digitální ekonomika je širší pojem pro přesun činností a služeb do digitálního prostředí.
 
 Přínosem může být úspora času, nákladů a zdrojů i pružnější výroba. Výsledek ale závisí na kvalitě dat, spolehlivosti komunikace a vhodném řízení. Propojení zařízení současně vytváří požadavky na ochranu dat a zabezpečení proti kybernetickým útokům.
+:::
+
+## Energetika 4.0
+
+**Myšlenka Průmyslu 4.0 přenesená do energetiky**\
+Digitalizace, měření, komunikace a řízení propojují výrobu, sítě, akumulaci a spotřebu do jednoho koordinovaného systému.
+
+- Od centralizované k decentralizované výrobě: mnoho menších, často obnovitelných zdrojů blízko spotřeby.
+- Odběratel se z pasivního spotřebitele mění v aktivního účastníka – prosumer, akumulace, flexibilita.
+- Páteřní síť propojuje oblasti; chytré sítě koordinují zdroje a spotřebu.
+
+::: notes
+Energetika 4.0 přenáší principy Průmyslu 4.0 – propojení, měření a automatizované řízení – do výroby, přenosu a spotřeby energie. Soustava už není jen jednosměrný tok od velkých elektráren k odběratelům: přibývá menších zdrojů, akumulace a odběratelů, kteří sami vyrábějí nebo přizpůsobují spotřebu. Aby taková soustava fungovala spolehlivě, potřebuje informace o stavu výroby, spotřeby a sítě a možnost je koordinovaně řídit.
 :::
 
 ## Energetika 4.0 a chytré sítě
@@ -115,6 +128,18 @@ Vlevo na obrázku je výroba soustředěna do menšího počtu velkých elektrá
 Podnik s vlastní výrobou může být prosumerem, tedy výrobcem i spotřebitelem. Vyrobenou elektřinu využívá pro své stroje; při nedostatku odebírá ze sítě a případné přebytky může dodávat do sítě.
 
 Centralizovaná a decentralizovaná výroba v soustavě spolupracují. S větším počtem aktivních odběratelů se mění velikost i směr toků elektřiny, což zvyšuje požadavky na měření a koordinované řízení.
+:::
+
+## Role maloodběratele ve Smart Grids
+
+- **Aktivní spotřebitel** – díky průběhovému měření vidí svou spotřebu a může ji využívat účinněji.
+- **Výrobce (prosumer)** – vlastní fotovoltaika nebo jiný zdroj; přebytky dodává do sítě.
+- **Akumulace** – domácí baterie, elektromobil nebo zásobník tepla uchovají energii na později.
+- **Flexibilita** – přesouvá spotřebu podle ceny a potřeb sítě, např. ohřev vody nebo nabíjení auta.
+- **Součást virtuální elektrárny** – jeho řiditelná zařízení mohou být řízena společně s dalšími.
+
+::: notes
+Maloodběratel, tedy domácnost nebo malá firma, už nemusí být jen pasivním spotřebitelem. S průběhovým měřením a vhodnou smlouvou může reagovat na ceny, s vlastním zdrojem se stává prosumerem a s baterií nebo zásobníkem tepla může energii uchovat. Řiditelná zařízení mnoha maloodběratelů lze sdružit a řídit společně – navenek pak vystupují jako jeden celek, virtuální elektrárna.
 :::
 
 ## Chytré sítě v ČR – implementace
@@ -196,6 +221,17 @@ Při vysoké výrobě z OZE a nízké spotřebě může cena elektřiny výrazn�
 Záporná cena je signálem, že má ekonomický smysl omezit výrobu nebo zvýšit využitelný odběr. Zákazník ji ale pocítí pouze tehdy, pokud má průběhové měření a smlouvu promítající tržní ceny do plateb. U pevné ceny se okamžitě neprojeví. Ani záporná burzovní cena automaticky neznamená záporný účet: zákazník hradí také distribuci a další platby. Měření a řízení spotřeby umožňují na cenové signály reagovat.
 :::
 
+## Co s přebytkem energie?
+
+- **Uložit** – baterie, přečerpávací elektrárna, ohřev vody nebo zásobník tepla.
+- **Spotřebovat** – zvýšit nebo přesunout spotřebu do období přebytku: nabíjení, ohřev, chlazení do zásoby.
+- **Dodat jinam** – do sítě, do sousedních oblastí nebo do zahraničí, pokud je poptávka a přenosová kapacita.
+- **Omezit výrobu** – snížit výkon nebo odpojit část zdrojů, pokud přebytek nelze jinak využít.
+
+::: notes
+Chytré sítě umožňují o přebytku vědět včas a reagovat na něj. Nejvýhodnější je energii uložit nebo využít tam, kde vznikla – nabít baterie či elektromobily, ohřát vodu, předchladit zásobníky. Dodávka do sítě nebo vývoz jsou možné jen tehdy, když o elektřinu někdo stojí a sítě ji dokážou přenést. Až poslední možností je omezit výrobu, tedy energii nevyužít.
+:::
+
 ## Virtuální elektrárna
 
 **Společně řízený soubor**\
@@ -244,6 +280,19 @@ Odběrné místo musí splnit podmínky příslušné dvoutarifní distribuční
 Hlavní rozdíl je v rozsahu informací a řízení. HDO předává převážně jednosměrné povely skupinám přijímačů a nemá zpětnou informaci o skutečné spotřebě jednotlivých zařízení. Chytré sítě využívají měření a obousměrnou komunikaci k širší koordinaci zdrojů, spotřeby a akumulace, včetně reakce zákazníka na ceny.
 
 Ani chytrý elektroměr sám o sobě neznamená znalost spotřeby každého stroje: obvykle měří celé odběrné místo, jednotlivé spotřebiče vyžadují další měření. HDO může fungovat i na liberalizovaném trhu. U obou systémů je nutné řešit zabezpečení; nelze jednoduše tvrdit, že HDO nemá žádnou ochranu nebo že chytrá síť je nenapadnutelná.
+:::
+
+## Jak ušetřit energii se Smart Grids
+
+- **Měření a přehled** – průběhové měření ukáže, kde a kdy se energie spotřebovává, a odhalí zbytečný provoz.
+- **Automatické řízení** – vypínání zařízení mimo provoz, regulace topení, chlazení a osvětlení podle skutečné potřeby.
+- **Vlastní výroba blízko spotřeby** – elektřina putuje kratší cestou, ztráty v sítích jsou menší.
+- **Řízení sítě** – sledování toků a napětí pomáhá snížit ztráty v rozvodu.
+
+**Pozor: přesun spotřeby do levnějších hodin šetří náklady, energii ušetřit nemusí.**
+
+::: notes
+Smart Grids samy energii nešetří, poskytují ale informace a možnosti řízení, díky nimž lze úspor dosáhnout. Měření odhalí, kde energie odchází zbytečně; automatické řízení zajistí, že zařízení běží jen tehdy a s takovým výkonem, jak je třeba. Výroba blízko spotřeby a lepší řízení toků v síti snižují ztráty při přenosu. Odlišujme to od flexibility: přesun spotřeby do levnějších hodin sníží náklady nebo pomůže síti, celková spotřeba energie se ale nemusí změnit.
 :::
 
 ## Energetické hospodářství podniku
