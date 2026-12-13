@@ -43,25 +43,10 @@ Navázání na 11. cvičení. 980 kWh z 1 kWp odpovídá 980 hodinám na plný v
 
 ## Beaufortova stupnice
 
-:::: {.columns}
-::: {.column}
-![](img/beaufort.png)
-:::
-::: {.column}
-**Síla větru podle pozorovatelných účinků**\
-Stupně 0–12, na souši i na moři.
-
-**Francis Beaufort, 1805**\
-Původně podle toho, jaké plachty unese fregata.
-
-**Dnes** má každý stupeň přiřazenou rychlost větru.
-
-**Větrná elektrárna vyrábí při 4–25 m/s, tedy přibližně od 3. do 10. stupně.**
-:::
-::::
+![](img/beaufort.svg)
 
 ::: notes
-Beaufortova stupnice umožňuje odhadnout sílu větru bez přístrojů. Při bezvětří stoupá kouř svisle, při silném větru se pohybují silné větve, při bouřlivém se mohou lámat. Stupnici pro moře vytvořil v roce 1805 britský námořní důstojník Francis Beaufort. Přibližně od roku 1850 se stupně porovnávaly s rychlostí měřenou anemometry, v roce 1874 přibyly účinky na souši a v roce 1926 byly odpovídající rychlosti mezinárodně schváleny. Rozšíření o stupně 13–17 (1946) se v běžné praxi nepoužívá.
+Beaufortova stupnice umožňuje odhadnout sílu větru bez přístrojů, podle pozorovatelných účinků na souši i na moři. Větrná elektrárna vyrábí při 4–25 m/s, tedy přibližně od 3. do 10. stupně. Při bezvětří stoupá kouř svisle, při silném větru se pohybují silné větve, při bouřlivém se mohou lámat. Stupnici pro moře vytvořil v roce 1805 britský námořní důstojník Francis Beaufort, původně podle toho, jaké plachty unese fregata. Přibližně od roku 1850 se stupně porovnávaly s rychlostí měřenou anemometry, v roce 1874 přibyly účinky na souši a v roce 1926 byly odpovídající rychlosti mezinárodně schváleny. Rozšíření o stupně 13–17 (1946) se v běžné praxi nepoužívá.
 
 Otázka pro studenty: jaký stupeň je dnes venku?
 :::
@@ -195,9 +180,11 @@ Otázka: proč se elektrárna nenavrhuje na využití celého výkonu při 25 m/
 
 Pod profilem zpomalí → tlak stoupne. **Podtlak nahoře působí asi 2× víc než přetlak dole.**
 
-![](img/obtekani-tlaky.png)
+![](img/obtekani-tlaky.svg)
 
 ::: notes
+Obrázek je výpočet ideálního proudění bez tření (Žukovského profil, úhel náběhu 4°). Tlaky jsou vůči okolnímu vzduchu, délka šipky odpovídá velikosti. V tomto výpočtu dává horní strana asi 2,5× větší část vztlaku než spodní; poměr závisí na profilu a úhlu náběhu.
+
 Na horní straně profilu se proudnice zhušťují, rychlost roste a statický tlak klesá. Na spodní straně je to naopak. Rozdíl tlaků dává sílu, která letadlo drží ve vzduchu a u větrné elektrárny roztáčí rotor.
 
 Protože větší část síly vzniká na horní straně, záleží hlavně na její čistotě a hladkosti. Námraza, hmyz nebo eroze náběžné hrany proto výkon elektrárny zřetelně snižují.
@@ -207,7 +194,7 @@ Protože větší část síly vzniká na horní straně, záleží hlavně na j
 
 :::: {.columns}
 ::: {.column}
-![](img/sily-na-profil.png)
+![](img/sily-na-profil.svg)
 :::
 ::: {.column}
 **Vztlak** – kolmo na proud\
@@ -226,7 +213,7 @@ A = délka listu × tětiva b; α = úhel náběhu.
 ::::
 
 ::: notes
-Výslednou sílu rozkládáme na vztlak kolmý na směr nenarušeného proudu a odpor ve směru proudu. Součinitele cy a cx závisí na tvaru profilu a na úhlu náběhu α, který svírá tětiva profilu se směrem proudu; α₀ je úhel nulového vztlaku.
+Výslednou sílu rozkládáme na vztlak kolmý na směr nenarušeného proudu a odpor ve směru proudu. Součinitele cy a cx závisí na tvaru profilu a na úhlu náběhu α, který svírá tětiva profilu se směrem proudu. Odpor je na obrázku zvětšený: u dobrého profilu je vztlak i stokrát větší než odpor.
 
 Pozor na plochu A: zde je to plocha listu (délka krát tětiva), zatímco ve vzorci pro výkon je A plocha, kterou rotor opisuje.
 

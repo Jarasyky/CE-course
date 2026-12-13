@@ -63,11 +63,17 @@ APPROVED = [    # already in the decks for good; move entries here after approva
      "Data Eurostatu do roku 2025 (dřív do 2018). Grafy instalovaného výkonu vypadly, skoro se nemění; hodnoty jsou v poznámkách."),
     ("A28", 11, 8, "Potřeba tepla a solární zisk", "sezonni-bilance.png", "sezonni-bilance.svg",
      "Nový výpočet pro Plzeň s daty PVGIS. Nově je vidět letní přebytek, o kterém mluví snímek."),
+    ("A29", 12, 4, "Beaufortova stupnice", "beaufort.png", "beaufort.svg",
+     "Celý snímek, rychlosti jako graf s rozsahem větrné elektrárny. Meze i názvy stupňů podle dnešní stupnice. Vypadla výška vln, text vedle je v poznámkách."),
+    ("A31", 12, 11, "Obtékání profilu a tlaky", "obtekani-tlaky.png", "obtekani-tlaky.svg",
+     "Vypočtené proudění místo náčrtu."),
+    ("A32", 12, 12, "Vztlak a odpor", "sily-na-profil.png", "sily-na-profil.svg",
+     "Vítr zleva jako na předchozím snímku. Vypadl úhel α₀."),
 ]
 
 FIGURES = [
 ]
-WIDE = {"A3", "A14", "A17", "A21a", "A24", "A27", "A28"}
+WIDE = {"A3", "A14", "A17", "A21a", "A24", "A27", "A28", "A29", "A31"}
 
 
 def uri(data, name):
