@@ -92,3 +92,17 @@ def state(a, x, y, name, dx, dy, values=""):
     """Numbered state point, optionally with its values."""
     a.plot(x, y, "o", ms=10, color=INK, zorder=8)
     label(a, x + dx, y + dy, name, 20, weight="bold")
+
+
+def valve(a, x, y, vertical=False, s=.17, color=INK):
+    """Two triangles tip to tip, across a pipe."""
+    d = np.array([(-s, .62 * s), (-s, -.62 * s), (s, .62 * s), (s, -.62 * s)])
+    d = d[:, ::-1] if vertical else d
+    a.add_patch(Polygon(d + (x, y), fc="white", ec=color, lw=2, zorder=6, joinstyle="round"))
+
+
+def coil(a, x, y, w, h, turns, color):
+    """Heating coil from the top left to the bottom right, `turns` straight runs (odd)."""
+    ys = np.linspace(y + h, y, turns); xs = np.array([x, x + w])
+    pts = [(xx, yy) for i, yy in enumerate(ys) for xx in (xs if i % 2 == 0 else xs[::-1])]
+    a.plot(*np.array(pts).T, color=color, lw=PIPE, zorder=5, solid_joinstyle="round"); return pts[0], pts[-1]

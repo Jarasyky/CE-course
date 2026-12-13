@@ -369,7 +369,7 @@ Tepelné čerpadlo využívá nízkoteplotní zdroj, ale pro zvýšení teploty 
 
 :::: {.columns}
 ::: {.column}
-![](img/s16-1.png)
+![](img/teplovodni-soustava.svg)
 :::
 ::: {.column}
 V teplárenském členění do 110 °C.\
@@ -619,12 +619,14 @@ Vyšší přípustná teplota chlazené vody zpravidla snižuje nároky kompreso
 Ve výparníku chladivo odebírá teplo, kompresor zvyšuje jeho tlak a teplotu, kondenzátor předává teplo okolí a škrticí ventil tlak opět snižuje.
 :::
 ::: {.column}
-![](img/s27-1.png)
+![](img/chladici-okruh.svg)
 :::
 ::::
 
 ::: notes
 Ve výparníku chladivo přijímá teplo z chlazeného prostředí. Kompresor zvýší jeho tlak a teplotu, v kondenzátoru se teplo předá do okolí a po snížení tlaku v expanzním prvku se chladivo vrací do výparníku. Chladivový okruh je přitom oddělen od okruhu chlazené vody.
+
+Body ve schématu: 1 pára před kompresorem, 2 stlačená horká pára, 3 kapalina za kondenzátorem, 4 směs za škrticím ventilem.
 
 EER porovnává chladicí výkon s elektrickým příkonem. Odvádíme-li z procesu 100 kW při příkonu 25 kW, EER je 4. Do okolí však odchází přibližně 125 kW: teplo odebrané procesu i dodaná elektrická energie. Stroj teplo přesouvá, proto může být EER vyšší než jedna. Vyšší přípustná teplota chlazené vody obvykle snižuje nároky kompresoru. Pomáhají čisté výměníky a vhodné průtoky; izolace studeného potrubí potřebuje parotěsnou vrstvu proti kondenzaci.
 :::

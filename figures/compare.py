@@ -75,6 +75,10 @@ APPROVED = [    # already in the decks for good; move entries here after approva
      "Zkrácený text. Opraveno: sklolaminát se recykluje obtížně (dřív byl mezi dobře recyklovanými). Vypadlo tvrzení, že likvidace je výnosná."),
     ("A35", 12, 27, "Stupnice hluku", "hluk.png", "hluk.svg",
      "Stejné příklady, hodnoty odečtené ze starého obrázku a zaokrouhlené na 5 dB. Přibyl denní limit 50 dB z textu snímku."),
+    ("B26", 9, 23, "Teplovodní soustava", "s16-1.png", "teplovodni-soustava.svg",
+     "Slova místo zkratek s legendou, teploty 70/50 °C ze snímku. Vypadl pojistný a odvzdušňovací ventil, vypouštěcí kohout a těleso v přízemí."),
+    ("B30", 9, 34, "Chladicí okruh", "s27-1.png", "chladici-okruh.svg",
+     "Názvy místo písmen s legendou, výkony z příkladu na snímku. Vypadl zásobník chladiva a ventilátory."),
 ]
 
 FIGURES = [

@@ -80,4 +80,40 @@ def pdca():
     save(fig, 9, "pdca")
 
 
-vitr_fv(); prebytek(); pdca()
+def teplovodni():
+    """Two-pipe hot water heating."""
+    fig, a = sch.canvas(*COLUMN); p, t = sch.pipe, sch.label; xs, ys, w, h = (1.75, 3.95), (3.85, 2.5), 1.35, .62
+    for y in ys:
+        p(a, [(.85, y + .95), (xs[1] + .15, y + .95), (xs[1] + .15, y + h)], HOT, arrows=(.22,)); p(a, [(xs[0] + .15, y + .95), (xs[0] + .15, y + h)], HOT, arrows=())
+        p(a, [(xs[0] + w - .15, y), (xs[0] + w - .15, y - .2), (5.95, y - .2)], COLD, arrows=(.45,)); p(a, [(xs[1] + w - .15, y), (xs[1] + w - .15, y - .2)], COLD, arrows=())
+        for x in xs:
+            sch.box(a, x, y, w, h); [a.plot([q, q], [y + .1, y + h - .1], color="#B5B5B5", lw=2, zorder=5) for q in np.linspace(x + .15, x + w - .15, 8)]
+    p(a, [(.85, 1.3), (.85, ys[0] + .95)], HOT, arrows=(.5,)); p(a, [(5.95, ys[0] - .2), (5.95, .55), (1.6, .55)], COLD, arrows=(.25, .62))
+    sch.box(a, .1, .25, 1.5, 1.1); t(a, .85, .8, "kotel", 18, weight="bold"); sch.pump(a, .85, 1.85, 90)
+    p(a, [(3.15, .55), (3.15, .85)], COLD, arrows=()); sch.condenser(a, 2.85, .85, .6, .85, .42, COLD, .28)
+    t(a, 1.2, 1.85, "oběhové čerpadlo", 15, ha="left"); t(a, 3.58, 1.28, "expanzní\nnádoba", 15, ha="left")
+    t(a, .42, 3.1, "přívod\n70 °C", 16, color=HOT, weight="bold"); t(a, 4.75, .28, "zpátečka 50 °C", 16, color=COLD, weight="bold")
+    t(a, 3.52, ys[0] + .31, "otopná\ntělesa", 14)
+    save(fig, 9, "teplovodni-soustava")
+
+
+def chlazeni():
+    """Numbers are those of the example on the slide."""
+    fig, a = sch.canvas(*COLUMN); p, t = sch.pipe, sch.label; l, r, b, tp = 1.15, 4.55, 1.35, 3.65; m = (b + tp) / 2
+    p(a, [(r, m), (r, tp), (l, tp), (l, m)], HOT, arrows=(.16, .9)); p(a, [(l, m), (l, b), (r, b), (r, m)], COLD, arrows=(.1, .84))
+    for y, name, c in ((tp, "kondenzátor", HOT), (b, "výparník", COLD)):
+        sch.box(a, 1.85, y - .42, 2.0, .84, .08); t(a, 2.85, y + .2, name, 16, weight="bold"); a.plot([1.85, 2.05, 2.2, 2.4, 2.6, 2.8, 3.0, 3.2, 3.4, 3.6, 3.7, 3.85], y - .14 + np.array([.14, .14, .14, -.12, .12, -.12, .12, -.12, .12, -.12, .14, .14]) * 1, color=c, lw=2.6, zorder=5, solid_joinstyle="round")
+    sch.valve(a, l, m, vertical=True, s=.24); a.add_patch(plt.Circle((r, m), .34, fc=sch.BODY, ec=INK, lw=2, zorder=5))
+    a.plot([r - .3, r - .17], [m - .15, m + .29], color=INK, lw=2, zorder=6); a.plot([r + .3, r + .17], [m - .15, m + .29], color=INK, lw=2, zorder=6)
+    t(a, l + .35, m, "škrticí\nventil", 16, ha="left"); t(a, r - .45, m, "kompresor", 16, ha="right")
+    for x in (2.35, 2.85, 3.35):
+        p(a, [(x, tp + .46), (x, tp + .78)], HOT, arrows=()); sch.arrow(a, x, tp + .82, 90, HOT, .11); p(a, [(x, b - .85), (x, b - .58)], COLD, arrows=()); sch.arrow(a, x, b - .55, 90, COLD, .11)
+    p(a, [(5.75, m), (5.1, m)], "#2E7D32", arrows=()); sch.arrow(a, 5.04, m, 180, "#2E7D32", .12)
+    t(a, 3.75, tp + .72, "125 kW do okolí", 16, ha="left", color=HOT, weight="bold"); t(a, 3.65, b - .78, "100 kW z procesu", 16, ha="left", color=COLD, weight="bold"); t(a, 5.5, m + .36, "25 kW\nelektřina", 15, color="#2E7D32", weight="bold")
+    for x, y, n, dx, dy in ((r, b, "1", .25, -.05), (r, tp, "2", .25, .05), (l, tp, "3", -.25, .05), (l, b, "4", -.25, -.05)):
+        sch.state(a, x, y, n, dx, dy)
+    t(a, .42, tp - .55, "vysoký\ntlak", 15, color=HOT); t(a, .42, b + .5, "nízký\ntlak", 15, color=COLD)
+    save(fig, 9, "chladici-okruh")
+
+
+vitr_fv(); prebytek(); pdca(); teplovodni(); chlazeni()
