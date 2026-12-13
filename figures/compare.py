@@ -1,0 +1,91 @@
+#!/usr/bin/env python3
+"""Old and new figures side by side -> _output/figures/porovnani.pdf, for approval.
+
+The old picture is read from git (REF), so it may already be gone from the deck.
+    python3 figures/compare.py
+"""
+import base64
+import html
+import shutil
+import subprocess
+from pathlib import Path
+
+ROOT = Path(__file__).parent.parent
+REF = "3ad37cc"         # last commit with the original pictures
+
+# id, deck, slide, title, old, new, what changed
+APPROVED = [    # already in the decks for good; move entries here after approval
+    ("A3", 2, 9, "Izoterma, izobara, izochora", "s09.png", "izokrivky.svg",
+     "1 mol plynu, všechny děje procházejí stavem 300 K, 100 kPa, 24,9 l. Přibyly teploty a šipky směru."),
+    ("A4", 2, 11, "Odvození stavové rovnice", "s11-2.png", "stavova-rovnice.svg",
+     "Z obrázku zůstal jen diagram. Text a vzorce jsou teď normální text vedle něj na snímku."),
+    ("A5", 2, 16, "Adiabata × izoterma", "s16-2.png", "adiabata.svg",
+     "Obě křivky začínají ve stejném bodě 1 (dřív se křížily uprostřed). Vzduch, κ = 1,4, z 10 na 30 l."),
+    ("A10", 3, 11, "Teplo jako plocha v T-s", "ts-teplo.png", "ts-teplo.svg",
+     "Konkrétní děj: ohřev 1 kg helia při stálém tlaku z 300 na 1200 K. Křivka proto stoupá, dřív obecně klesala. Malá písmena s, q = na 1 kg."),
+    ("A7", 3, 3, "Dvě cesty ze stavu 1 do stavu 2", "cesty.png", "cesty.svg",
+     "Cesty se jmenují a, b; indexy 1, 2 patří jen stavům. Práce = plocha pod křivkou: b světle zelená, a obě zelené. Chybí vnitřní smyčka p(V) kruhového děje."),
+    ("A9", 3, 5, "Carnotův cyklus, p-V", "carnot-pv.png", "carnot-pv.svg",
+     "1 mol helia, 450 K / 300 K. Teplo značí barvy (červená přívod, modrá odvod), šipky Q₁ a Q₂ chybí."),
+    ("A11", 3, 12, "Carnotův cyklus, T-s", "carnot-ts.png", "carnot-ts.svg",
+     "Stejný cyklus jako A9, s vypočteným teplem a prací. Osa S nezačíná v nule."),
+    ("A12", 3, 13, "Příklad 1", "priklad1.png", "priklad1.svg",
+     "Jen zadané hodnoty ve °C jako v zadání; převod na kelviny zůstává na studentech. Plochy sahají k absolutní nule (−273 °C). Přibyly šipky směru."),
+    ("A14", 4, 19, "Voda: pVT plocha a p-T diagram", "s19.png", "voda-pvt.svg",
+     "Plocha je původní obrázek, nový je p-T diagram vpravo. Vypadla plocha ideálního plynu a p-V diagram (je na dalším snímku)."),
+    ("A17", 6, 6, "R-C cyklus bez přehřátí a s přehřátím", "rc-ts.png", "rc-ts.svg",
+     "Body 1 a 2 jsou teď oddělené. Děj 1–2 není v měřítku, ve skutečnosti je to jen asi 0,1 °C. Diagramy jsou 1:1 na celý snímek, text nad nimi je v poznámkách."),
+    ("A18a", 6, 8, "Podkritický cyklus", "deleni.png", "rc-podkriticky.svg",
+     "Vlastní snímek a vlastní obrázek. Všechny tři mají stejné osy."),
+    ("A18b", 6, 9, "Nadkritický cyklus", "deleni.png", "rc-nadkriticky.svg",
+     "Vlastní snímek a vlastní obrázek. Všechny tři mají stejné osy."),
+    ("A18c", 6, 10, "Ultra-nadkritický cyklus", "deleni.png", "rc-ultranadkriticky.svg",
+     "Vlastní snímek a vlastní obrázek. Všechny tři mají stejné osy."),
+    ("A19", 6, 20, "Příklad 2: léto a zima", "ts-prehrati.jpg", "rc-leto-zima.svg",
+     "Bez výřezu. Mezní křivka má skutečný tvar, zvětšený je jen rozdíl mezi 15 a 25 °C a děje v čerpadle. Zima má vlastní body 1', 2', 4'."),
+    ("B12", 6, 4, "Schéma R-C cyklu", "rc-schema.png", "rc-schema-hodnoty.svg",
+     "Body 1–4 a hodnoty odpovídají T-s diagramu na snímku 6. Na snímcích 12 a 18 je stejné schéma bez hodnot. Přibyl generátor. Voda v cyklu je tmavě modrá, chladicí voda světle modrá."),
+    ("B15", 7, 4, "Tři okruhy jaderné elektrárny", "pwr-okruhy.png", "tri-okruhy.svg",
+     "Česky, barvy a body 1–4 jako v B12, primární okruh oranžový. Ležatý parogenerátor jako u VVER, přibyla chladicí věž. Vypadly město a stožár. Stejný obrázek je i v cv7 na snímcích 8 a 16 a v cv8."),
+]
+
+FIGURES = [
+    ("B14a", 7, 3, "Opakování: schéma R-C cyklu", "opakovani.png", "rc-schema.svg",
+     "Stejné schéma jako B12. Dřív byly schéma a T-s nad sebou v jednom obrázku."),
+    ("B14b", 7, 3, "Opakování: T-s diagram", "opakovani.png", "rc-ts-syta.svg",
+     "Levá polovina schváleného A17, beze změny."),
+]
+WIDE = {"A3", "A14", "A17"}
+
+
+def uri(data, name):
+    mime = {"svg": "image/svg+xml", "png": "image/png", "jpg": "image/jpeg"}[name.rsplit(".", 1)[1]]
+    return f"data:{mime};base64,{base64.b64encode(data).decode()}"
+
+
+CSS = """@page{size:338mm 190mm;margin:0} body{margin:0;font:15pt 'Liberation Sans',Arial;color:#222}
+section{width:338mm;height:190mm;box-sizing:border-box;padding:9mm 12mm;page-break-after:always;display:flex;flex-direction:column}
+h1{font-size:23pt;margin:0 0 5mm} h1 b{color:#008ECF} h1 small{font-weight:400;color:#777;font-size:15pt}
+.r{flex:1;display:flex;gap:8mm;min-height:0}.r>div{flex:1;border:1px solid #ccc;padding:3mm;display:flex;flex-direction:column;min-width:0;min-height:0}
+.w{flex-direction:column;gap:3mm}.w>div{flex-direction:row}.w h2{width:22mm}
+h2{font-size:14pt;margin:0 0 2mm;color:#777}.n h2{color:#008ECF} img{flex:1;min-height:0;min-width:0;object-fit:contain} p{margin:4mm 0 0}"""
+
+pages = []
+for fid, deck, slide, title, old, new, note in FIGURES:
+    img = f"decks/{deck:02d}/img/"
+    o = subprocess.run(["git", "show", f"{REF}:{img}{old}"], cwd=ROOT, stdout=subprocess.PIPE, check=True).stdout
+    n = (ROOT / img / new).read_bytes()
+    wide = " w" if fid in WIDE else ""
+    pages.append(f'<section><h1><b>{fid}</b> {html.escape(title)} <small>cv{deck}, snímek {slide}</small></h1>'
+                 f'<div class="r{wide}"><div><h2>Původní</h2><img src="{uri(o, old)}"></div>'
+                 f'<div class="n"><h2>Nový</h2><img src="{uri(n, new)}"></div></div><p>{html.escape(note)}</p></section>')
+
+out = ROOT / "_output" / "figures"
+out.mkdir(parents=True, exist_ok=True)
+page = out / "porovnani.html"
+page.write_text(f'<!doctype html><meta charset="utf-8"><title>Porovnání obrázků</title><style>{CSS}</style>' + "".join(pages))
+browser = next(filter(None, map(shutil.which, ("chromium", "google-chrome-stable", "brave"))))
+subprocess.run([browser, "--headless", "--disable-gpu", "--no-pdf-header-footer",
+                f"--print-to-pdf={out / 'porovnani.pdf'}", page.as_uri()], check=True, stderr=subprocess.DEVNULL)
+page.unlink()
+print(out / "porovnani.pdf")

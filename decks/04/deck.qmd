@@ -280,20 +280,14 @@ p~2~ … celkový tlak (po směru proudění), p~1~ … statický tlak (kolmo na
 
 ## Voda v energetice
 
-:::: {.columns}
-::: {.column}
-**Ideální plyn / kapalina**\
-neměnné vlastnosti, jednoduché zákony (pV/T = konst.)
+**Ideální plyn / kapalina** – neměnné vlastnosti, jednoduché zákony (pV/T = konst.)\
+**Reálné tekutiny (voda – pára)** – klíčové pro parní turbíny a kotle; složitější chování kvůli fázovým přechodům
 
-**Reálné tekutiny (voda – pára)**\
-klíčové pro parní turbíny a kotle; složitější chování kvůli fázovým přechodům
+![](img/voda-pvt.svg)
 
-řezy pVT plochy: p-V (vlevo) a p-T diagram vody (vpravo)
+::: notes
+Vlevo pVT plocha vody: 1 kritický bod, 2 trojný bod, 3 sytá pára, 4 sytá kapalina, 5 nadkritická oblast. Vpravo p-T diagram, tedy pohled na stejnou plochu ve směru osy V: oblast mokré páry je vidět jen jako čára varu. Hodnoty: trojný bod 0,01 °C a 0,0006 MPa, var při 0,1 MPa a 100 °C, kritický bod 374 °C a 22,1 MPa.
 :::
-::: {.column}
-![](img/s19.png)
-:::
-::::
 
 ## p-V a T-s diagramy vody-páry
 
@@ -394,7 +388,14 @@ Fázové přechody – kapalina, mokrá pára, pára.
 
 ## Děkuji za pozornost
 
-**How do airplanes actually fly? (TED-Ed, YouTube)**\
-<https://www.youtube.com/watch?v=p4VHMsIuPmk>
+**Everyone Was Wrong About Maximum Siphon Height** (Steve Mould, YouTube)\
+Jak vysoko dokáže atmosférický tlak vytlačit vodu?\
+<https://youtu.be/5glksNTKkZI>
 
-![](img/s28.png)
+![](img/video.png)
+
+::: notes
+Video v angličtině, 15 minut (2025). Dá se spočítat předem: p = ρ · g · h → h = 101 325 / (1 000 · 9,81) ≈ 10,33 m. Pokus s hadicí na zvedací plošině skončil na 10,07 m, protože nahoře klesne tlak tak, že se voda začne vařit za pokojové teploty. Při 20 °C má tlak sytých par asi 2,3 % atmosférického tlaku, a o to je sloupec nižší.
+
+Propojuje hydrostatický tlak s vodou a vodní párou. Ze stejného důvodu se čerpadla v elektrárnách umisťují pod hladinu: jinak by voda v sání začala vřít (kavitace).
+:::

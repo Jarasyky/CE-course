@@ -27,10 +27,10 @@ Převedeno z 3cviceni-CE-Sýkora-2026.pptx (ruční verze na NASu).
 
 :::: {.columns}
 ::: {.column}
-![](img/cesty.png)
+![](img/cesty.svg)
 :::
 ::: {.column}
-- Ze stavu 1 do stavu 2 vedou různé cesty – např. po křivce p~1~(V) nebo p~2~(V).
+- Ze stavu 1 do stavu 2 vedou různé cesty – např. **a** nebo **b**.
 - Práce je plocha pod křivkou (A = ∫p dV) → po každé cestě jiná.
 - Podle 1. věty (Q = ΔU + A) je pak jiné i dodané teplo.
 - Teplo a práce: **procesní veličiny** – závisí na cestě. U, p, V, T: **stavové veličiny**.
@@ -40,6 +40,10 @@ Převedeno z 3cviceni-CE-Sýkora-2026.pptx (ruční verze na NASu).
 **Práce A** – A > 0 koná plyn, A < 0 koná okolí (plyn je stlačován)
 :::
 ::::
+
+::: notes
+Hodnoty v diagramu: oba konce mají stejný součin p·V, tedy i stejnou teplotu, a proto ΔU = 0 a Q = A na obou cestách. Po cestě a (přímka) vykoná plyn 4,0 kJ, po cestě b (izoterma) 3,3 kJ: stejné stavy, jiná práce i teplo. Práce A~b~ je světle zelená plocha pod křivkou b, u cesty a se k ní přidá ještě tmavší zelená plocha.
+:::
 
 ## Kruhový děj → tepelný stroj
 
@@ -63,7 +67,7 @@ Převedeno z 3cviceni-CE-Sýkora-2026.pptx (ruční verze na NASu).
 
 :::: {.columns}
 ::: {.column}
-![](img/carnot-pv.png)
+![](img/carnot-pv.svg)
 :::
 ::: {.column}
 - Nejvíce práce dává ideální **vratný** kruhový cyklus – reálné cykly mají účinnost vždy menší.
@@ -76,6 +80,10 @@ Převedeno z 3cviceni-CE-Sýkora-2026.pptx (ruční verze na NASu).
 4 → 1 adiabatická komprese (Q = 0)
 :::
 ::::
+
+::: notes
+Příklad v diagramu: 1 mol helia (κ = 5/3), T~1~ = 450 K, T~2~ = 300 K. Účinnost 1 − 300/450 = 33 %. Stejný cyklus je dál v T-s diagramu.
+:::
 
 ## Carnotův cyklus – bilance tepla a práce
 
@@ -171,7 +179,7 @@ Na závěr cvičení: video Veritasium – The Most Misunderstood Concept in Phy
 
 :::: {.columns}
 ::: {.column}
-![](img/ts-teplo.png)
+![](img/ts-teplo.svg)
 :::
 ::: {.column}
 - V technické termodynamice se entropie používá k výpočtu vratně dodaného tepla:
@@ -184,11 +192,15 @@ Na závěr cvičení: video Veritasium – The Most Misunderstood Concept in Phy
 :::
 ::::
 
+::: notes
+Příklad v diagramu: 1 kg helia se ohřívá při stálém tlaku 100 kPa z 300 na 1200 K. Plocha pod křivkou 4 674 kJ/kg je totéž, co dá kalorimetrická rovnice q = c~p~ · ΔT = 5,19 · 900. Úzký proužek má výšku T a šířku ds, jeho plocha je dq. Osa s nezačíná v nule.
+:::
+
 ## Carnotův cyklus v T-s diagramu
 
 :::: {.columns}
 ::: {.column}
-![](img/carnot-ts.png)
+![](img/carnot-ts.svg)
 :::
 ::: {.column}
 - Vratná adiabata je zároveň **izoentropa** (svislé úsečky) – teplo je nulové.
@@ -202,6 +214,10 @@ Na závěr cvičení: video Veritasium – The Most Misunderstood Concept in Phy
 :::
 ::::
 
+::: notes
+Stejný cyklus jako v p-V diagramu (1 mol helia). Kontrola: A = 5,19 − 3,46 = 1,73 kJ, η = 1,73 / 5,19 = 33 %. Osa S nezačíná v nule.
+:::
+
 ## Příklad 1
 
 :::: {.columns}
@@ -213,7 +229,7 @@ Na závěr cvičení: video Veritasium – The Most Misunderstood Concept in Phy
 **Výsledek:** η ≈ 0,364
 :::
 ::: {.column}
-![](img/priklad1.png)
+![](img/priklad1.svg)
 :::
 ::::
 

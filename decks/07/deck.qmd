@@ -24,31 +24,29 @@ Převedeno z 7cviceni-CE-Sýkora-2026.pptx (ruční verze na NASu).
 
 :::: {.columns}
 ::: {.column}
-![](img/opakovani.png)
+**Dnes:** JE je také R-C cyklus – kotel nahrazuje reaktor a parogenerátor
+
+![](img/rc-schema.svg)
 :::
 ::: {.column}
-**Připomenutí**
+**η = 1 − Q~out~ / Q~in~**\
+Nižší teplota kondenzace ⇒ vyšší účinnost
 
-- 1–2 čerpadlo, 2–3 kotel, 3–4 turbína, 4–1 kondenzátor
-- η = 1 − Q~out~ / Q~in~
-- Nižší teplota kondenzace ⇒ vyšší účinnost
-
-**Dnes**\
-Jaderná elektrárna je **také R-C cyklus** – kotel nahrazuje reaktor a parogenerátor.
+![](img/rc-ts-syta.svg)
 :::
 ::::
 
 ::: notes
 Navázání na 6. cvičení. R-C cyklus: 1–2 čerpadlo, 2–3 kotel, 3–4 turbína, 4–1 kondenzátor. Dnes: v jaderné elektrárně je sekundární okruh přesně tento R-C cyklus, jen kotel nahrazuje reaktor + parogenerátor.
 
-Nahoře schéma R-C cyklu, dole R-C cyklus v T-s diagramu.
+Vlevo schéma R-C cyklu, vpravo stejný cyklus se sytou párou v T-s diagramu (kotel 5 MPa, kondenzátor 6 kPa). I jaderná elektrárna pracuje se sytou párou.
 :::
 
 ## Tlakovodní jaderná elektrárna
 
 :::: {.columns}
 ::: {.column}
-![](img/pwr-okruhy.png)
+![](img/tri-okruhy.svg)
 :::
 ::: {.column}
 **Tři oddělené okruhy**
@@ -65,6 +63,8 @@ Odvádí teplo z kondenzátoru turbíny do chladicích věží.
 ::::
 
 ::: notes
+V obrázku je primární okruh oranžový; sekundární má barvy jako R-C schéma ze 6. cvičení (pára červeně, voda tmavě modře) i stejné body 1–4; chladicí voda terciálního okruhu je světle modrá. V kompenzátoru objemu je dole primární voda a nad hladinou parní polštář, kterým se udržuje tlak v primárním okruhu. V parogenerátoru jsou trubky s primární vodou ponořené ve vodě sekundárního okruhu, nad hladinou se sbírá pára. Parogenerátor je ležatý, jak je u VVER obvyklé (západní tlakovodní reaktory ho mají stojatý).
+
 Tři okruhy. Primární: přenos tepla z aktivní zóny, voda pod vysokým tlakem nevře (Temelín 15,7 MPa, Dukovany 12,3 MPa). Sekundární: čistá demivoda, pára roztáčí turbínu. Terciální: odvádí teplo z kondenzátoru do chladicích věží. Okruhy jsou oddělené – voda z primáru (radioaktivní) se nikdy nedostane do turbíny.
 :::
 
@@ -151,7 +151,7 @@ Sekundární okruh přijímá teplo z primárního okruhu a ohřívá čistou de
 - chladicí věže
 :::
 ::: {.column}
-![](img/pwr-okruhy.png)
+![](img/tri-okruhy.svg)
 :::
 ::::
 
@@ -275,7 +275,7 @@ b) tepelný výkon odváděný terciálním okruhem,
 c) o kolik °C se chladicí voda v kondenzátoru ohřeje (c = 4,18 kJ·kg^−1^·K^−1^).
 :::
 ::: {.column}
-![](img/pwr-okruhy.png)
+![](img/tri-okruhy.svg)
 :::
 ::::
 
@@ -310,7 +310,16 @@ c) o kolik °C se chladicí voda v kondenzátoru ohřeje (c = 4,18 kJ·kg^−1^�
 
 ## Děkuji za pozornost
 
-**Nuclear Energy Explained: How does it work?** (Kurzgesagt, YouTube)\
-<https://www.youtube.com/watch?v=rcOFV4y5z8c>
+**World's Only GLASS Nuclear Reactor!** (Kyle Hill, YouTube)\
+Tlakovodní elektrárna, do které je vidět\
+<https://youtu.be/uIIcEDzYsA4>
 
 ![](img/video.png)
+
+::: notes
+Video v angličtině, 17 minut (2024). Skleněný výukový model tlakovodní elektrárny v německém Essenu v měřítku 1 : 10: reaktor, kompenzátor objemu, parogenerátor s U-trubkami a oba okruhy jsou vidět za provozu. Místo paliva hřejí elektricky vyhřívané tyče, děje v okruzích jsou ale stejné.
+
+Na modelu předvádějí i havárii Three Mile Island (zaseknutý ventil, var v reaktoru, zavádějící hladina v kompenzátoru) – na to navazuje 8. cvičení.
+
+Další část je o výcviku operátorů na simulátoru a o tom, že model po odstavení německých elektráren přišel o využití.
+:::

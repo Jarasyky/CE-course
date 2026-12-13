@@ -36,7 +36,7 @@ Vlevo pVT plocha vody, vpravo T-s diagram s oblastmi kapaliny, mokré a přehř�
 
 :::: {.columns}
 ::: {.column}
-![](img/rc-schema.png)
+![](img/rc-schema-hodnoty.svg)
 :::
 ::: {.column}
 Pracují na něm všechny parní elektrárny.
@@ -56,7 +56,7 @@ Izobarická (izotermická) kondenzace – odvod nízkopotenciálního tepla q~ou
 ::::
 
 ::: notes
-Na R-C cyklu pracují všechny parní elektrárny (uhelné i jaderné). Pracovní látka = voda/pára v uzavřeném okruhu.
+Na R-C cyklu pracují všechny parní elektrárny (uhelné i jaderné). Pracovní látka = voda/pára v uzavřeném okruhu. Hodnoty u bodů 1–4 patří k cyklu se sytou párou z T-s diagramu na dalších snímcích (kotel 5 MPa, kondenzátor 6 kPa).
 :::
 
 ## R-C cyklus v číslech
@@ -76,11 +76,13 @@ Vakuum v kondenzátoru snižuje tlak za turbínou ⇒ pára může více expando
 
 ## R-C cyklus v T-s diagramu
 
-**1–2** čerpadlo W~pump~, **2–3** kotel Q~in~ (ohřev vody → var → přehřátí 3–3'), **3–4** turbína W~turbine~, **4–1** kondenzátor Q~out~. Plocha uvnitř cyklu = užitečná práce. **Přehřátí** páry (vpravo, 3 → 3') zvyšuje účinnost.
-
-![](img/rc-ts.png)
+![](img/rc-ts.svg)
 
 ::: notes
+**1–2** čerpadlo W~pump~, **2–3** kotel Q~in~ (ohřev vody → var → přehřátí 3–3'), **3–4** turbína W~turbine~, **4–1** kondenzátor Q~out~. Plocha uvnitř cyklu = užitečná práce. **Přehřátí** páry (vpravo, 3 → 3') zvyšuje účinnost.
+
+Příklad v diagramu (ideální cyklus, parní tabulky): kotel 5 MPa, kondenzátor 6 kPa (36 °C). Se sytou párou η = 36 %, s přehřátím na 500 °C η = 39 %. Děj 1–2 není v obrázku v měřítku: čerpadlo ve skutečnosti ohřeje vodu jen asi o 0,1 °C a spotřebuje 5 kJ/kg, turbína dá 956, resp. 1 286 kJ/kg.
+
 p-V diagram je pro R-C cyklus v praxi nezajímavý; používá se T-s (případně h-s / i-s na přednáškách). Expanze 3-4 není v realitě úplně svislá kvůli ztrátám – pro naše účely nedůležité.
 :::
 
@@ -102,7 +104,7 @@ W = W~turbine~ − W~pump~ … užitečná práce cyklu
 Navázání na Carnotův cyklus ze 3. cvičení. Čím nižší tlak (teplota) kondenzace, tím méně nízkopotenciálního tepla odvedeme. V mokré páře je izobara = izoterma, proto tlak v kondenzátoru určuje teplota chladicí vody.
 :::
 
-## Dělení R-C cyklů
+## Dělení R-C cyklů – podkritický
 
 :::: {.columns}
 ::: {.column}
@@ -110,22 +112,48 @@ Podle parametrů **admisní páry** (vstup do turbíny, bod 3 / 3'):
 
 **Podkritický** – p < 22,1 MPa\
 klasické elektrárny; bez přehřátí (JE) i s přehřátím
-
-**Nadkritický** – p > 22,1 MPa\
-vyšší T a p ⇒ vyšší účinnost, η > 40 %
-
-**Ultra-nadkritický** – p > 30 MPa, t > 600 °C\
-nejvyšší účinnost, drahé materiály
 :::
 ::: {.column}
-![](img/deleni.png)
+![](img/rc-podkriticky.svg)
 :::
 ::::
 
 ::: notes
 Dělení podle parametrů admisní páry (bod 3 nebo 3'). Podkritický bez přehřátí – parogenerátory jaderných elektráren (pára končí na křivce sytosti).
 
-Na obrázku podkritický (modře) a nadkritický (červeně) cyklus v T-s diagramu.
+Čárkovaná izobara prochází kritickým bodem K (22,1 MPa). Podkritický cyklus je pod ní, voda vře při stálé teplotě (vodorovná část). Všechny tři diagramy jsou ideální cykly bez ztrát s kondenzátorem 6 kPa a mají stejné osy; skutečné účinnosti jsou nižší. Děj 1–2 (komprese v čerpadle) není v měřítku.
+:::
+
+## Dělení R-C cyklů – nadkritický
+
+:::: {.columns}
+::: {.column}
+**Nadkritický** – p > 22,1 MPa\
+vyšší T a p ⇒ vyšší účinnost, η > 40 %
+:::
+::: {.column}
+![](img/rc-nadkriticky.svg)
+:::
+::::
+
+::: notes
+Cyklus jde nad kritickým bodem: voda se mění na páru plynule, bez varu. Po první části turbíny se pára vrací do kotle na přihřátí (5 MPa na 560 °C), jinak by na konci expanze byla příliš mokrá.
+:::
+
+## Dělení R-C cyklů – ultra-nadkritický
+
+:::: {.columns}
+::: {.column}
+**Ultra-nadkritický** – p > 30 MPa, t > 600 °C\
+nejvyšší účinnost, drahé materiály
+:::
+::: {.column}
+![](img/rc-ultranadkriticky.svg)
+:::
+::::
+
+::: notes
+Stejný princip jako nadkritický, ale s vyššími parametry. Přihřátí při 6 MPa na 620 °C.
 :::
 
 ## Celá tepelná elektrárna
@@ -169,7 +197,7 @@ Nový zdroj Elektrárny Ledvice – 660 MW, nadkritické parametry páry\
 - napájecí čerpadlo a napájecí nádrž
 :::
 ::: {.column}
-![](img/rc-schema.png)
+![](img/rc-schema.svg)
 :::
 ::::
 
@@ -272,7 +300,7 @@ b) tepelnou účinnost cyklu,
 c) tepelný výkon odváděný v kondenzátoru.
 :::
 ::: {.column}
-![](img/rc-schema.png)
+![](img/rc-schema.svg)
 :::
 ::::
 
@@ -305,11 +333,13 @@ c) tepelný výkon odváděný v kondenzátoru.
 **Zadání:** Pára vstupuje do turbíny o teplotě 540 °C. V létě kondenzuje při 25 °C, v zimě (studenější chladicí voda) při 15 °C. Pomocí Carnotovy účinnosti odhadněte, o kolik je cyklus v zimě účinnější.
 :::
 ::: {.column}
-![](img/ts-prehrati.jpg)
+![](img/rc-leto-zima.svg)
 :::
 ::::
 
 ::: notes
+V diagramu je cyklus s t~3~ = 540 °C (tlak v kotli není zadán, pro kreslení 10 MPa); body s čárkou (1', 2', 4') a čárkované čáry patří zimě, tmavší zelená plocha je práce navíc v zimě. Rozdíl mezi 15 a 25 °C je v obrázku zvětšený, jinak by obě čáry splynuly; zbytek je v měřítku (kromě dějů 1–2 a 1'–2').
+
 Řešení: η\_léto = 1 − 298,15/813,15 = 63,3 %; η\_zima = 1 − 288,15/813,15 = 64,6 %; rozdíl ≈ 1,2 procentního bodu. Skutečné účinnosti jsou kolem 40 %, trend je ale stejný.
 :::
 

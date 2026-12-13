@@ -35,7 +35,7 @@ Převedeno z 8cviceni-CE-Sýkora-2026.pptx (ruční verze na NASu).
 - **terciální** – kondenzátor, chladicí věže
 :::
 ::: {.column}
-![](img/pwr-okruhy.png)
+![](img/tri-okruhy.svg)
 :::
 ::::
 

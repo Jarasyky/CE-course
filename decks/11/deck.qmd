@@ -646,11 +646,11 @@ Záchytné body 11. cvičení zůstávají podle Richtera beze změny – zkontr
 
 ## Děkuji za pozornost
 
-**How do solar panels work? – Richard Komp** (TED-Ed, YouTube)\
-<https://www.youtube.com/watch?v=xKxrkht7CpY>
+**Connecting Solar to the Grid is Harder Than You Think** (Practical Engineering, YouTube)\
+<https://youtu.be/7G4ipM2qjfw>
 
 ![](img/video.png)
 
 ::: notes
-Krátké animované video (TED-Ed, angl.): jak křemíkový článek vyrábí elektřinu – fotony uvolňují elektrony, PN přechod je usměrní. V závěru otázka, zda může svět žít jen ze slunce: nerovnoměrné rozložení záření, mraky a noc → potřeba akumulace a přenosu. Shrnutí FV části a návaznost na 9. cvičení (akumulace, flexibilita, páteřní síť).
+Video v angličtině, 19 minut. Jak střídač mění stejnosměrný proud z panelů na střídavý a drží se frekvence sítě, jak se hledá pracovní bod s nejvyšším výkonem panelu a proč slunečním elektrárnám chybí setrvačnost roztočených strojů. Začíná poruchou v Texasu v roce 2022, kdy kvůli nastavení střídačů vypadlo naráz 2 500 MW. Navazuje na 9. cvičení (frekvence, rovnováha výroby a spotřeby, flexibilita).
 :::

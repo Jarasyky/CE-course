@@ -115,7 +115,11 @@ Zákonitosti chování plynů se zkoumají už od konce 17. století, avšak jej
 
 ## Izokřivky
 
-![](img/s09.png)
+![](img/izokrivky.svg)
+
+::: notes
+Ve všech třech diagramech je 1 mol ideálního plynu. Hodnoty na osách si studenti mohou zkontrolovat ze stavové rovnice p·V = n·R·T; počítá se v litrech a kilopascalech (1 l · 1 kPa = 1 J).
+:::
 
 ## Zákony ideálního plynu
 
@@ -129,9 +133,29 @@ Zákonitosti chování plynů se zkoumají už od konce 17. století, avšak jej
 Kde p je celkový (totální) tlak plynu ve směsi a p~i~ jsou parciální (částečné) tlaky jednotlivých složek směsi. Přitom parciální tlak složky směsi je definován jako tlak, který by se ve stejném objemu (a za stejné teploty) vytvořil tehdy, když by tento objem zaujala pouze daná složka.
 :::
 
-## Stavová rovnice
+## Stavová rovnice – odvození
 
-![](img/s11-2.png)
+:::: {.columns}
+::: {.column}
+![](img/stavova-rovnice.svg)
+:::
+::: {.column}
+**1) p = konst.** – teplota vzroste T~0~ → T, objem V~0~ → X\
+V~0~ / T~0~ = X / T  ⇒  X = T · V~0~ / T~0~
+
+**2) T = konst.** – tlak vzroste p~0~ → p, objem klesne X → V\
+p~0~ · X = p · V  ⇒  X = V · p / p~0~
+
+**Porovnáním obou X:**\
+T · V~0~ / T~0~ = V · p / p~0~
+
+p~0~ · V~0~ / T~0~ = p · V / T  ⇒  **p · V / T = konst.**
+:::
+::::
+
+::: notes
+V diagramu je 1 mol ideálního plynu. Kontrola: 100 · 24,9 / 300 = 160 · 31,2 / 600 = 8,31 J/K, tedy molární plynová konstanta R.
+:::
 
 ## Látkové množství a plynová konstanta
 
@@ -184,11 +208,13 @@ Již víme, že látka při vyšší teplotě obsahuje částice (atomy, molekul
 Adiabata je strmější, tj. klesá rychleji než izoterma, protože platí: κ = c~p~ / c~V~ ∧ c~p~ > c~V~ ⇒ κ > 1
 :::
 ::: {.column}
-![](img/s16-2.png)
+![](img/adiabata.svg)
 :::
 ::::
 
 ::: notes
+V diagramu se 1 mol vzduchu (κ = 1,4) rozpíná z 10 na 30 l, jednou izotermicky, jednou adiabaticky. Při adiabatickém ději se ochladí z 300 na 193 K, a proto má na konci nižší tlak.
+
 Již víme, že látka při vyšší teplotě obsahuje částice (atomy, molekuly) pohybující se většími rychlostmi (tj. látka má větší vnitřní energii) než látka o nižší teplotě, v níž se částice pohybují pomaleji, tj. látka má nižší vnitřní energii. Z toho plyne, že dodáme-li/odebereme-li plynu (termodynamické soustavě) určité množství tepla, zvýší/sníží se jeho vnitřní energie o stejnou hodnotu. Z definice práce navíc víme, že s dodáním určitého množství tepla termodynamické soustavě částice plynu narážejí na pohyblivou stěnu nádoby (tj. plyn působí tlakem) a předávají ji část své kinetické energie (plyn koná práci), čímž se částice plynu zpomalují, tj. klesá vnitřní energie plynu o stejnou hodnotu. Naopak při dodávání práce (stlačování plynu) se částice plynu urychlí, tj. zvýší se vnitřní energie plynu o stejnou hodnotu.
 :::
 

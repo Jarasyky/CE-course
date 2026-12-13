@@ -4,3 +4,4 @@ _output/
 
 /.quarto/
 **/*.quarto_ipynb
+__pycache__/
