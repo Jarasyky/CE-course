@@ -47,15 +47,23 @@ APPROVED = [    # already in the decks for good; move entries here after approva
      "Body 1–4 a hodnoty odpovídají T-s diagramu na snímku 6. Na snímcích 12 a 18 je stejné schéma bez hodnot. Přibyl generátor. Voda v cyklu je tmavě modrá, chladicí voda světle modrá."),
     ("B15", 7, 4, "Tři okruhy jaderné elektrárny", "pwr-okruhy.png", "tri-okruhy.svg",
      "Česky, barvy a body 1–4 jako v B12, primární okruh oranžový. Ležatý parogenerátor jako u VVER, přibyla chladicí věž. Vypadly město a stožár. Stejný obrázek je i v cv7 na snímcích 8 a 16 a v cv8."),
-]
-
-FIGURES = [
     ("B14a", 7, 3, "Opakování: schéma R-C cyklu", "opakovani.png", "rc-schema.svg",
      "Stejné schéma jako B12. Dřív byly schéma a T-s nad sebou v jednom obrázku."),
     ("B14b", 7, 3, "Opakování: T-s diagram", "opakovani.png", "rc-ts-syta.svg",
      "Levá polovina schváleného A17, beze změny."),
+    ("A21a", 8, 8, "Strom poruch", "stromy.png", "strom-poruch.svg",
+     "Vlastní snímek, stejný obsah. „A“ je modře: jen tam musí nastat obě příčiny najednou."),
+    ("A26", 9, 47, "Cyklus PDCA", "s40-1.png", "pdca.svg",
+     "Stejných šest kroků. Přibyla písmena P, D, C, A, aby obrázek seděl k textu na snímku."),
+    ("A24", 9, 11, "Výkon větru a fotovoltaiky", "s07.png", "vitr-fv.svg",
+     "Nová data: celá ČR, 3.–5. 4. 2026, v MW. Zdroj je v obrázku. Původní data byla z jedné farmy a jedné elektrárny bez uvedení zdroje."),
+    ("A25", 9, 13, "Přebytek v poledne", "s09-1.png", "prebytek.svg",
+     "Skutečný den místo schématu: Německo 1. 5. 2026. Přibyla cena elektřiny. Zdroj je v obrázku."),
 ]
-WIDE = {"A3", "A14", "A17"}
+
+FIGURES = [
+]
+WIDE = {"A3", "A14", "A17", "A21a", "A24"}
 
 
 def uri(data, name):

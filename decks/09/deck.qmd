@@ -166,9 +166,13 @@ Jeho cíle lze shrnout do tří oblastí. První je začlenění decentralizovan
 - Výroba závisí na počasí; předpověď je zatížena nejistotou.
 - Proměnlivý výkon je nutné sladit se spotřebou a možnostmi soustavy.
 
-![](img/s07.png)
+![](img/vitr-fv.svg)
 
 ::: notes
+Skutečná data za celou Českou republiku, 3.–5. dubna 2026 po 15 minutách. Vítr se za tři dny změnil z 25 na 268 MW. Fotovoltaika měla v sobotu maximum 983 MW, v neděli 2 948 MW. Jedna farma nebo elektrárna kolísá ještě víc, v součtu za celou zemi se rychlé výkyvy vyrovnávají.
+
+Data: energy-charts.info (Fraunhofer ISE), licence CC BY 4.0, staženo 13. 12. 2026.
+
 Grafy ukazují, že výkon větrných a slunečních zdrojů se v čase mění. U fotovoltaiky je patrný denní průběh, který dále ovlivňuje oblačnost. U větru se výroba mění podle větrných podmínek.
 
 Výrobu lze předpovídat, předpověď však obsahuje nejistotu. Proměnlivost sama o sobě není totéž co nepředvídatelnost. Pro soustavu je podstatné průběžně vyrovnávat výrobu se spotřebou, která má vlastní časový průběh a nemusí se s výrobou z OZE shodovat.
@@ -196,7 +200,7 @@ U spalovacích elektráren může nižší zatížení snížit účinnost, a zv
 
 :::: {.columns}
 ::: {.column}
-![](img/s09-1.png)
+![](img/prebytek.svg)
 :::
 ::: {.column}
 Vysoká výroba a nízká spotřeba, omezená akumulace a flexibilita mohou vést k záporné ceně.
@@ -208,6 +212,12 @@ Nižší cena může motivovat odběratele ke zvýšení nebo přesunu spotřeby
 ::::
 
 ::: notes
+Skutečný den: Německo, svátek 1. května 2026. V poledne byla výroba až o 15 GW vyšší než spotřeba (ve 13.45: 54 GW proti 39 GW). Přebytek odešel do zahraničí a do přečerpávacích elektráren. Cena na denním trhu klesla na −500 €/MWh a záporná byla celkem 8 hodin. Večer a v noci bylo naopak výroby méně než spotřeby, rozdíl pokryl dovoz.
+
+Česká cena klesla ve stejnou dobu také na −500 €/MWh, i když v Česku samotném velký přebytek nebyl: trhy jsou propojené.
+
+Data: energy-charts.info (Fraunhofer ISE), ceny Bundesnetzagentur | SMARD.de, licence CC BY 4.0, staženo 13. 12. 2026.
+
 Při vysoké výrobě z OZE a nízké spotřebě může cena elektřiny výrazně klesnout, někdy až pod nulu. Přispívají k tomu omezené možnosti akumulace a přizpůsobení výroby či odběru. Některým velkým zdrojům se krátkodobě vyplatí za odběr zaplatit, protože odstavení a opětovné spuštění by bylo nákladnější.
 :::
 
@@ -870,7 +880,7 @@ Po opatření podnik vyrobil jen 12 000 kusů a spotřeboval 60 MWh. Rozdíl fak
 
 :::: {.columns}
 ::: {.column}
-![](img/s40-1.png)
+![](img/pdca.svg)
 :::
 ::: {.column}
 **Plan:** cíle, opatření a odpovědnosti.\

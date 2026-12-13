@@ -117,22 +117,30 @@ Bezpečnost je rozdělena do 3 hlavních částí: analýzy, které se vytvář�
 - předem definované nejhorší scénáře
 - maximální mechanické namáhání, statická bezpečnost
 - LOCA (únik chladiva), pád letadla, těžká porucha
-
+:::
+::: {.column}
 **Pravděpodobnostní analýzy (PSA)**
 
 - pravděpodobnost nehodových scénářů a jejich dopady
 - stromy poruch / událostí – např. výpadek čerpadla
 - cíl pod 10^−6^ (až 10^−7^–10^−8^) za reaktorový rok
 :::
-::: {.column}
-![](img/stromy.png)
-:::
 ::::
 
 ::: notes
 Deterministické analýzy: chování zařízení při předem stanovených nejhorších scénářích – maximální mechanické namáhání, statická bezpečnost; typicky LOCA (Loss of Coolant Accident – únik chladiva), pád letadla, těžká technická porucha. Klíčové bezpečnostní funkce musí zůstat zachovány.
 
-PSA: kvantifikují pravděpodobnost nehodových scénářů a jejich dopady pomocí stromů poruch a stromů událostí (např. výpadek čerpadla). Cíl pod 10\^-6, někdy až 10\^-7 až 10\^-8 reaktorových let.
+PSA: kvantifikují pravděpodobnost nehodových scénářů a jejich dopady pomocí stromů poruch a stromů událostí (např. výpadek čerpadla). Cíl pod 10\^-6, někdy až 10\^-7 až 10\^-8 reaktorových let. Na dalším snímku je příklad stromu poruch.
+:::
+
+## Strom poruch: co může událost způsobit?
+
+![](img/strom-poruch.svg)
+
+::: notes
+Jde se od nežádoucí události (vlevo) zpět k příčinám (vpravo). Příklad je chemický reaktor, ne jaderný; postup je stejný.
+
+„Nebo“: stačí jedna z příčin, pravděpodobnosti se (přibližně) sčítají. „A“: musí nastat obě najednou, pravděpodobnosti nezávislých příčin se násobí. Proto výbuch vyžaduje nárůst tlaku a zároveň nefunkční ochranu.
 :::
 
 ## Při – bezpečnostní systémy
