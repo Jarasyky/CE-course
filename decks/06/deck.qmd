@@ -1,0 +1,341 @@
+---
+title: "KKE/CE – Člověk a Energie"
+subtitle: |
+  ZS 2026/2027\
+  6. cvičení
+output-file: 6cviceni-CE-Sýkora-2026
+---
+
+<!--
+Převedeno z 6cviceni-CE-Sýkora-2026.pptx (ruční verze na NASu).
+-->
+
+## Plán cvičení – R-C cyklus a turbína
+
+- Opakování – voda a vodní pára
+- Rankin-Clausiův cyklus
+  - čtyři děje, T-s diagram, účinnost
+  - dělení podle parametrů páry, celá tepelná elektrárna
+- Virtuální exkurze – Elektrárna Ledvice
+- Turbína – ohlédnutí za exkurzí Doosan Škoda Power
+- Příklady 1–2
+
+## Opakování – voda a vodní pára
+
+**Kritický bod vody:** 22,1 MPa, ≈ 374 °C. **Mokrá pára:** var probíhá při stálé teplotě i tlaku – teplo jde na **latentní teplo**; izobary a izotermy jsou v T-s diagramu vodorovné.
+
+![](img/opakovani.png)
+
+::: notes
+Navázání na 4. cvičení: pVT plocha vody a T-s diagram. Klíčové pro dnešek: v oblasti mokré páry jsou izobary = izotermy (vodorovné).
+
+Vlevo pVT plocha vody, vpravo T-s diagram s oblastmi kapaliny, mokré a přehřáté páry.
+:::
+
+## Rankin-Clausiův cyklus
+
+:::: {.columns}
+::: {.column}
+![](img/rc-schema.png)
+:::
+::: {.column}
+Pracují na něm všechny parní elektrárny.
+
+**1–2 Napájecí čerpadlo**\
+Izoentropická (adiabatická) komprese – zvýší tlak a nutí vodu proudit.
+
+**2–3 Kotel**\
+Izobarický ohřev – dodáváme teplo q~in~, voda se mění na páru.
+
+**3–4 Turbína**\
+Izoentropická expanze – pára koná práci, roztáčí rotor a generátor.
+
+**4–1 Kondenzátor**\
+Izobarická (izotermická) kondenzace – odvod nízkopotenciálního tepla q~out~.
+:::
+::::
+
+::: notes
+Na R-C cyklu pracují všechny parní elektrárny (uhelné i jaderné). Pracovní látka = voda/pára v uzavřeném okruhu.
+:::
+
+## R-C cyklus v číslech
+
+**P~síť~ = P~turbíny~ − P~čerpadla~**\
+Vakuum v kondenzátoru snižuje tlak za turbínou ⇒ pára může více expandovat ⇒ **vyšší účinnost** cyklu.
+
+| Číslo | Co znamená |
+|------------------|--------------------------------------------------------------|
+| **0,5–2 %** | výkonu turbíny spotřebuje napájecí čerpadlo – největší vlastní spotřeba elektrárny (tlak 50–200 bar) |
+| **1 000×** | naroste měrný objem páry při expanzi v turbíně (≈ 0,05 → 50 m^3^·kg^−1^) |
+| **50 → 0,001 m^3^·kg^−1^** | pára v kondenzátoru zkondenzuje na vodu ⇒ vzniká **podtlak (vakuum)** |
+
+::: notes
+Čerpadlo: 50–200 bar. Např. 1 MWe z výsledných 100 MWe jde na příkon čerpadla. Objem páry v turbíně roste z cca 0,05 na 50 m3/kg. V kondenzátoru se 50 m3/kg mění na 0,001 m3/kg vody -\> podtlak (vakuum) -\> větší expanze v turbíně -\> vyšší účinnost.
+:::
+
+## R-C cyklus v T-s diagramu
+
+**1–2** čerpadlo W~pump~, **2–3** kotel Q~in~ (ohřev vody → var → přehřátí 3–3'), **3–4** turbína W~turbine~, **4–1** kondenzátor Q~out~. Plocha uvnitř cyklu = užitečná práce. **Přehřátí** páry (vpravo, 3 → 3') zvyšuje účinnost.
+
+![](img/rc-ts.png)
+
+::: notes
+p-V diagram je pro R-C cyklus v praxi nezajímavý; používá se T-s (případně h-s / i-s na přednáškách). Expanze 3-4 není v realitě úplně svislá kvůli ztrátám – pro naše účely nedůležité.
+:::
+
+## Účinnost a vliv kondenzace
+
+**η = W / Q~in~ = 1 − Q~out~ / Q~in~**\
+W = W~turbine~ − W~pump~ … užitečná práce cyklu
+
+**Stejně jako u Carnota**\
+Účinnost roste s **vyšší teplotou přívodu** tepla a **nižší teplotou odvodu** tepla.
+
+**Proč mají tepelné elektrárny v zimě vyšší účinnost?**
+
+- Nižší tlak kondenzace ⇒ méně odvedeného nízkopotenciálního tepla Q~out~ ⇒ vyšší η.
+- V mokré páře je izobara = izoterma ⇒ tlak v kondenzátoru se řídí **teplotou chladicí vody**.
+- V zimě je chladicí voda studenější ⇒ hlubší vakuum ⇒ vyšší účinnost.
+
+::: notes
+Navázání na Carnotův cyklus ze 3. cvičení. Čím nižší tlak (teplota) kondenzace, tím méně nízkopotenciálního tepla odvedeme. V mokré páře je izobara = izoterma, proto tlak v kondenzátoru určuje teplota chladicí vody.
+:::
+
+## Dělení R-C cyklů
+
+:::: {.columns}
+::: {.column}
+Podle parametrů **admisní páry** (vstup do turbíny, bod 3 / 3'):
+
+**Podkritický** – p < 22,1 MPa\
+klasické elektrárny; bez přehřátí (JE) i s přehřátím
+
+**Nadkritický** – p > 22,1 MPa\
+vyšší T a p ⇒ vyšší účinnost, η > 40 %
+
+**Ultra-nadkritický** – p > 30 MPa, t > 600 °C\
+nejvyšší účinnost, drahé materiály
+:::
+::: {.column}
+![](img/deleni.png)
+:::
+::::
+
+::: notes
+Dělení podle parametrů admisní páry (bod 3 nebo 3'). Podkritický bez přehřátí – parogenerátory jaderných elektráren (pára končí na křivce sytosti).
+
+Na obrázku podkritický (modře) a nadkritický (červeně) cyklus v T-s diagramu.
+:::
+
+## Celá tepelná elektrárna
+
+:::: {.columns}
+::: {.column}
+![](img/elektrarna.png)
+:::
+::: {.column}
+**Navíc k R-C cyklu**
+
+- regenerace – ohřev napájecí vody odběrovou párou
+- kotel s přihřívákem
+- napájecí nádrž s odplyněním
+- kondenzátní a napájecí čerpadlo
+- chladicí okruh (věže / průtočné chlazení)
+- ucpávkový a olejový systém, regulace
+- odběry páry, kogenerace
+
+*Jen pro informaci.*
+:::
+::::
+
+::: notes
+Jen pro informaci. Ve schématu ukázat: napájecí nádrž, VT a ST/NT turbína, kondenzátní a napájecí čerpadlo, ST bypass, ucpávkový systém, generátor, kotel s přihřívákem, VT a NT regenerace, kondenzátor.
+:::
+
+## Virtuální exkurze – Elektrárna Ledvice
+
+:::: {.columns}
+::: {.column}
+**Virtuálně v elektrárně (ČEZ)**\
+Nový zdroj Elektrárny Ledvice – 660 MW, nadkritické parametry páry\
+[stránka Elektrárny Ledvice (cez.cz)](https://www.cez.cz/cs/o-cez/vyrobni-zdroje/uhelne-elektrarny-a-teplarny/uhelne-elektrarny-a-teplarny-cez-v-cr/elektrarna-ledvice-58177)
+
+**Najděte v prohlídce části R-C cyklu**
+
+- kotel (a kde se přehřívá pára)
+- turbínu – VT, ST a NT díl
+- kondenzátor a chladicí věž
+- napájecí čerpadlo a napájecí nádrž
+:::
+::: {.column}
+![](img/rc-schema.png)
+:::
+::::
+
+::: notes
+Virtuální prohlídka Nového zdroje Elektrárny Ledvice (ČEZ, projekt Virtuálně v elektrárně). Při prohlídce nechat studenty hledat jednotlivé části R-C cyklu.
+:::
+
+## Turbína – ohlédnutí za exkurzí v Doosanu
+
+:::: {.columns}
+::: {.column}
+![](img/turbina.jpg)
+:::
+::: {.column}
+- Parní turbína přeměňuje energii páry na **mechanickou energii**.
+- Podle tlaku páry: **VT, ST a NT** díl.
+- S poklesem tlaku roste objem páry ⇒ lopatky se prodlužují, proud se dělí do dvou směrů či do více NT dílů.
+
+Delší lopatka ≠ větší výkon: **VT díl** dá ≈ 40–50 % výkonu, ST + NT díly zbylých 50–60 %.
+:::
+::::
+
+::: notes
+Exkurze do Doosan Škoda Power proběhla v 5. týdnu – zeptat se studentů, co viděli. VT díl vytvoří cca 40–50 % výkonu, ST a NT díly zbylých 50–60 %.
+:::
+
+## Rotor a stator
+
+:::: {.columns}
+::: {.column}
+**Rotor** – hřídel s rotorovými lopatkami
+
+![](img/rotor.jpg)
+:::
+::: {.column}
+**Stator** – těleso se statorovými lopatkami
+
+![](img/stator.jpg)
+:::
+::::
+
+::: notes
+Rotor = rotující část; stator = pevná část (těleso).
+
+Na rotoru je dál vyvažovací píst, příruba a ucpávky. Na statoru měření, odběry, kolíky, ucpávky, těsnění a svorníky.
+:::
+
+## Stupeň turbíny a lopatky
+
+**Stupeň turbíny** – **statorové** lopatky páru usměrní a urychlí, **rotorové** mění její energii na kroutící moment.
+
+**Lopatka** – nejmenší část: závěs (nožka), aerodynamická plocha, spojovací prvky, bandáž.
+
+![](img/lopatky.png)
+
+::: notes
+Rotorová lopatka: bandážová ucpávka, díry pro spojovací drát, aerodynamická plocha, závěs (stromečkový). Statorová lopatka: bandáž, aerodynamická plocha tvoří lopatkový kanál, závěs (T-nožka).
+:::
+
+## Rotor zblízka a ucpávky
+
+:::: {.columns}
+::: {.column}
+![](img/rotor-ucpavky.png)
+:::
+::: {.column}
+**Rotor obsahuje**
+
+- uchycení lopatek, díry pro vyvažovací šrouby
+- přírubové spojky, ucpávkový systém…
+
+**Hřídel**\
+Přenáší rotační pohyb z turbíny na **generátor**.
+:::
+::::
+
+::: notes
+Hřídel přenáší rotační pohyb na generátor. Rotační část je utěsněna ucpávkovým systémem (labyrintové ucpávky).
+:::
+
+## Co si zapamatovat
+
+**R-C cyklus**\
+Hlavní elektrárenský cyklus: čerpadlo → kotel → turbína → kondenzátor.
+
+**T-s diagram**\
+Q~in~ v kotli, Q~out~ v kondenzátoru; η = 1 − Q~out~/Q~in~. Nižší teplota kondenzace ⇒ vyšší η.
+
+**Turbína**\
+Rotor + stator, stupeň = statorové + rotorové lopatky; VT, ST a NT díl.
+
+## Příklad 1
+
+:::: {.columns}
+::: {.column}
+**Zadání:** Turbogenerátor parní elektrárny dává výkon 100 MW, napájecí čerpadlo odebírá 1,5 MW. Kotel dodává do páry tepelný výkon 260 MW. Ztráty zanedbejte. Určete:
+
+a) výkon dodávaný do sítě,
+b) tepelnou účinnost cyklu,
+c) tepelný výkon odváděný v kondenzátoru.
+:::
+::: {.column}
+![](img/rc-schema.png)
+:::
+::::
+
+::: notes
+Řešení: P\_síť = 100 − 1,5 = 98,5 MW; η = 98,5/260 = 37,9 %; Q\_out = 260 − 98,5 = 161,5 MW (ztráty zanedbány).
+:::
+
+## Příklad 1 – řešení
+
+**Zadání:** Turbogenerátor parní elektrárny dává výkon 100 MW, napájecí čerpadlo odebírá 1,5 MW. Kotel dodává do páry tepelný výkon 260 MW. Ztráty zanedbejte. Určete:
+
+a) výkon dodávaný do sítě,
+b) tepelnou účinnost cyklu,
+c) tepelný výkon odváděný v kondenzátoru.
+
+**a)** P~síť~ = 100 − 1,5 = **98,5 MW**
+
+**b)** η = 98,5 / 260 ≈ **37,9 %**
+
+**c)** Q~out~ = 260 − 98,5 = **161,5 MW**
+
+::: notes
+Řešení: P\_síť = 100 − 1,5 = 98,5 MW; η = 98,5/260 = 37,9 %; Q\_out = 260 − 98,5 = 161,5 MW (ztráty zanedbány).
+:::
+
+## Příklad 2
+
+:::: {.columns}
+::: {.column}
+**Zadání:** Pára vstupuje do turbíny o teplotě 540 °C. V létě kondenzuje při 25 °C, v zimě (studenější chladicí voda) při 15 °C. Pomocí Carnotovy účinnosti odhadněte, o kolik je cyklus v zimě účinnější.
+:::
+::: {.column}
+![](img/ts-prehrati.jpg)
+:::
+::::
+
+::: notes
+Řešení: η\_léto = 1 − 298,15/813,15 = 63,3 %; η\_zima = 1 − 288,15/813,15 = 64,6 %; rozdíl ≈ 1,2 procentního bodu. Skutečné účinnosti jsou kolem 40 %, trend je ale stejný.
+:::
+
+## Příklad 2 – řešení
+
+**Zadání:** Pára vstupuje do turbíny o teplotě 540 °C. V létě kondenzuje při 25 °C, v zimě (studenější chladicí voda) při 15 °C. Pomocí Carnotovy účinnosti odhadněte, o kolik je cyklus v zimě účinnější.
+
+**Léto:** η = 1 − 298,15 / 813,15 ≈ **63,3 %**
+
+**Zima:** η = 1 − 288,15 / 813,15 ≈ **64,6 %**
+
+⇒ v zimě o ≈ **1,2 p. b.** více (horní hranice – reálně η ≈ 40 %).
+
+::: notes
+Řešení: η\_léto = 1 − 298,15/813,15 = 63,3 %; η\_zima = 1 − 288,15/813,15 = 64,6 %; rozdíl ≈ 1,2 procentního bodu. Skutečné účinnosti jsou kolem 40 %, trend je ale stejný.
+:::
+
+## Příště
+
+Virtuální exkurze **Temelín**. **Jaderná elektrárna = také R-C cyklus:** teplo nedodává kotel, ale **parogenerátor** – pára je sytá (podkritický cyklus bez přehřátí).
+
+![](img/priste.png)
+
+## Děkuji za pozornost
+
+**How does a Steam Turbine Work?** (Lesics, YouTube)\
+<https://www.youtube.com/watch?v=SPg7hOxFItI>
+
+![](img/video.png)

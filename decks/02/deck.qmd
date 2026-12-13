@@ -242,7 +242,7 @@ Vztah mezi těmito tepelnými kapacitami (při konstantním tlaku a objemu) udá
 
 **Výsledek:** A = 27 kJ, F = 90 kN
 
-## Cvičný test
+## Opakování – otázky
 
 - Nakreslete do p-V diagramu izotermu.
 - Co je absolutní tlak?

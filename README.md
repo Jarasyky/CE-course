@@ -8,6 +8,10 @@ Slides for my cvičení in *Člověk a energie* (ZČU FST), written in Quarto an
   - `09`: podniková energetika, ported from Richter's `ce_cv9_prezentace.pptx`.
   - `12`: větrné elektrárny, from Richter's extended podklady (`CE/12/`) and the college's old cv13 deck. `tools/plot_power_curve.py` draws its power curve.
   - `02`, `04`: ported from my hand-made decks to shape the template. The NAS still has the originals; `make publish` won't overwrite them without `FORCE=1`.
+  - `01`, `03`, `06`, `07`, `08`: also ported from my hand-made decks on the NAS. In `01` the unit tables are real tables and the unit definitions are the 2019 ones.
+  - `10`: vodní elektrárny, new; from the college's old cv12 deck and text (its numbering has water as cv12). The calculations are ours.
+  - `11`: slunce, rebuilt from the published `11cviceni-CE-Sýkora-2026.pptx`.
+  - `05` has no deck (excursion to Doosan Škoda Power).
 - `templates/zcu-reference.pptx`: the pandoc reference-doc in the official FST style, in git. `make template` rebuilds it with `tools/make_reference.py` from pandoc's default file and the pictures in `templates/assets/`.
   - Design: *FST-vzor prezentace 16x9.pptx*, the faculty's template, on [fst.zcu.cz → Studenti](https://www.fst.zcu.cz/cs/Students/). Colours: the 2025 *Logomanuál ZČU* on [zcu.cz → Média](https://www.zcu.cz/cs/University/Media/).
   - Ours differs in smaller body text (20/18 pt), a higher content area, and the course name and slide number in the footer.

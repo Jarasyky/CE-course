@@ -375,7 +375,7 @@ Fázové přechody – kapalina, mokrá pára, pára.
 
 ## Příště
 
-- Test 2.
+- Exkurze do Doosan Škoda Power, potom **Rankin-Clausiův cyklus** a parní turbína.
 
 ![](img/s26.png)
 

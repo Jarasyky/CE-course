@@ -1,0 +1,316 @@
+---
+title: "KKE/CE – Člověk a Energie"
+subtitle: |
+  ZS 2026/2027\
+  7. cvičení
+output-file: 7cviceni-CE-Sýkora-2026
+---
+
+<!--
+Převedeno z 7cviceni-CE-Sýkora-2026.pptx (ruční verze na NASu).
+-->
+
+## Plán cvičení – jaderná elektrárna
+
+- Opakování – Rankin-Clausiův cyklus
+- Tlakovodní jaderná elektrárna – tři okruhy
+  - primární, sekundární a terciální okruh
+- Virtuální exkurze – JE Temelín
+- Reaktor
+  - palivo, palivová kazeta, rychlokurz jaderné fyziky
+- Příklad 1
+
+## Opakování – Rankin-Clausiův cyklus
+
+:::: {.columns}
+::: {.column}
+![](img/opakovani.png)
+:::
+::: {.column}
+**Připomenutí**
+
+- 1–2 čerpadlo, 2–3 kotel, 3–4 turbína, 4–1 kondenzátor
+- η = 1 − Q~out~ / Q~in~
+- Nižší teplota kondenzace ⇒ vyšší účinnost
+
+**Dnes**\
+Jaderná elektrárna je **také R-C cyklus** – kotel nahrazuje reaktor a parogenerátor.
+:::
+::::
+
+::: notes
+Navázání na 6. cvičení. R-C cyklus: 1–2 čerpadlo, 2–3 kotel, 3–4 turbína, 4–1 kondenzátor. Dnes: v jaderné elektrárně je sekundární okruh přesně tento R-C cyklus, jen kotel nahrazuje reaktor + parogenerátor.
+
+Nahoře schéma R-C cyklu, dole R-C cyklus v T-s diagramu.
+:::
+
+## Tlakovodní jaderná elektrárna
+
+:::: {.columns}
+::: {.column}
+![](img/pwr-okruhy.png)
+:::
+::: {.column}
+**Tři oddělené okruhy**
+
+**Primární okruh (I. O.)**\
+Odvádí teplo z reaktoru, voda pod vysokým tlakem; předává teplo do II. O.
+
+**Sekundární okruh (II. O.)**\
+Teplem z I. O. vyrábí páru, která roztáčí turbínu – **R-C cyklus**.
+
+**Terciální okruh**\
+Odvádí teplo z kondenzátoru turbíny do chladicích věží.
+:::
+::::
+
+::: notes
+Tři okruhy. Primární: přenos tepla z aktivní zóny, voda pod vysokým tlakem nevře (Temelín 15,7 MPa, Dukovany 12,3 MPa). Sekundární: čistá demivoda, pára roztáčí turbínu. Terciální: odvádí teplo z kondenzátoru do chladicích věží. Okruhy jsou oddělené – voda z primáru (radioaktivní) se nikdy nedostane do turbíny.
+:::
+
+## Primární okruh
+
+:::: {.columns}
+::: {.column}
+**15,7 MPa** – tlak v I. O. v Temelíně (Dukovany 12,3 MPa)
+
+**≈ 300 °C** – voda díky vysokému tlaku **nevře**
+
+**Odvádí teplo z reaktoru**
+
+- obsahuje reaktor, parogenerátor, čerpadla a kompenzátor objemu (+ barbotážní nádrž)
+- cirkuluje demivoda s kyselinou boritou (H~3~BO~3~) – bor pohlcuje neutrony a pomáhá řídit reakci
+:::
+::: {.column}
+![](img/primar.png)
+:::
+::::
+
+::: notes
+Primární okruh zajišťuje přenos tepla z aktivní zóny reaktoru. Voda je pod vysokým tlakem (Temelín 15,7 MPa, Dukovany 12,3 MPa), aby nevřela. V primárním okruhu cirkuluje demivoda s kyselinou boritou (H3BO3) pro řízení reakce – bor pohlcuje neutrony.
+:::
+
+## Součásti primárního okruhu
+
+**Reaktor**\
+Srdce elektrárny – v aktivní zóně probíhá štěpná reakce, teplo přebírá voda I. O.
+
+**Parogenerátor (PG)**\
+Trubkový výměník (≈ 11 000 trubiček) – teplo z I. O. mění vodu II. O. na páru.
+
+**Hlavní cirkulační čerpadla**\
+Udržují nepřetržitý oběh vody mezi reaktorem a parogenerátorem.
+
+**Kompenzátor objemu (KO) + barbotážní nádrž**\
+Udržuje tlak v I. O. a vyrovnává změny objemu vody s teplotou.
+
+::: notes
+Reaktor: srdce JE, štěpná reakce v aktivní zóně. Parogenerátor: jednoduchý trubkový výměník (cca 11 tisíc trubiček), voda z I. O. teče trubkami, na plášťové straně se vyrábí pára II. O. Hlavní cirkulační čerpadla: nepřetržitý oběh reaktor – PG. Kompenzátor objemu: udržuje tlak a vyrovnává objemové změny vody s teplotou (přidáním páry nebo vody). Barbotážní nádrž: pomocné řízení tlaku – sem se vypouští pára z kompenzátoru objemu.
+:::
+
+## Sekundární a terciální okruh
+
+:::: {.columns}
+::: {.column}
+**Sekundární okruh = R-C cyklus**
+
+- čistá demivoda → pára v parogenerátoru
+- pára roztáčí turbínu a generátor
+- kondenzuje v kondenzátoru, čerpadla ji vrací do PG
+:::
+::: {.column}
+**Terciální okruh**
+
+- vodní strana kondenzátoru, chladicí věže, čerpadla
+- ochlazená voda se vrací zpět, část se odpaří nebo vypustí
+
+**120 000 t/h** – průtok terciálním okruhem Temelína (≈ 33 t/s)
+
+**≈ 15 t/s** – vody proteče jednou chladicí věží
+
+**2/3** tepla z reaktoru odchází přes kondenzátor do věží (viz Příklad 1)
+:::
+::::
+
+::: notes
+Sekundární okruh přijímá teplo z primárního okruhu a ohřívá čistou demivodu, která se mění na páru a roztáčí turbínu napojenou na generátor. Terciální okruh odvádí teplo z kondenzátoru do chladicích věží. Temelín: průtok terciálním okruhem 120 000 t/h (\~30 t/s), jednou chladicí věží \~15 t/s.
+:::
+
+## Virtuální exkurze – JE Temelín
+
+:::: {.columns}
+::: {.column}
+**Virtuální prohlídka JE Temelín (ČEZ)**\
+2 bloky VVER 1000, tlakovodní reaktory
+
+**Najděte v prohlídce**
+
+- reaktor a kontejnment
+- parogenerátor a kompenzátor objemu
+- turbínu a generátor
+- chladicí věže
+:::
+::: {.column}
+![](img/pwr-okruhy.png)
+:::
+::::
+
+::: notes
+Virtuální prohlídka JE Temelín. Nechat studenty hledat jednotlivé části tří okruhů.
+:::
+
+## Reaktor
+
+:::: {.columns}
+::: {.column}
+**Aktivní zóna (AZ)**\
+Atomy ^235^U se štěpí zpomalenými (**moderovanými**) neutrony.
+
+**Palivo**\
+Obohacený uran: ^238^U + ≈ 4 % ^235^U (přírodní uran ≈ 0,7 % ^235^U).
+
+**Moderátor = chladivo**\
+U našich reaktorů (VVER) obojí zajišťuje **lehká voda** H~2~O.
+
+**Reaktor se skládá z**
+
+- tlakové nádoby a vnitřních komponent
+- řídicích a havarijních tyčí
+- palivových tyčí
+:::
+::: {.column}
+![](img/vver.jpg)
+:::
+::::
+
+::: notes
+V aktivní zóně se štěpí U235 zpomalenými (moderovanými) neutrony. Palivo: obohacený uran (U238 + \~4 % U235), přírodní uran má jen \~0,7 % U235. U VVER je moderátor i chladivo lehká voda. Části: tlaková nádoba, vnitřní komponenty, řídicí a havarijní tyče (bor, kadmium), palivové tyče.
+:::
+
+## Reaktor – řez
+
+![](img/reaktor-rez.png)
+
+::: notes
+Řez tlakovodním reaktorem: tlaková nádoba, aktivní zóna s palivovými a řídicími tyčemi, vstup studené (295 °C) a výstup teplé (320 °C) vody, víko se svorníky, blok ochranných trub se zapouzdřenými mechanismy řídicích tyčí a vývody měření.
+:::
+
+## Palivová kazeta a palivový proutek
+
+:::: {.columns}
+::: {.column}
+**163** palivových kazet tvoří aktivní zónu (+ 61 regulačních tyčí)
+
+**312** palivových proutků v kazetě (+ 18 vodicích trubek, 1 měřicí)
+
+**≈ 300** peletek UO~2~ v jednom proutku
+
+**Zr** – proutek je trubka ze slitiny zirkonia, plněná heliem
+:::
+::: {.column}
+![](img/kazeta.jpg)
+:::
+::::
+
+::: notes
+Aktivní zóna Temelína: 163 palivových kazet a 61 regulačních tyčí. Kazeta: 312 palivových proutků, 18 vodicích trubek pro regulační tyče, 1 centrální měřicí trubka (teplota, výkon – fluence neutronů). Proutek: trubka ze slitiny zirkonia (odolná, málo pohlcuje neutrony), \~300 peletek obohaceného uranu, vyplněno inertním plynem (helium).
+:::
+
+## Rychlokurz jaderné fyziky: kritický reaktor
+
+1 neutron ze štěpení ⇒ právě 1 další štěpení. Počet štěpení je konstantní ⇒ **stabilní výkon**.
+
+![](img/kriticky.png)
+
+::: notes
+Smyslem řízení reaktoru je udržet reakci kritickou: počet štěpení je konstantní a neroste exponenciálně (jako v jaderné bombě). Voda zpomaluje (moderuje) neutrony, regulační tyče z boru neutrony pohlcují.
+:::
+
+## Rychlokurz jaderné fyziky: podkritický reaktor
+
+1 neutron ⇒ méně než jedno další štěpení – regulační tyče pohltí neutrony, reakce utichá.
+
+Ale neutrony přímo ze štěpení ^235^U jsou jen **99,4 %** všech neutronů.
+
+![](img/podkriticky.png)
+
+::: notes
+Zasunutím regulačních tyčí se neutrony pohltí a reakce utichá. Neutrony uvolněné přímo při štěpení (okamžité) tvoří jen 99,4 % – zbytek jsou zpožděné neutrony (další snímek).
+:::
+
+## Rychlokurz jaderné fyziky: zpožděné neutrony
+
+**0,6 %** neutronů je zpožděných – poločas až 55–90 s.
+
+**≈ 6 %** – zbytkový výkon po SCRAMu (Trip) reaktoru.
+
+![](img/zpozdene.png)
+
+::: notes
+Zbylých 0,6 % neutronů jsou zpožděné neutrony – vznikají z rozpadu štěpných produktů s poločasem až 55–90 s. Díky nim je reaktor řiditelný. Při SCRAMu (Trip, rychlém odstavení) výkon prudce klesne, ale zůstane zbytkový (reziduální) výkon cca 6 % – proto se musí reaktor chladit i po odstavení.
+:::
+
+## Co si zapamatovat
+
+**Primární okruh**\
+Reaktor, kompenzátor objemu (KO), parogenerátor (PG), čerpadla; vysoký tlak ⇒ voda nevře.
+
+**Sekundární okruh**\
+R-C cyklus: parogenerátor → turbína → kondenzátor → čerpadlo.
+
+**Terciální okruh**\
+Vodní strana kondenzátoru, chladicí věže, čerpadla.
+
+**Reaktor**\
+^235^U se štěpí moderovanými neutrony; voda = moderátor i chladivo; kritický reaktor ⇒ konstantní počet štěpení.
+
+## Příklad 1
+
+:::: {.columns}
+::: {.column}
+**Zadání:** Jeden blok JE Temelín má tepelný výkon reaktoru 3 120 MW a do sítě dodává elektrický výkon 1 080 MW. Teplo z kondenzátoru odvádí terciální okruh s průtokem chladicí vody 120 000 t/h. Ostatní ztráty zanedbejte. Určete:
+
+a) účinnost bloku,
+b) tepelný výkon odváděný terciálním okruhem,
+c) o kolik °C se chladicí voda v kondenzátoru ohřeje (c = 4,18 kJ·kg^−1^·K^−1^).
+:::
+::: {.column}
+![](img/pwr-okruhy.png)
+:::
+::::
+
+::: notes
+Řešení: a) η = 1 080 / 3 120 = 0,346 = 34,6 %; b) Q\_out = 3 120 − 1 080 = 2 040 MW; c) ṁ = 120 000 000 kg / 3 600 s = 33 333 kg/s; Δt = Q\_out / (ṁ·c) = 2 040 000 kW / (33 333 · 4,18) ≈ 14,6 °C. Srovnání: uhelná elektrárna z 6. cvičení ≈ 38 % – JE má sytou páru s nižšími parametry, proto nižší účinnost.
+:::
+
+## Příklad 1 – řešení
+
+**Zadání:** Jeden blok JE Temelín má tepelný výkon reaktoru 3 120 MW a do sítě dodává elektrický výkon 1 080 MW. Teplo z kondenzátoru odvádí terciální okruh s průtokem chladicí vody 120 000 t/h. Ostatní ztráty zanedbejte. Určete:
+
+a) účinnost bloku,
+b) tepelný výkon odváděný terciálním okruhem,
+c) o kolik °C se chladicí voda v kondenzátoru ohřeje (c = 4,18 kJ·kg^−1^·K^−1^).
+
+**a)** η = 1 080 / 3 120 ≈ **34,6 %**
+
+**b)** Q~out~ = 3 120 − 1 080 = **2 040 MW**
+
+**c)** ṁ = 120 000 000 kg / 3 600 s ≈ 33 333 kg/s\
+Δt = Q~out~ / (ṁ · c) = 2 040 000 / (33 333 · 4,18) ≈ **14,6 °C**
+
+::: notes
+Řešení: a) η = 1 080 / 3 120 = 0,346 = 34,6 %; b) Q\_out = 3 120 − 1 080 = 2 040 MW; c) ṁ = 120 000 000 kg / 3 600 s = 33 333 kg/s; Δt = Q\_out / (ṁ·c) = 2 040 000 kW / (33 333 · 4,18) ≈ 14,6 °C. Srovnání: uhelná elektrárna z 6. cvičení ≈ 38 % – JE má sytou páru s nižšími parametry, proto nižší účinnost.
+:::
+
+## Příště
+
+**Jaderná bezpečnost** – dohled, bezpečnostní systémy, nejvýznamnější havárie
+
+![](img/priste.png)
+
+## Děkuji za pozornost
+
+**Nuclear Energy Explained: How does it work?** (Kurzgesagt, YouTube)\
+<https://www.youtube.com/watch?v=rcOFV4y5z8c>
+
+![](img/video.png)

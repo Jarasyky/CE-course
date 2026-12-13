@@ -1,0 +1,258 @@
+---
+title: "KKE/CE – Člověk a Energie"
+subtitle: |
+  ZS 2026/2027\
+  3. cvičení
+output-file: 3cviceni-CE-Sýkora-2026
+---
+
+<!--
+Převedeno z 3cviceni-CE-Sýkora-2026.pptx (ruční verze na NASu).
+-->
+
+## Plán cvičení – termodynamika
+
+- Teplo a práce jako procesní veličiny
+- Kruhový děj a tepelný stroj
+- Carnotův cyklus
+  - bilance tepla a práce v jednotlivých dějích
+  - účinnost
+- 2\. věta termodynamiky
+- Vratné a nevratné procesy
+- Entropie
+  - vratně dodané teplo, T-s diagram
+- Příklady 1–5
+
+## Teplo a práce jako procesní veličiny
+
+:::: {.columns}
+::: {.column}
+![](img/cesty.png)
+:::
+::: {.column}
+- Ze stavu 1 do stavu 2 vedou různé cesty – např. po křivce p~1~(V) nebo p~2~(V).
+- Práce je plocha pod křivkou (A = ∫p dV) → po každé cestě jiná.
+- Podle 1. věty (Q = ΔU + A) je pak jiné i dodané teplo.
+- Teplo a práce: **procesní veličiny** – závisí na cestě. U, p, V, T: **stavové veličiny**.
+
+**Teplo Q** – Q > 0 látka přijímá, Q < 0 odevzdává
+
+**Práce A** – A > 0 koná plyn, A < 0 koná okolí (plyn je stlačován)
+:::
+::::
+
+## Kruhový děj → tepelný stroj
+
+:::: {.columns}
+::: {.column}
+- Kruhový děj: plyn jde z 1 do 2 po jedné křivce a zpět po druhé – vrátí se do výchozího stavu.
+- Za cyklus vykoná práci rovnou ploše uzavřené křivkou: ∮dA ≠ 0.
+- U je stavová veličina ⇒ ∮dU = 0 ⇒ z 1. věty **A = Q**.
+- Celkové teplo Q = Q~1~ + Q~2~: stroj přijímá teplo Q~1~ z ohřívače a část |Q~2~| musí odevzdat chladiči:
+
+**Q~1~ = A + |Q~2~|**
+
+**Jaký cyklus získá z tepla Q~1~ co nejvíce práce?** → Carnotův cyklus
+:::
+::: {.column}
+![](img/tepelny-stroj.png)
+:::
+::::
+
+## Tepelný stroj – Carnotův cyklus
+
+:::: {.columns}
+::: {.column}
+![](img/carnot-pv.png)
+:::
+::: {.column}
+- Nejvíce práce dává ideální **vratný** kruhový cyklus – reálné cykly mají účinnost vždy menší.
+- Model: bezeztrátový píst ve válci mezi dvěma lázněmi, ohřívač T~1~ > chladič T~2~.
+
+**4 vratné děje**\
+1 → 2 izotermická expanze (T~1~ = konst.)\
+2 → 3 adiabatická expanze (Q = 0)\
+3 → 4 izotermická komprese (T~2~ = konst.)\
+4 → 1 adiabatická komprese (Q = 0)
+:::
+::::
+
+## Carnotův cyklus – bilance tepla a práce
+
+Adiabatické práce se vyruší (A~2~ + A~4~ = 0): **A = Q~1~ + Q~2~ = nR·ln(V~2~/V~1~)·(T~1~ − T~2~)**
+
+Q~2~ < 0 je teplo odevzdané do chladiče = **ztracené teplo, nikdy není nulové**.
+
+| Děj | Podmínka | Teplo Q | Práce A | Znaménko |
+|---|---|---|---|---|
+| 1 → 2 izotermická expanze | T~1~ = konst., dU = 0 | Q~1~ = nRT~1~·ln(V~2~/V~1~) | A~1~ = Q~1~ | **Q~1~ > 0**, A~1~ > 0 |
+| 2 → 3 adiabatická expanze | Q = 0 | 0 | A~2~ = −nC~V~(T~2~ − T~1~) | A~2~ > 0 |
+| 3 → 4 izotermická komprese | T~2~ = konst., dU = 0 | Q~2~ = nRT~2~·ln(V~4~/V~3~) | A~3~ = Q~2~ | **Q~2~ < 0**, A~3~ < 0 |
+| 4 → 1 adiabatická komprese | Q = 0 | 0 | A~4~ = −nC~V~(T~1~ − T~2~) | A~4~ < 0 |
+
+::: notes
+Odvození není nutné znát (záchytné body: účinnost bez odvození). Důležité jsou znaménka tepla a práce v jednotlivých dějích.
+:::
+
+## Carnotův cyklus – účinnost
+
+- Účinnost tepelného stroje = vykonaná práce / teplo přijaté od ohřívače:
+  - η = A / Q~1~ = (Q~1~ − |Q~2~|) / Q~1~ = **1 − |Q~2~| / Q~1~**
+- Pro Carnotův cyklus závisí jen na teplotách ohřívače a chladiče (v kelvinech!) – nezávisí na druhu plynu ani na délce větví cyklu.
+- Protože T~2~ ≠ 0, je účinnost vždy menší než 100 %.
+- Carnotova věta: stroje s nevratnými (reálnými) cykly mají v témže teplotním rozsahu účinnost nižší: η < η~C~
+
+**η~C~ = (T~1~ − T~2~) / T~1~ = 1 − T~2~ / T~1~**
+
+**Například:** T~1~ = 800 K, T~2~ = 300 K → η~C~ = 1 − 300/800 = **62,5 %**
+
+## 2. věta termodynamiky
+
+Dodané teplo se zčásti přemění na práci a zčásti je odvedeno do chladiče: **Q~1~ = A + |Q~2~|**. Teplo Q~2~ nikdy není rovno nule.
+
+**Kelvin, Planck**\
+Nelze periodicky odebírat teplo z jednoho tělesa a přeměňovat ho na stejně velkou mechanickou práci.
+
+**Clausius**\
+Teplo samovolně přechází z tělesa teplejšího na těleso chladnější, nikdy naopak – ztracené teplo se samo nevrátí do ohřívače.
+
+**Ostwald**\
+Nelze sestrojit perpetuum mobile 2. druhu – tepelný stroj potřebuje vždy ohřívač i chladič.
+
+## Vratné a nevratné procesy
+
+:::: {.columns}
+::: {.column}
+**Vratný (ideální) děj**
+
+- posloupnost rovnovážných stavů
+- může proběhnout oběma směry, soustava i okolí se vrátí do původního stavu
+- teoretická idealizace (Carnotův cyklus, ideální adiabata)
+
+**ΔS = 0** (izolovaná soustava)
+:::
+::: {.column}
+**Nevratný (reálný) děj**
+
+- posloupnost nerovnovážných stavů
+- probíhá jen jedním směrem – k návratu je nutná energie z vnějšku
+- všechny reálné děje: expanze plynu do míst nižšího tlaku, tření, přenos tepla při konečném rozdílu teplot
+
+**ΔS > 0** (izolovaná soustava)
+:::
+::::
+
+## Entropie (S)
+
+:::: {.columns}
+::: {.column}
+- Stavová veličina – **míra neurčitosti** systému (kolika způsoby lze daný stav uskutečnit).
+- Populární „míra neuspořádanosti“ je nepřesná – neuspořádanost sama není definována.
+- Samovolné děje vedou do pravděpodobnějších (méně využitelných) stavů – entropie roste.
+- V rovnováze je entropie izolované soustavy maximální.
+- Princip růstu entropie = nejobecnější formulace 2. věty.
+:::
+::: {.column}
+**dS = dQ / T**\
+[S] = J·K^−1^\
+měrná s: J·kg^−1^·K^−1^
+
+**ΔS ≥ 0** (v izolované soustavě)\
+= … vratné děje\
+\> … nevratné děje
+:::
+::::
+
+::: notes
+Na závěr cvičení: video Veritasium – The Most Misunderstood Concept in Physics (entropie jako míra rozptýlení energie, ne „nepořádek“).
+:::
+
+## Vratně dodané teplo – T-s diagram
+
+:::: {.columns}
+::: {.column}
+![](img/ts-teplo.png)
+:::
+::: {.column}
+- V technické termodynamice se entropie používá k výpočtu vratně dodaného tepla:
+
+**dQ = T·dS → Q = ∫ T dS**
+
+- V T-s diagramu (tepelný diagram) je teplo rovno **ploše pod křivkou** děje.
+- dS > 0 … teplo přivedené\
+  dS < 0 … teplo odvedené
+:::
+::::
+
+## Carnotův cyklus v T-s diagramu
+
+:::: {.columns}
+::: {.column}
+![](img/carnot-ts.png)
+:::
+::: {.column}
+- Vratná adiabata je zároveň **izoentropa** (svislé úsečky) – teplo je nulové.
+- Izotermy jsou vodorovné úsečky:\
+  Q~p~ = T~1~(S~2~ − S~1~), Q~o~ = T~2~(S~2~ − S~1~)
+- Práce A = Q~p~ − Q~o~ = plocha obdélníku 1-2-3-4.
+
+**η~C~ = (Q~p~ − Q~o~) / Q~p~ = 1 − T~2~ / T~1~**
+
+- Reálná adiabatická expanze (turbína) není izoentropická – entropie roste → udává se izoentropická účinnost.
+:::
+::::
+
+## Příklad 1
+
+:::: {.columns}
+::: {.column}
+**Zadání:** Obecný tepelný cyklus (viz obrázek) pracuje mezi teplotami t~1~ = 450 °C a t~2~ = 100 °C a entropiemi s~1~ = 1,56 kJ·kg^−1^·K^−1^ a s~2~ = 6,85 kJ·kg^−1^·K^−1^. Jaká je účinnost cyklu, jestliže přírůstek entropie vlivem ztrát je Δs = 1,59 kJ·kg^−1^·K^−1^?
+
+**Nápověda:** plochy lichoběžníku a kosodélníku rozdělte na obdélníky a trojúhelníky; teploty převeďte na kelviny.
+
+**Výsledek:** η ≈ 0,364
+:::
+::: {.column}
+![](img/priklad1.png)
+:::
+::::
+
+## Příklad 2
+
+**Zadání:** V kalorimetru o tepelné kapacitě 220 J·K^−1^ je 300 ml vody o teplotě 20 °C. Do vody hodíme ocelový předmět o teplotě 470 °C a hmotnosti 150 g. Určete výslednou teplotu soustavy (voda, kalorimetr, ocel) po ustálení. c~vody~ = 4180 J·kg^−1^·K^−1^, c~oceli~ = 469 J·kg^−1^·K^−1^.
+
+**Nápověda:** kalorimetrická rovnice – teplo odevzdané ocelí = teplo přijaté vodou a kalorimetrem:\
+m~o~c~o~(t~o~ − t) = (m~v~c~v~ + C~k~)(t − t~v~)
+
+**Výsledek:** t ≈ 40,5 °C
+
+## Příklad 3
+
+**Zadání:** Do 5 litrů vody o teplotě 18 °C hodíme 300 g měděný váleček o teplotě 70 °C. O kolik stupňů se voda ohřeje po ustálení teploty? Tepelná výměna nastane jen mezi vodou a válečkem. c~vody~ = 4180 J·kg^−1^·K^−1^, c~mědi~ = 383 J·kg^−1^·K^−1^.
+
+**Nápověda:** m~Cu~c~Cu~(t~Cu~ − t) = m~v~c~v~(t − t~v~); 5 l vody ≈ 5 kg.
+
+**Výsledek:** Δt ≈ 0,28 °C (příklad ukazuje, jak obtížné je ohřát vodu)
+
+## Příklad 4
+
+**Zadání:** Kolik bude stát ohřátí 1 litru vody na čaj v rychlovarné konvici z 18 °C na 100 °C? c~vody~ = 4180 J·kg^−1^·K^−1^, příkon konvice 2000 W, účinnost 85 %, cena elektřiny 4,61 Kč/kWh.
+
+**Nápověda:** Q = m·c·Δt; spotřebovaná energie E = Q / η; 1 kWh = 3,6 MJ.
+
+**Výsledek:** cena ≈ 0,52 Kč
+
+## Příklad 5
+
+**Zadání:** Plyn v tepelném motoru přijal od ohřívače 0,5 MJ tepla a chladiči odevzdal 350 kJ tepla. a) Jaká je účinnost motoru? b) Jakou celkovou práci motor vykonal při 10 000 cyklech?
+
+**Nápověda:** η = 1 − Q~2~ / Q~1~; práce jednoho cyklu A = η·Q~1~.
+
+**Výsledek:** η = 30 %, A~celk~ = 1,5 GJ
+
+## Děkuji za pozornost
+
+**The Most Misunderstood Concept in Physics** (Veritasium, YouTube)\
+<https://www.youtube.com/watch?v=DxL2HoqLbyA>
+
+![](img/video.png)

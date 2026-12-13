@@ -1,0 +1,476 @@
+---
+title: "KKE/CE – Člověk a Energie"
+subtitle: |
+  ZS 2026/2027\
+  10. cvičení
+output-file: 10cviceni-CE-Sýkora-2026
+---
+
+<!--
+Zdroje: CE_CV12_text.docx a CE_CV12_prez.pptx (Pospíchal, staré číslování: cv12 = voda). Výpočty jsou nové.
+-->
+
+## Plán cvičení – vodní elektrárny
+
+- Opakování – podniková energetika
+- Vodní elektrárny v ČR, typy a vodní turbíny
+  - **výpočet: výkon vodní elektrárny**
+- Vltavská kaskáda
+- Virtuální exkurze
+  - Lipno I, Štěchovice I a II, Dlouhé stráně
+  - **výpočet: kolik energie uloží Dlouhé stráně**
+
+## Opakování – podniková energetika
+
+**Elektřina** – výroba a spotřeba musí být v každém okamžiku v rovnováze.
+
+**Proměnlivá výroba** z větru a slunce → přebytky, někdy i záporné ceny.
+
+**Řešení** – řízení spotřeby, flexibilní zdroje, přeshraniční výměna, **akumulace**.
+
+**Otázka: která elektrárna umí elektřinu ve velkém i uložit?**
+
+::: notes
+Navázání na 9. cvičení. Vodní elektrárny jsou v tom výjimečné: akumulační najedou během minut a přečerpávací navíc umí přebytečnou elektřinu odebrat a uložit. Dnes uvidíme jak.
+:::
+
+## Jak pracuje vodní elektrárna
+
+**Polohová energie vody → kinetická a tlaková energie → rotace turbíny → elektřina**
+
+**P = ρ · g · Q · H · η**
+
+| Veličina | Význam |
+|---|---|
+| ρ [kg/m³] | hustota vody, 1 000 kg/m³ |
+| g [m/s²] | tíhové zrychlení, 9,81 m/s² |
+| Q [m³/s] | průtok turbínou (hltnost) |
+| H [m] | spád – rozdíl hladin |
+| η [–] | účinnost turbíny, generátoru a přivaděče, obvykle 0,8–0,9 |
+
+::: notes
+Odkud se vzorec bere: za sekundu proteče turbínou hmotnost vody ṁ = ρ · Q (rovnice kontinuity ze 4. cvičení). Tato voda klesne o výšku H, a odevzdá tedy výkon ṁ · g · H. Skutečný výkon je menší o ztráty v přivaděči, turbíně a generátoru.
+
+Na rozdíl od tepelné elektrárny tu nic neomezuje Carnotova účinnost, protože nejde o tepelný stroj. Proto je účinnost tak vysoká.
+
+Stejný výkon dá velký průtok při malém spádu i malý průtok při velkém spádu. Podle toho se volí typ turbíny.
+:::
+
+## Vodní elektrárny v ČR
+
+Přibližně **3 %** výroby elektřiny (2018). Velké elektrárny (nad 10 MW): 11 zdrojů, 1 918 MW. Malé vodní elektrárny (MVE, do 10 MW): asi 1 600 zdrojů, 340 MW.
+
+| Elektrárna | Typ | Výkon [MW] | Spuštění | Řeka |
+|---|---|---|---|---|
+| **Dlouhé stráně** | přečerpávací | 650 | 1996 | Divoká Desná |
+| **Dalešice** | přečerpávací | 480 | 1978 | Jihlava |
+| **Orlík** | akumulační | 364 | 1961–62 | Vltava |
+| **Slapy** | akumulační | 144 | 1954–55 | Vltava |
+| **Lipno I** | akumulační | 120 | 1959 | Vltava |
+| **Štěchovice II** | přečerpávací | 45 | 1947, nová 1996 | Vltava |
+| Kamýk, Štěchovice I, Vranov, Vrané | akumulační | 40; 22,5; 18,9; 13,8 | 1934–61 | Vltava, Dyje |
+| Střekov | průtočná | 19,5 | 1936 | Labe |
+
+::: notes
+Údaje jsou z podkladu ke cvičení a platí k roku 2018. Z 1 918 MW velkých elektráren připadá 1 175 MW na přečerpávací a 743 MW na akumulační a průtočné.
+
+V roce 2018 dodaly klasické vodní elektrárny přibližně 1 545 GWh a přečerpávací 1 055 GWh.
+:::
+
+## Výroba: klasické vodní × přečerpávací
+
+**Klasické vodní** (nahoře) – výroba kolísá podle toho, jak je rok vodný.\
+**Přečerpávací** (dole) – výroba do roku 2015 rostla: stále častěji vyrovnávají proměnlivé zdroje.
+
+![](img/vyvoj.png)
+
+::: notes
+Vlevo instalovaný výkon, vpravo hrubá výroba v letech 2009–2018. Instalovaný výkon se téměř nemění, takže rozdíly ve výrobě nejsou dané novými elektrárnami. U klasických rozhoduje počasí, u přečerpávacích to, jak často je síť potřebuje.
+:::
+
+## Malé vodní elektrárny
+
+**1933** – 11 700 elektráren. **1979** – jen asi 100, většinu zrušilo úřední rozhodnutí. **80. léta** – návrat. Dnes jsou vhodná místa skoro obsazená; zbývají hlavně malé spády kolem 2 m.
+
+| Rok | Počet | Instalovaný výkon [MW] | Roční výroba [MWh] |
+|---|---|---|---|
+| 1933 | 11 700 | 150 | 200 000 |
+| 1980 | 135 | 10 | 30 000 |
+| 1985 | 250 | 20 | 80 000 |
+| 1990 | 900 | 65 | 170 000 |
+| 1995 | 1 200 | 200 | 500 000 |
+| 2001 | 1 380 | 275 | 710 000 |
+
+::: notes
+Malé vodní elektrárny dřív zásobovaly obce, podniky i jednotlivce. V 50. až 70. letech jich většina skončila z politických a hospodářských důvodů: v roce 1953 jich bylo 4 392, v roce 1966 už jen 450 a na konci 70. let 109. Často se rušily jen administrativně a objekty pak chátraly.
+
+Otázka pro studenty: kolik výkonu připadá na jednu elektrárnu v roce 1933 a kolik v roce 2001? (13 kW a 200 kW.)
+:::
+
+## Tři typy vodních elektráren
+
+| Typ | Odkud bere vodu | Zatížení | Příklad |
+|--------------|--------------------------------|--------------------------|-------------------|
+| **Průtočná** | okamžitý průtok řeky, bez velké nádrže | základní | Střekov, většina MVE |
+| **Akumulační** | nádrž za přehradou | pološpičkové a špičkové | Orlík, Slapy, Lipno I |
+| **Přečerpávací** | horní nádrž, kterou si sama naplní | špičkové | Dlouhé stráně, Dalešice, Štěchovice II |
+
+::: notes
+Základní zatížení znamená nepřetržitou výrobu, špičkové jen několik hodin denně, kdy je spotřeba nejvyšší. Průtočná elektrárna si vybrat nemůže: co nevyrobí hned, to odteče. Akumulační a přečerpávací se zapínají podle potřeby sítě, protože najedou během několika minut.
+:::
+
+## Průtočné elektrárny
+
+- Výkon závisí na **okamžitém průtoku a spádu** – část MVE pracuje jen sezónně.
+- Malé spády, zhruba do 20 m → Kaplanova nebo Bánkiho turbína.
+
+![](img/prutocna.jpg)
+
+::: notes
+Na schématu derivační elektrárna: jez vzduje vodu, náhon ji vede přes česle a lapač písku na turbínu a odpadní kanál ji vrací do původního řečiště.
+:::
+
+## Akumulační elektrárny
+
+:::: {.columns}
+::: {.column}
+![](img/akumulacni.jpg)
+:::
+::: {.column}
+- **Přehrada vytváří spád i zásobu vody** – vyrábí, když je elektřina potřeba.
+- Pološpičkové a špičkové zatížení, rychlý náběh.
+
+**Nádrž slouží i jinak**
+
+- ochrana před povodněmi
+- voda pro vodárny, průmysl a zemědělství
+- plavba a rekreace
+:::
+::::
+
+::: notes
+Cesta vody: vtok s česlemi, rychlouzávěr, přivaděč, turbína a výpusť pod hrází. Generátor stojí nad turbínou na společné svislé hřídeli.
+:::
+
+## Přečerpávací elektrárny
+
+:::: {.columns}
+::: {.column}
+**Přebytek elektřiny** → voda se čerpá do horní nádrže.
+
+**Nedostatek elektřiny** → voda teče dolů přes turbínu.
+
+- Účinnost celého cyklu asi **75 %** – vyrobí méně, než spotřebuje.
+- Vyplatí se díky rozdílu cen: čerpá levně, vyrábí draze.
+- **Reverzní Francisova turbína** – tentýž stroj je turbína i čerpadlo.
+:::
+::: {.column}
+![](img/dlouhe-strane-foto.jpg)
+:::
+::::
+
+::: notes
+Přečerpávací elektrárna není zdroj energie, ale akumulátor. Dřív čerpala hlavně v noci, kdy byl přebytek z jaderných a uhelných elektráren. Dnes čím dál víc čerpá kolem poledne, kdy je přebytek ze slunce.
+
+Na fotografii Dlouhé stráně: nahoře horní nádrž, v údolí dolní.
+:::
+
+## Vodní turbíny
+
+**Kaplanova** – malý spád, velký průtok; natáčivé lopatky. **Francisova** – střední spády. **Peltonova** – velký spád, malý průtok; paprsek z trysky. **Bánkiho** – malé průtoky, MVE.
+
+Zleva: Bánki, Francis, Kaplan, Pelton
+
+![](img/turbiny.jpg)
+
+::: notes
+Rovnotlaké turbíny (Pelton, Bánki) mění veškerou energii vody na kinetickou už před oběžným kolem. U přetlakových (Francis, Kaplan) klesá tlak i při průchodu oběžným kolem a jejich savka využije i spád pod turbínou.
+
+Orientační spády: Kaplan do několika desítek metrů, Francis desítky až stovky metrů, Pelton stovky metrů a víc.
+
+Princip je stejný jako u stupně parní turbíny ze 6. cvičení: rozváděcí lopatky vodu usměrní a oběžné kolo jí odebere energii.
+:::
+
+## Výpočet: výkon vodní elektrárny
+
+**Zadání:** Přečerpávací elektrárna Štěchovice II má spád H = 220 m, hltnost turbíny Q = 24 m³/s a celkovou účinnost η = 87 %. Horní nádrž má objem 500 000 m³.
+
+**a)** Jaký výkon elektrárna dodává?
+
+**b)** Na jak dlouho nádrž při plném výkonu vystačí?
+
+**c)** Jaký průtok by potřebovala elektrárna se stejným výkonem a účinností na jezu se spádem 5 m?
+
+::: notes
+Nechat studenty počítat asi 5 minut. Řešení je na dalším snímku.
+:::
+
+## Výpočet: řešení
+
+**a)** P = ρ · g · Q · H · η = 1 000 · 9,81 · 24 · 220 · 0,87 ≈ 45 · 10⁶ W = **45 MW**
+
+**b)** t = V / Q = 500 000 / 24 ≈ 20 800 s ≈ **5,8 h**\
+Ve skutečnosti nejvýše asi 5 h – nádrž se nesmí úplně vypustit.
+
+**c)** Q = P / (ρ · g · H · η) = 45 · 10⁶ / (1 000 · 9,81 · 5 · 0,87) ≈ **1 060 m³/s**
+
+**Spád a průtok se zastoupí: 44× menší spád = 44× větší průtok.**
+
+::: notes
+K bodu b): dno nádrže je jílové. Kdyby vyschlo, popraskalo by a přestalo těsnit.
+
+K bodu c): tolik vody v českých řekách běžně neteče. Průměrný průtok Vltavy v Praze je asi 150 m³/s, tedy zhruba sedmkrát méně. Proto mají jezové elektrárny malé výkony.
+:::
+
+## Vltavská kaskáda
+
+:::: {.columns}
+::: {.column}
+![](img/kaskada.png)
+:::
+::: {.column}
+**9 přehrad, 1930–1992, celkem asi 750 MW**
+
+- výroba elektřiny, hlavně ve špičce
+- ochrana před povodněmi
+- plavba – lepší průtoky na Vltavě a dolním Labi
+- rekreace a zásobování vodou
+
+**Hněvkovice a Kořensko** – hlavně zásoba technologické vody pro JE Temelín.
+
+Řídí se z centrálního dispečinku ve **Štěchovicích**.
+:::
+::::
+
+::: notes
+Většina stupňů má velké elektrárny. Výjimkou jsou Lipno II (1,5 MW), Hněvkovice (2 × 4,8 MW) a Kořensko (2 × 1,9 MW), které patří mezi malé.
+
+Hněvkovice a Kořensko vznikly v letech 1986–1992 spolu s Temelínem. Souvislost se 7. cvičením: terciální okruh potřebuje doplňovat vodu, která se odpaří v chladicích věžích.
+:::
+
+## Virtuální exkurze
+
+**Virtuální prohlídky elektráren ČEZ**\
+<http://virtualniprohlidky.cez.cz/cez-virtualni-prohlidky/>
+
+**3D model vodní elektrárny Štěchovice – Svět energie**\
+<https://www.svetenergie.cz/cz/aplikace/3d-elektrarny-vodni-elektrarny-stechovice>
+
+**Najděte v prohlídce**
+
+- česle a rychlouzávěr
+- spirálu a rozváděcí lopatky turbíny
+- generátor a transformátor
+
+::: notes
+Na dalších snímcích jsou tři elektrárny, které prohlídka nabízí. Doporučené pořadí: Lipno I (podzemní akumulační), Štěchovice (akumulační i přečerpávací na jednom místě), Dlouhé stráně (největší přečerpávací).
+:::
+
+## Lipno I – elektrárna v podzemí
+
+:::: {.columns}
+::: {.column}
+![](img/lipno.jpg)
+:::
+::: {.column}
+**2 × 60 MW, Francisovy turbíny, 375 ot./min**
+
+- strojovna **160 m** pod povrchem
+- plný výkon asi do **2 minut**, provoz zhruba 8 h denně
+- 46 m³/s na jednu turbínu
+- voda odtéká tunelem dlouhým 3,6 km
+
+**1** hráz, **2** šikmý výtah, **3** kulové uzávěry, **4** strojovna, **5** kaverna, **6** generátory
+:::
+::::
+
+::: notes
+Lipno má největší vodní plochu z českých nádrží, téměř 50 km². Leží na horním toku, kde Vltava nemá dost vody na nepřetržitou výrobu, a proto slouží jako špičkový zdroj. Turbíny najíždějí obvykle dvakrát až třikrát denně.
+
+Kolísání odtoku vyrovnává malá elektrárna Lipno II (1,5 MW) asi 10 km po proudu.
+
+Modernizace jednoho soustrojí v letech 2012–2014 zvýšila účinnost asi o 4 % a roční výrobu o 4 miliony kWh.
+:::
+
+## Lipno I – kulový uzávěr a turbína
+
+Kulový uzávěr (vlevo) se otevře při každém najetí. Spirála (vpravo) rozvede vodu na **20 rozváděcích lopatek**, jejich natočení řídí průtok a tím i výkon.
+
+![](img/lipno-foto.jpg)
+
+::: notes
+Dva tlačné přivaděče mají průměr 4,5 m a zužují se na 2,5 m. Kulové uzávěry leží v samostatné komoře oddělené od strojovny, aby případná porucha strojovnu nezatopila.
+
+Rozváděcí lopatky jsou spojené regulačním kruhem, kterým otáčejí servomotory na tlakový olej. Otáčky jsou stálé, protože generátor je spojen se sítí. Mění se výkon od 0 do 60 MW.
+
+Voda z oběžného kola padá do savky, která se rozšiřuje. Pod kolem tak vzniká podtlak a využije se i zbytek spádu – podobnou roli má vakuum v kondenzátoru parní elektrárny.
+:::
+
+## Štěchovice I – akumulační
+
+Hráz z let 1938–1944 vyrovnává odtok ze Slap. **2 Kaplanovy turbíny po 11,25 MW**, 80 m³/s; s rozváděcími lopatkami se natáčejí i lopatky oběžného kola.
+
+![](img/stechovice-rez.png)
+
+::: notes
+Hráz je dlouhá 120 m a vysoká 22,5 m. Díky vyrovnávání odtoku může elektrárna Slapy pracovat ve špičkách.
+
+Cesta vody: hrubé česle zachytí stromy a prkna, jemné česle s roztečí 5 cm menší nečistoty. Rychlouzávěr z ocelových tabulí po 60 tunách zavře přívod vody do 40 sekund, zpátky nahoru jede 10 minut.
+
+Povodeň v roce 2002 zničila téměř celou strojní část elektrárny.
+:::
+
+## Kaplanova turbína
+
+:::: {.columns}
+::: {.column}
+![](img/kaplan.png)
+:::
+::: {.column}
+**Cesta vody**\
+spirála → pevné lopatky → natáčivé rozváděcí lopatky → oběžné kolo → savka
+
+**Dvojí regulace**\
+Natáčejí se rozváděcí lopatky **i** lopatky oběžného kola → vysoká účinnost i při malém průtoku.
+
+**Svislá hřídel**\
+Generátor je nad turbínou a celé soustrojí visí na jednom axiálním ložisku.
+:::
+::::
+
+::: notes
+Model pochází z 3D aplikace Štěchovice. Soustrojí má čtyři ložiska: jedno axiální, na kterém visí, a tři radiální, která ho drží ve svislé poloze.
+:::
+
+## Štěchovice II – přečerpávací
+
+:::: {.columns}
+::: {.column}
+![](img/stechovice2.jpg)
+:::
+::: {.column}
+**45 MW, reverzní Francisova turbína, spád 220 m**
+
+- horní nádrž na vrchu **Homole**, 500 000 m³
+- přivaděč dlouhý 590 m
+- strojovna 45 m pod zemí
+- plný výkon nejvýše asi 5 hodin
+
+**Vyrovnávací komora** – otevřený válec vysoký 35 m tlumí rázy v potrubí při odstavení čerpadla.
+:::
+::::
+
+::: notes
+Původní elektrárna pracovala od roku 1947, v roce 1991 ji odstavili kvůli zastaralosti. Nová z roku 1996 převzala horní nádrž a část přivaděčů. Dvě původní soustrojí nahradilo jedno.
+
+Vodní ráz: když se čerpadlo zastaví, sloupec vody v potrubí se obrátí a tlak prudce vzroste. Ve vyrovnávací komoře voda místo toho vystoupá a ráz se utlumí.
+:::
+
+## Reverzní Francisova turbína
+
+:::: {.columns}
+::: {.column}
+![](img/francis.png)
+:::
+::: {.column}
+**Turbínový provoz**\
+kulový uzávěr → spirála → rozváděcí lopatky → oběžné kolo → savka
+
+**Čerpadlový provoz**\
+Opačný směr otáčení i proudění, generátor pracuje jako motor.
+
+**Rozběh čerpadla**
+
+1. roztočit kolo **bez vody**
+2. vpustit vodu a vyrovnat tlak
+3. otevřít rozváděcí lopatky, začne se čerpat
+:::
+::::
+
+::: notes
+Rozběh s vodou by potřeboval obrovský záběrný moment, proto se kolo roztáčí ve vzduchu. Ve Štěchovicích se soustrojí rozbíhá jako asynchronní motor, v Dlouhých stráních ho roztočí pomocný „pony“ motor.
+:::
+
+## Dlouhé stráně
+
+**650 MW – nejvýkonnější vodní elektrárna v ČR, spád 510 m**\
+2 reverzní Francisovy turbíny po 325 MW; horní nádrž 1 350 m n. m., objem 2,72 mil. m³. Celá strojovna je pod zemí, protože leží v chráněné krajinné oblasti.
+
+![](img/dlouhe-strane-schema.jpg)
+
+::: notes
+V provozu od roku 1996. Horní nádrž je zapuštěná do vrcholu hory, který byl kvůli tomu asi o 3 m snížen. Dolní nádrž leží na Divoké Desné. Nádrže spojují dva ocelové přivaděče o průměru 3,6 m a délce přibližně 1,5 km.
+
+Hladiny při provozu kolísají až o 20 m. Na odtoku z dolní nádrže je ještě malá elektrárna s výkonem 162 kW.
+
+Výkon řídí dispečink ČEZ ve spolupráci s ČEPS.
+:::
+
+## Dlouhé stráně – v podzemí
+
+**Strojovna** 87,5 × 25,5 × 50 m, soustrojí vysoké 24 m. **Transformátory** jsou ve vedlejší komoře: 22 → 400 kV, přímo do přenosové soustavy.
+
+![](img/dlouhe-strane-vnitrek.jpg)
+
+::: notes
+Rotor generátoru chladí demineralizovaná voda, která nevede proud, stator vzduch. Rozběh do čerpadlového provozu obstará pomocný asynchronní motor s proudem asi 2 000 A. Jakmile soustrojí dosáhne synchronních otáček, připojí se k síti hlavní stroj a pomocný motor se odpojí.
+
+Další fotografie: reportáž Dlouhé stráně skrz naskrz na webu iDNES Technet.
+:::
+
+## Výpočet: baterie jménem Dlouhé stráně
+
+**Zadání:** Horní nádrž má objem V = 2,72 mil. m³, spád je H = 510 m, výkon 650 MW. Účinnost v turbínovém provozu je 90 %, účinnost celého cyklu 75 %.
+
+**a)** Kolik elektřiny vyrobí jedna plná nádrž?
+
+**b)** Jak dlouho může elektrárna jet na plný výkon?
+
+**c)** Kolik elektřiny je potřeba na načerpání?
+
+::: notes
+Nechat studenty počítat asi 5 minut. Nápověda: polohová energie E = m · g · h; 1 MWh = 3,6 · 10⁹ J.
+:::
+
+## Výpočet: řešení
+
+**a)** E = m · g · H = 2,72 · 10⁹ · 9,81 · 510 ≈ 1,36 · 10¹³ J ≈ 3 780 MWh\
+Vyrobená elektřina: 0,9 · 3 780 ≈ **3 400 MWh**
+
+**b)** t = 3 400 / 650 ≈ **5,2 h**
+
+**c)** 3 400 / 0,75 ≈ **4 500 MWh** → ztráta asi 1 100 MWh na cyklus
+
+**Pro srovnání:** blok Temelína (1 080 MW) vyrobí 3 400 MWh zhruba za 3 hodiny.
+
+::: notes
+Počítáme s celým objemem nádrže. Ve skutečnosti se nevypouští až na dno, takže výsledek je horní odhad.
+
+Diskuse: stačí jedna taková elektrárna na uložení poledního přebytku ze slunce? Kolik by jich bylo potřeba na celou noc?
+:::
+
+## Co si zapamatovat
+
+- **P = ρ · g · Q · H · η**; účinnost 80–90 %, protože nejde o tepelný stroj.
+- **Průtočná** – základní zatížení, výkon podle průtoku.
+- **Akumulační** – nádrž, pološpičkové a špičkové zatížení.
+- **Přečerpávací** – akumulace energie, účinnost cyklu asi 75 %.
+- **Turbíny:** Kaplan (malý spád), Francis (střední, i reverzní), Pelton (velký), Bánki (MVE).
+- **Vltavská kaskáda** – 9 přehrad, asi 750 MW; **Dlouhé stráně** – 650 MW, spád 510 m.
+- V ČR asi 3 % výroby elektřiny, ale velký význam pro regulaci sítě.
+
+## Příště
+
+**Využívání sluneční energie**\
+11\. cvičení
+
+## Děkuji za pozornost
+
+**World's Largest Batteries – Pumped Storage** (Practical Engineering, YouTube)\
+<https://youtu.be/66YRCjkxIcg>
+
+![](img/video.png)
+
+::: notes
+Video v angličtině, 9 minut: proč síť potřebuje akumulaci a jak funguje přečerpávací elektrárna.
+:::

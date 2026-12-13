@@ -1,0 +1,656 @@
+---
+title: "KKE/CE – Člověk a Energie"
+subtitle: |
+  ZS 2026/2027\
+  11. cvičení
+output-file: 11cviceni-CE-Sýkora-2026
+---
+
+<!--
+Sestaveno zpět z vydané 11cviceni-CE-Sýkora-2026.pptx (NAS, 9. 12. 2026); na poslední snímek přidán QR kód. Zdroje: CE_CV11 (Pospíchal), CE-cviceni-11-podklady-doplnene.docx.
+-->
+
+## Plán cvičení – využívání sluneční energie
+
+- Opakování – vodní elektrárny
+- Solární tepelné kolektory a soustavy
+  - konstrukce, zapojení, zásobník, **výpočet: kolik kolektorů a jak velký zásobník**
+- Střešní fotovoltaika
+  - výnos, legislativa, akumulace a sdílení
+- Od článku k fotovoltaické elektrárně
+  - **výpočet: fotovoltaika vs. blok Temelína**
+- Koncentrační sluneční elektrárny (CSP)
+
+## Opakování – vodní elektrárny
+
+**Průtočné** – základní zatížení; výkon podle okamžitého průtoku a spádu.
+
+**Akumulační** – nádrž, pološpičkové zatížení; další funkce: voda, povodně, rekreace.
+
+**Přečerpávací** – akumulace energie (účinnost cca 75 %), špičky; Dlouhé Stráně.
+
+**Vltavská kaskáda** – 9 přehrad, celkem asi 750 MW.
+
+::: notes
+Navázání na 10. cvičení. Vodní elektrárny dávají asi 3 % výroby elektřiny v ČR. Přečerpávací elektrárny jsou dnes hlavní velkokapacitní akumulace v soustavě – na to dnes navážeme: sluneční zdroje vyrábějí podle počasí a denní doby, a právě proto potřebujeme akumulaci a flexibilitu (9. cvičení).
+:::
+
+## Dvě cesty, jak využít sluneční záření
+
+|  | Malé výkony (domácnost) | Velké výkony |
+|------------------------------|------------------------------|------------------------------|
+| **Teplo** – ohřev teplonosného média | solární tepelný kolektor | koncentrační sluneční elektrárna (CSP) |
+| **Elektřina** – fotoelektrický jev | střešní fotovoltaika | fotovoltaická elektrárna |
+
+::: notes
+Sluneční záření je vnějším projevem termonukleární reakce na Slunci. Na zemském povrchu ho umíme využít dvěma způsoby: buď ohřejeme teplonosné médium (kolektor, CSP), nebo záření přímo přeměníme na elektřinu fotoelektrickým jevem (fotovoltaika). Obě cesty existují v malém měřítku pro domácnosti i ve velkém měřítku pro elektrárny. Celé cvičení jde podle této tabulky: nejdřív teplo v domácnosti, pak elektřina v domácnosti, pak velké výkony.
+:::
+
+## Kolektor: orientace a sklon
+
+:::: {.columns}
+::: {.column}
+![](img/orientace.png)
+:::
+::: {.column}
+**Výkon závisí hlavně na dopadajícím záření**\
+Celodenní oslunění, kolmý dopad paprsků.
+
+**Orientace:** jih až jihozápad.
+
+**Sklon (střední Evropa):**\
+léto 20–30°, zima asi 60°.\
+Kolektory se v praxi nenatáčejí → kompromis pro přechodné období **asi 50°**.
+:::
+::::
+
+::: notes
+Pro největší zisk má být kolektor celý den osluněný a záření má dopadat co nejvíce kolmo. Poloha Slunce se ale mění během dne i roku. V létě je Slunce vysoko, a proto stačí menší sklon (20–30°), v zimě je nízko a vhodný sklon je kolem 60°. Natáčení kolektorů se u domácích soustav nepoužívá, proto se sklon volí tak, aby byl výkon co největší v jaru a na podzim – v naší oblasti asi 50°.
+
+Otázka pro studenty: proč se u solárního ohřevu vody nevolí optimum pro léto, kdy je slunce nejvíc? (Protože v létě je tepla přebytek – viz sezónní bilance o pár snímků dál.)
+:::
+
+## Konstrukce kolektorů
+
+:::: {.columns}
+::: {.column}
+**Plochý kolektor** – izolovaná skříň, solární sklo, tmavý absorbér s trubkami.
+
+![](img/plochy.jpg)
+:::
+::: {.column}
+**Trubicový vakuový** – skleněné trubice s absorbérem; vakuum omezuje ztráty.
+
+![](img/vakuovy.jpg)
+:::
+::::
+
+::: notes
+Akumulační kolektor ukládá teplo přímo v sobě, průtočný kolektor ho odvádí teplonosnou kapalinou do samostatného zásobníku. Pro ohřev vody a vytápění se používají hlavně průtočné kolektory ve dvou provedeních.
+
+Plochý kolektor: tepelně izolovaná skříň zakrytá solárním sklem, pod ním kovová deska s tmavým povrchem – absorbér. Ten pohlcuje záření a předává teplo kapalině v trubkách spojených s deskou.
+
+Trubicový vakuový kolektor: řada skleněných trubic s absorbérem uvnitř. Vakuum je výborný izolant (proto termoska), takže kolektor ztrácí méně tepla. Vyplatí se hlavně tam, kde je velký rozdíl mezi teplotou kolektoru a okolního vzduchu – v zimě nebo při požadavku na vyšší teplotu.
+
+Další typy: hadicové a rohožové kolektory pro sezónní ohřev bazénu, vzduchové kolektory ohřívající přímo vzduch a hybridní FVT kolektor, který z jedné plochy vyrábí elektřinu a zároveň odebírá teplo z fotovoltaických článků (článek je pak chladnější a má vyšší účinnost).
+:::
+
+## Ohřev vody a podpora vytápění
+
+:::: {.columns}
+::: {.column}
+Ohřev teplé vody
+
+![](img/ohrev-tuv.jpg)
+:::
+::: {.column}
+**Teplá voda + podpora vytápění**
+
+![](img/ohrev-tuv-vytapeni.jpg)
+:::
+::::
+
+::: notes
+Solární soustava ohřívá hlavně užitkovou vodu. Když slunce nestačí, vodu dohřeje elektrická topná patrona, elektrokotel, plynový kotel nebo kotel na pevná paliva; soustavu lze kombinovat i s tepelným čerpadlem.
+
+Vpravo soustava navíc podporuje vytápění. Návratnost se tím obvykle prodlužuje, protože potřeba tepla a solární zisky jsou v roce posunuté proti sobě – viz další snímek.
+:::
+
+## Sezónní nesoulad potřeby tepla a solárních zisků
+
+- Vytápění potřebujeme v zimě, slunce nejvíc svítí v létě.
+- Větší kolektorová plocha = v létě přebytek tepla → odběr např. **bazén**.
+
+![](img/sezonni-bilance.png)
+
+::: notes
+Graf ukazuje po měsících potřebu tepla domu (klasické vytápění a teplá voda) a kolik z ní pokryje solární soustava. Teplou vodu potřebujeme celý rok rovnoměrně, vytápění hlavně od října do dubna. Solární zisky jsou nejvyšší od května do srpna. Soustava navržená na podporu vytápění má proto v létě přebytky – a přebytek tepla, které nemá kam odejít, je problém (přehřívání kolektorů, stagnace kapaliny). Řešením je letní odběr, typicky bazén.
+
+Stejný problém uvidíme u fotovoltaiky, jen v denním měřítku: výroba v poledne, spotřeba ráno a večer.
+:::
+
+## Navazujeme na 9. cvičení: teplovodní soustava
+
+**Solární soustava je teplovodní soustava se slunečním zdrojem tepla.**
+
+| Teplovodní soustava (9. cv.) | Solární soustava |
+|---------------------------------------------|---------------------------------------------|
+| kotel | kolektor |
+| oběhové čerpadlo | čerpadlo s regulací (nucený oběh) |
+| expanzní nádoba | expanzní nádoba |
+| výměník odděluje okruhy | výměník odděluje solární kapalinu od pitné vody |
+| akumulační nádrž | solární zásobník |
+| **Q̇ = ṁ · c · (t₁ − t₂)** | totéž – teplo přenáší ochlazení kapaliny |
+
+::: notes
+V 9. cvičení jsme probrali teplovodní soustavu: kotel ohřeje vodu, oběhové čerpadlo ji žene k otopným tělesům, voda se ochladí a vrací se; expanzní nádoba vyrovnává změny objemu, akumulační nádrž uchovává teplo. Solární soustava má stejné prvky, jen zdrojem tepla je kolektor. Rozdíly: zdroj nelze regulovat (slunce svítí, kdy chce), takže zásobník je nutnost, ne doplněk; kapalina venku může zamrznout, proto se používá nemrznoucí směs, a tu musí výměník oddělit od pitné vody. Platí stejná rovnice pro přenášený výkon jako v 9. cvičení.
+:::
+
+## Rozdělení solárních tepelných soustav
+
+| Hledisko | Varianty |
+|---------------------------------------------|---------------------------------------------|
+| Teplonosné médium | kapalinové × vzduchové |
+| Způsob oběhu | samotížný (rozdíl hustot, zásobník nad kolektorem) × nucený (čerpadlo s regulací) |
+| Počet okruhů | jednookruhové (např. přímo bazénová voda) × dvouokruhové (výměník) |
+| Doba provozu | sezónní × celoroční (menší zimní zisky, ochrana proti zamrznutí) |
+| Počet zdrojů tepla | monovalentní × kombinovaná (elektropatrona, kotel, tepelné čerpadlo) |
+
+::: notes
+Tabulka shrnuje, podle čeho soustavy dělíme. Nejdůležitější rozdíl pro pochopení je způsob oběhu – ukážeme si ho na dalším snímku. U celoročního provozu musíme počítat s malými zimními zisky a chránit soustavu před zamrznutím; sezónní soustava (bazén, chata) se na zimu vypustí. Monovalentní soustava má jediný zdroj tepla; v praxi je téměř vždy kombinovaná s dohřevem.
+:::
+
+## Samotížný × nucený oběh
+
+:::: {.columns}
+::: {.column}
+**Samotížný** – zásobník (bojler) nad kolektorem.
+
+![](img/samotizny.png)
+:::
+::: {.column}
+**Nucený** – čerpadlo v primárním okruhu.
+
+![](img/nuceny.png)
+:::
+::::
+
+::: notes
+Samotížný oběh nepotřebuje čerpadlo: ohřátá kapalina v kolektoru má menší hustotu, stoupá vzhůru do zásobníku a chladnější kapalina klesá zpět do kolektoru. Funguje jen tehdy, když je zásobník výš než kolektor – proto ta typická sestava s bojlerem na střeše (častá v jižní Evropě, kde nemrzne).
+
+Nucený oběh zajišťuje čerpadlo. Řídicí jednotka porovnává teplotu v kolektoru a v zásobníku (kontrolní čidla) a čerpadlo pustí jen tehdy, když je kolektor teplejší. Zásobník pak může být kdekoli, třeba ve sklepě. To je běžné řešení u nás.
+
+Na levém schématu je číslovaný popis součástí: kolektorová plocha, odvzdušňovací ventil, expanzní nádoba, pojistný ventil, teplonosné médium, zásobník – stejné prvky jako v teplovodní soustavě.
+:::
+
+## Zapojení podle místa odběru tepla
+
+:::: {.columns}
+::: {.column}
+**Ohřev bazénu** – deskový výměník, oddělené okruhy.
+
+![](img/bazen.jpg)
+:::
+::: {.column}
+**Teplá voda + přitápění** – s elektropatronou / s kotlem.
+
+![](img/tuv-pritapeni.jpg)
+:::
+::::
+
+::: notes
+Vlevo ohřev bazénu: bazénová voda a solární kapalina jsou ve dvou okruzích, teplo mezi nimi předává deskový výměník. Vpravo příprava teplé vody a přitápění ze zásobníku – v prvním případě se zásobník dohřívá elektropatronou, ve druhém je do soustavy zapojen kotel. Teplo pro vytápění se odebírá ze zásobníku (výstup do topení / vratka z topení).
+:::
+
+## Absorbér a trubkový registr
+
+:::: {.columns}
+::: {.column}
+![](img/absorber.jpg)
+:::
+::: {.column}
+**Absorbér** z mědi nebo hliníku – pohltí záření a předá teplo do trubkového registru (tvar H nebo U).
+
+**Selektivní povrch**\
+vysoká pohltivost **α ≥ 95 %**\
+nízká emisivita **ε ≤ 5 %**
+
+**Proč obojí?** Pohltit co nejvíc záření a co nejméně ho sálat zpět.
+:::
+::::
+
+::: notes
+Absorbér je kovový plech, na který je velkou styčnou plochou napojen trubkový registr s kapalinou. Selektivní povrch kombinuje dvě vlastnosti: vysokou pohltivost pro sluneční záření (krátké vlnové délky) a nízkou emisivitu pro tepelné záření, které teplý absorbér sám vyzařuje (dlouhé vlnové délky). Černý lak by záření sice dobře pohltil, ale stejně dobře by teplo vyzařoval zpět.
+
+Navázání na 9. cvičení – tepelné ztráty sáláním: Q̇sál = ε · σ · A · (T⁴ − T⁴okolí). Snížením ε z 0,9 na 0,05 klesnou ztráty sáláním asi osmnáctkrát.
+:::
+
+## Součásti solárního okruhu
+
+**Teplonosné médium** – voda nebo solární kapalina (nemrznoucí směs s inhibitory koroze). Od pitné vody ji odděluje výměník.
+
+**Potrubí** – izolovaná měď; pokles teploty mezi kolektorem a výměníkem nejvýše asi o 1 °C.
+
+**Armatury** – odvzdušnění, vypouštění, pojistný ventil.
+
+**Čerpadlo** – síťové nebo nízkonapěťové (např. 12 V přímo z FV panelu).
+
+**Expanzní nádoba** – kompenzuje teplotní roztažnost kapaliny, drží přetlak v mezích.
+
+::: notes
+Jako solární kapalina se používají nemrznoucí směsi s inhibitory koroze; obchodní názvy například Agrimex, Velvaba, Fridex – pro konkrétní soustavu rozhoduje vhodnost výrobku. Nemrznoucí směs nesmí přijít do styku s pitnou vodou, proto dvouokruhové zapojení s výměníkem.
+
+Potrubí je izolované, aby se ztráty mezi kolektorem a zásobníkem udržely malé – v podkladu je uveden pokles teploty nejvýše o 1 °C. Čerpadla mohou být napájena ze sítě (230 V) nebo nízkým napětím (12 V); nízkonapěťové čerpadlo lze napájet malým fotovoltaickým panelem, který pak „sám ví”, kdy svítí slunce.
+
+Expanzní nádoba – stejná funkce jako v teplovodní soustavě v 9. cvičení.
+:::
+
+## Solární zásobník
+
+:::: {.columns}
+::: {.column}
+![](img/zasobnik.png)
+:::
+::: {.column}
+**Uchovává teplo i bez slunečního svitu**\
+Běžně 100–400 l i více.
+
+**Stojatý zásobník → teplotní vrstvení**\
+Nahoře teplá voda k odběru, dole chladnější voda přijímá teplo ze solárního výměníku.
+
+**Dohřev** – elektrická spirála nebo kotel (horní výměník).
+:::
+::::
+
+::: notes
+Na řezu stojatým zásobníkem je dole solární výměník (spirála), výš výměník pro dohřev kotlem a elektrické topné těleso. Ve stojatém zásobníku se dobře udrží teplotní vrstvení: teplá voda má menší hustotu a zůstává nahoře, kde je výstup teplé vody. Dole je chladnější voda, která dokáže převzít teplo i z kolektoru, který zrovna není moc teplý. Kdybychom zásobník promíchali, ztratili bychom obojí: nahoře by nebyla dost teplá voda a kolektor by pracoval s vyšší teplotou a většími ztrátami.
+:::
+
+## Výpočet: kolektory a zásobník pro rodinu
+
+**Zadání:** 4členná rodina, solární ohřev teplé vody.
+
+| Veličina | Orientační hodnota |
+|---------------------------------------------|---------------------------------------------|
+| Plocha kolektorů | 1–1,5 m² na osobu |
+| Objem zásobníku – teplá voda | 50 l na 1 m² kolektorů |
+| Objem zásobníku – podpora vytápění | 50–70 l na 1 m² kolektorů |
+
+::: notes
+Nechat studenty spočítat (2–3 minuty), pak ukázat řešení na dalším snímku.
+
+Kolik m² kolektorů a jak velký zásobník?
+
+Kolik tepla je potřeba na ohřev plného zásobníku z 10 °C na 50 °C? (kalorimetrická rovnice z 9. cvičení)
+:::
+
+## Výpočet: řešení
+
+**a) Plocha a zásobník**\
+S = 4 · (1 až 1,5) m² = **4–6 m²**\
+V = 50 l/m² · (4 až 6) m² = **200–300 l**
+
+**b) Teplo na ohřev 200 l z 10 °C na 50 °C**\
+Q = m · c · Δt = 200 kg · 4,19 kJ/(kg·K) · 40 K = 33 520 kJ\
+**Q ≈ 33,5 MJ ≈ 9,3 kWh**
+
+**Kontrola:** kolik by stál ohřev elektřinou? → 9,3 kWh × cena za kWh.
+
+::: notes
+Hustota vody \~1 kg/l, takže 200 l ≈ 200 kg. 1 kWh = 3,6 MJ → 33,5 / 3,6 ≈ 9,3 kWh.
+
+Pokud v zásobníku sdílí teplo více zdrojů (kotel, tepelné čerpadlo), musí se při dimenzování zohlednit také výkon a způsob provozu druhého zdroje.
+
+Diskuse: kolik takových „zásobníků“ za den rodina spotřebuje? Proč je v zimě solární podíl malý? Odkaz zpět na graf sezónní bilance.
+:::
+
+## Střešní fotovoltaika
+
+- **1 kWp v ČR ≈ 980 kWh elektřiny za rok.**
+- Orientace jihovýchod až jihozápad; sklon 20–50°, maximum ročního výnosu asi **35°**, vyrovnanější výroba až 45°.
+- Pod 15° panel ztrácí samočisticí schopnost.
+- Wp (watt-peak) = výkon za standardních podmínek (1 000 W/m², 25 °C).
+
+**Výpočet:** střešní FVE 5 kWp → 5 · 980 ≈ **4 900 kWh/rok**.
+
+::: notes
+Watt-peak je jmenovitý výkon panelu za standardních zkušebních podmínek: ozáření 1 000 W/m² a teplota článku 25 °C. Ve skutečnosti panel tohoto výkonu dosáhne jen zřídka.
+
+Měrný roční výnos 980 kWh na 1 kWp znamená, že elektrárna vyrobí za rok tolik, jako by jela plným výkonem asi 980 hodin – z 8 760 hodin roku. Toto číslo použijeme později při srovnání s Temelínem.
+
+Podklad uvádí panely 270–300 Wp; dnešní běžné panely pro rodinné domy mají vyšší výkon, řádově 400–500 Wp při ploše kolem 2 m². Na principu výpočtu to nic nemění.
+
+Sklon: menší než 15° → déšť panely neočistí. Vyrovnanější výroba přes rok (větší sklon) je výhodná, pokud chceme víc vyrábět v zimě.
+:::
+
+## Domácí FVE: pravidla a podpora (2026)
+
+**Licence ERÚ** – není potřeba do **100 kW** včetně, pokud FVE slouží hlavně k vlastní spotřebě nebo bezúplatnému sdílení.\
+Licence je nutná při podnikání, další výrobně ve stejném odběrném místě nebo při provozní podpoře.
+
+**Daně** – příjmy fyzické osoby z prodeje přebytků osvobozeny, pokud s dalšími příležitostnými příjmy nepřesáhnou **50 000 Kč/rok**.
+
+**Nová zelená úsporám 2026** – FVE s akumulací: bezúročný úvěr až **400 000 Kč**.\
+**NZÚ Light** – zranitelné domácnosti: dotace až **120 000 Kč** na FV systém ≥ 3 kWp s ohřevem vody.
+
+::: notes
+Údaje podle podkladu (pravidla pro rok 2026). Podstatné je pochopit logiku: malá domácí výrobna pro vlastní potřebu je administrativně jednoduchá, podnikání s elektřinou podléhá licenci. Podpora se dnes zaměřuje na FVE s akumulací (baterie, ohřev vody) – tedy na vlastní spotřebu, ne na prodej do sítě. Srovnej s rokem 2010, kdy se podporoval hlavně prodej (výkupní ceny) – viz snímek o životnosti panelů.
+:::
+
+## Výroba a spotřeba se nepotkávají
+
+:::: {.columns}
+::: {.column}
+**Problém**\
+Spotřeba domácnosti nejvyšší ráno a večer; FVE vyrábí přes den.
+
+**Akumulace**\
+Baterie – olověné nebo dražší lithiové (delší životnost, menší, lehčí). Kapacita podle křivky spotřeby, výkonu FVE, investice a dotací.\
+Ohřev vody – přebytek ohřeje bojler topnou spirálou.
+:::
+::: {.column}
+**Síť**\
+Net-metering – obousměrný elektroměr; platí se rozdíl mezi spotřebou a výrobou.\
+Prodej přebytků, sdílení elektřiny.
+
+**Navázání na 9. cvičení**\
+Prosumer, flexibilita, záporné ceny: přesunout spotřebu (pračka, ohřev, nabíjení auta) do poledne.
+:::
+::::
+
+::: notes
+Hlavní problém střešní FVE: ráno a večer je spotřeba domácnosti nejvyšší a FVE nevyrábí, v poledne vyrábí nejvíc a doma skoro nikdo není. Řešení:
+
+Akumulace v bateriích – správná kapacita závisí na průběhu spotřeby, výkonu elektrárny, ceně a dotaci. Akumulace do vody – přebytek elektřiny ohřeje topnou spirálou vodu v bojleru. Správně navržený systém s přímou spotřebou a akumulací dokáže využít až 100 % vyrobené elektřiny.
+
+Net-metering v čisté podobě (elektroměr „točící se pozpátku“) není v ČR legislativně zaveden. Podobnou službu nabízejí obchodníci jako tzv. virtuální baterii a od roku 2024 je možné sdílení elektřiny mezi odběrnými místy přes Elektroenergetické datové centrum (EDC).
+
+Spojit s 9. cvičením: domácnost s FVE je prosumer. Při spotových tarifech se vyplatí přesouvat spotřebu do poledne, kdy je elektřiny přebytek a ceny jsou nízké, někdy i záporné. Bojler a pračka jsou nejjednodušší flexibilita.
+:::
+
+## Od článku k panelu: fotoelektrický jev
+
+**Vnitřní fotoelektrický jev** – foton předá energii elektronu v křemíku, PN přechod oddělí náboje → stejnosměrný proud.
+
+Video: <https://www.youtube.com/watch?v=L_q6LRgKpTw>
+
+![](img/video-fotojev.jpg)
+
+::: notes
+Pustit video s animací průchodu nosičů náboje článkem. Klíčové: článek vyrábí stejnosměrný proud a jeden článek má napětí jen asi 0,6 V, proto se články spojují do panelů a panely do řetězců.
+:::
+
+## Výroba křemíkových článků
+
+:::: {.columns}
+::: {.column}
+![](img/vyroba-clanku.png)
+:::
+::: {.column}
+**1. Surový křemík** – redukce SiO₂ v elektrické peci při \~2 000 °C, čistota 98–99 %. Pro FV další čištění (trichlorsilan, destilace).
+
+**2. Ingot → destičky (wafery)** – polykrystalický tuhnutím taveniny, monokrystalický Czochralského metodou; řezání na tenké destičky.
+
+**3. PN přechod a povrch** – dotování, texturizace, pasivace.
+
+**4. Antireflexní vrstva a kontakty** – sítotisk.
+:::
+::::
+
+::: notes
+Redukcí oxidu křemičitého (písku) v elektrické peci při asi 2 000 °C vzniká průmyslový křemík o čistotě 98–99 %. Pro fotovoltaiku je to málo; následuje mnohem důkladnější čištění, např. přes trichlorsilan, jeho destilaci a vyloučení vysoce čistého křemíku. Výroba křemíku je energeticky náročná.
+
+Polykrystalický ingot vzniká tuhnutím taveniny; monokrystalický ingot se táhne z kelímku Czochralského metodou. Ingot se řeže na tenké destičky – čím tenčí, tím méně křemíku, ale tím křehčí destička a vyšší nároky na kontakty.
+
+Obrázek: cesta od ingotu (mono / poly) přes wafer a článek k panelu.
+:::
+
+## Stavba článku
+
+:::: {.columns}
+::: {.column}
+![](img/stavba-clanku.png)
+:::
+::: {.column}
+**PN přechod** – substrát typu P, dotováním povrchová oblast typu N.
+
+**Texturizace** (inverzní pyramidy) – menší odraz záření.
+
+**Pasivace povrchu** – menší ztráty rekombinací.
+
+**Antireflexní vrstva** – její tloušťka určuje barvu článku.
+
+**Kontakty** – vést proud, ale co nejméně stínit.
+:::
+::::
+
+::: notes
+Po řezání se povrch upraví broušením nebo leptáním. Na substrátu typu P se dotováním vytvoří tenká oblast typu N – vznikne PN přechod, který odděluje náboje uvolněné světlem. Texturizace do tvaru inverzních pyramid způsobí, že odražený paprsek dopadne znovu na článek – méně se odrazí. Pasivace (SiO₂) omezuje rekombinaci, tedy zánik párů elektron–díra dřív, než doputují ke kontaktům. Tloušťka antireflexní vrstvy ovlivňuje spektrum odraženého světla, proto jsou články modré nebo černé. Kontakty (sběrnice) na přední straně musí vést proud a přitom co nejméně stínit.
+:::
+
+## Fotovoltaické elektrárny
+
+- Článek \~0,6 V → panely → řetězce; moderní panely asi **200 Wp/m²** → velké plochy.
+- Většinou pevná konstrukce; sledování Slunce je dražší na investici i údržbu.
+- Panely dávají **stejnosměrný proud** → střídač, transformace, připojení do sítě.
+- Účinnost **klesá s teplotou** a znečištěním atmosféry (difúzní záření) → nejlepší jsou chladné, čisté horské oblasti.
+
+::: notes
+Plošná hustota výkonu moderních komerčních panelů je přibližně 150–200 Wp/m² (při 20% účinnosti a 1 000 W/m² právě 200 W/m²). Velká elektrárna proto potřebuje značnou plochu – to si spočítáme.
+
+Natáčení za Sluncem zvyšuje výrobu, ale pro tisíce panelů je drahé na pořízení i údržbu, proto většina FVE stojí na pevných konstrukcích. Panely vyrábějí stejnosměrný proud, elektrárna proto potřebuje střídač a transformátor pro připojení do distribuční sítě.
+
+Účinnost článků klesá s rostoucí teplotou – horký letní den není pro FV ideální. Znečištěná atmosféra rozptyluje záření na difúzní složku, kterou panely využívají hůř.
+:::
+
+## Výpočet: FVE vs. blok Temelína
+
+**Zadání:** účinnost panelů η = 20 %, blok Temelína ≈ 1 GW.
+
+**a)** Jaká plocha panelů dá **špičkový** výkon 1 GW? (ozáření ve špičce 1 000 W/m²)
+
+**b)** Jaká plocha dá **průměrně** 1 GW jako blok Temelína? (průměrná denní intenzita v ČR E = 300 W/m², v noci slunce nesvítí)
+
+**c)** Kolik elektřiny za rok vyrobí FVE 1 GWp a kolik blok Temelína?
+
+::: notes
+Nechat studenty počítat po skupinách (5 minut), každá skupina jedna část. Řešení na dalším snímku.
+
+Tip pro c): FVE 1 kWp vyrobí v ČR \~980 kWh za rok; Temelín běží většinu roku – počítejte s využitím asi 90 % z 8 760 h.
+:::
+
+## Výpočet: řešení
+
+**a)** P₁ = η · 1 000 W/m² = 200 W/m² → S = 10⁹ / 200 = 5 · 10⁶ m² = **5 km²**
+
+**b)** P₁ = ½ · η · E = ½ · 0,2 · 300 = 30 W/m² → S = 10⁹ / 30 ≈ 33 · 10⁶ m² = **33 km²**
+
+**c)** FVE: 1 GWp · 980 h ≈ **1 TWh/rok**\
+Temelín (1 blok): 1 GW · 8 760 h · 0,9 ≈ **7,9 TWh/rok**
+
+**Stejný instalovaný výkon ≠ stejné množství elektřiny.**
+
+::: notes
+Ve slunečném poledni stačí na 1 GW asi 5 km² panelů (bez mezer mezi řadami, cest a střídačů – skutečný areál je asi dvakrát větší).
+
+To je výpočet z podkladu: faktor ½ zohledňuje, že v noci slunce nesvítí. Plocha 33 km² by průměrně dávala stejný výkon jako blok Temelína.
+
+Ekvivalentní doba využití: FVE \~980 h ročně, jaderný blok \~7 900 h ročně. Proto FVE o stejném instalovaném výkonu vyrobí zhruba osmkrát méně elektřiny, a navíc jen přes den a hlavně v létě. Na to navazuje celá diskuse o akumulaci a flexibilitě z 9. cvičení.
+
+Části b) a c) dávají řádově podobný výsledek, ale ne stejný (33 km² vs. asi 45 km² z ročního výnosu) – protože E = 300 W/m² je hrubý odhad. Dobrá otázka pro studenty: který odhad je přesnější a proč?
+:::
+
+## Životnost a recyklace panelů
+
+:::: {.columns}
+::: {.column}
+**Životnost 25–30 let** (podle výrobce)\
+Výměna při poklesu účinnosti o 20 %; typicky −10 % po 10 letech, −20 % po 25 letech.
+
+**ČR 2010** – solární boom: v jednom roce postaveno dvakrát víc FVE než v celých USA → kolem 2030–2035 vlna vyřazených panelů.
+:::
+::: {.column}
+**Složení (krystalický Si)**\
+sklo 67 %, hliník 18 %, křemík 15 %; malé množství plastů a těžkých kovů.
+
+**Recyklace**\
+Zahřát (uvolní pojiva) → oddělit mechanicky/chemicky. Al rám 100 %, sklo + Si \~10 % odpadu; až **97 %** materiálů znovu využitelných.
+
+<https://www.trideniodpadu.cz/solarni-panely>
+:::
+::::
+
+::: notes
+V roce 2010 vzniklo na našem území dvakrát víc slunečních elektráren než v celých USA, ačkoli tam jsou pro FV v mnoha lokalitách mnohem lepší podmínky – důvodem byla tehdejší štědrá podpora výkupních cen. Tyto panely se budou v příštích letech postupně vyřazovat; celosvětově lze v nadcházejících 20 letech čekat kolem 100 000 tun vysloužilých panelů ročně.
+
+Hlavní materiály (sklo, hliník, křemík) jdou recyklovat téměř úplně. Těžké kovy je potřeba kvůli toxicitě odborně odstranit. Starý způsob – rozebrat panel a články znovu použít – přestal fungovat, protože články jsou stále tenčí a při rozebírání se lámou. Dnes se panel zahřeje, uvolní se pojiva a materiály se oddělí. Zajímavost: pro výrobu panelů je potřeba velmi čisté sklo bez příměsí, kterého je nedostatek – recyklace skla z panelů je jedním ze zdrojů.
+:::
+
+## Koncentrační sluneční elektrárny (CSP)
+
+**Zrcadla → ohnisko → teplo → pára → turbína → generátor**\
+Výhoda proti FV: tepelná akumulace (roztavené soli) → výroba i v noci.
+
+| Typ | Zrcadla | Ohnisko | Teplota |
+|----------------------|----------------------|----------------------|----------------------|
+| Žlabová (parková) | dlouhé parabolické žlaby, natáčení v 1 ose | trubka | \~400 °C |
+| Věžová | heliostaty, natáčení ve 2 osách | absorbér na věži | až 1 000 °C |
+| Parabolický disk | parabolická mísa | bod – Stirlingův motor | vysoká |
+
+::: notes
+CSP je opak fotovoltaiky: záření se nejdřív přemění na teplo a pak klasickým tepelným oběhem na elektřinu – stejně jako v tepelné elektrárně z 6. cvičení, jen místo kotle je pole zrcadel. Vyžaduje přímé sluneční záření (difúzní nelze soustředit), proto se staví na jihu Španělska, v USA, severní Africe, na Blízkém východě – ne v ČR.
+
+Velká výhoda: teplo lze levně uložit (roztavené soli) a vyrábět i po západu slunce. Elektřinu ve velkém takto uložit neumíme.
+:::
+
+## Žlabová (parková) elektrárna
+
+:::: {.columns}
+::: {.column}
+![](img/zlab-foto.jpg)
+:::
+::: {.column}
+**Parabolický žlab** soustředí záření na trubku s tmavým absorbérem (vakuová izolace jako termoska). Zrcadla: hliník nebo stříbro.
+
+**Teplonosný olej \~400 °C** → výměník → pára (nebo ORC) → turbína.
+
+**Orientace S–J**, žlab sleduje Slunce v podélné ose. V–Z: nižší účinnost, jen sezónní úpravy.
+
+Video: <https://www.youtube.com/watch?v=w1tPNmTwSKI&t=58s>
+:::
+::::
+
+::: notes
+Žlabové kolektory soustředí záření z velké plochy do ohniska s tmavým trubkovým absorbérem. Trubka bývá řešena jako Dewarova nádoba – vakuová izolace omezuje ztráty. Termická účinnost žlabu dosahuje při kvalitní odrazné ploše až 90 %.
+
+Teplonosným médiem je většinou olej – navázání na 9. cvičení (teplonosný olej: vyšší teploty při nižším tlaku než u vody). Olej předá teplo ve výměníku vodě (nebo organické látce v ORC), ta se vypaří a pára roztáčí turbínu s generátorem.
+
+Žlaby orientované sever–jih se během dne otáčejí za Sluncem. Orientace východ–západ má nižší účinnost, ale stačí jen malé sezónní úpravy podle výšky Slunce.
+:::
+
+## Žlabová elektrárna s akumulací tepla
+
+**Solární pole (HTF) → zásobníky tepla (TES) → výroba páry a elektřiny (SGS)**
+
+Akumulace citelného nebo latentního tepla – roztavené soli (dusičnan sodný / draselný).
+
+![](img/zlab-schema.png)
+
+::: notes
+Schéma: v solárním poli se ohřívá teplonosná látka (HTF – heat transfer fluid). Část tepla jde přímo na výrobu páry (SGS – steam generation system), přebytek se ukládá do dvou zásobníků roztavených solí (TES – thermal energy storage): horká sůl se nahřeje, v noci se ochlazuje a teplo vyrábí páru.
+
+Teplo lze akumulovat citelně (ohřátím látky), latentně (fázovou přeměnou – tání), termochemicky nebo sorpčně – poslední dva způsoby jsou ve vývoji. Nejslibnějšími médii pro první dva jsou roztavené soli, např. eutektikum dusičnanu sodného a draselného.
+
+Porovnat se solárním zásobníkem z domácí soustavy – princip je stejný, jen teploty a měřítko jsou jiné.
+:::
+
+## Věžová elektrárna
+
+:::: {.columns}
+::: {.column}
+![](img/vez-schema.png)
+:::
+::: {.column}
+**Heliostaty** – rovinná zrcadla kolem věže, každé natáčené ve **2 osách**; počítač upravuje polohu každých pár sekund.
+
+**Absorbér na věži** – až **1 000 °C** → vyšší účinnost přeměny na elektřinu.
+
+Přímý ohřev pracovní látky, nebo ukládání do roztavených solí.
+
+Video: <https://www.youtube.com/watch?v=LMWIgwvbrcM&t=190s>
+:::
+::::
+
+::: notes
+Každý heliostat má vlastní dvouosé natáčení. Počítač průběžně počítá polohu Slunce a každých pár sekund upraví zrcadlo tak, aby odráželo záření stále do jednoho bodu na vrcholu věže. V absorbéru se buď přímo přehřívá pracovní látka pro turbínu, nebo se část energie ukládá do roztavených solí. Díky velké koncentraci se dosahuje teplot až 1 000 °C i víc.
+
+Proč je vyšší teplota lepší? Navázání na 3. cvičení: Carnotova účinnost η = 1 − T₂/T₁ roste s teplotou, při které teplo přivádíme.
+:::
+
+## Parabolický disk se Stirlingovým motorem
+
+**Každý disk má vlastní přijímač v bodovém ohnisku**; teplo přímo pohání Stirlingův motor.
+
+![](img/disk.jpg)
+
+::: notes
+Parabolický disk soustřeďuje přímé záření do přijímače v bodovém ohnisku. Na rozdíl od věžové elektrárny má každý disk vlastní přijímač a vlastní motor – jednotky jsou malé (desítky kW) a modulární. Stirlingův motor je motor s vnějším spalováním (4. cvičení – tepelné motory): pracovní plyn se střídavě ohřívá a ochlazuje a koná práci na pístu. Teplo může dodávat i Slunce.
+:::
+
+## Sluneční pec Odeillo (Francie)
+
+**63 heliostatů (2 835 m²) → velké parabolické zrcadlo na budově → ohnisko, asi 1 MW**\
+Vysokoteplotní zkoušky materiálů.
+
+![](img/odeillo.jpg)
+
+::: notes
+Ve francouzských Pyrenejích u Odeilla se soustředěné záření nepoužívá k výrobě elektřiny, ale ke zkouškám materiálů při velmi vysokých teplotách. Na svahu stojí 63 heliostatů o celkové ploše 2 835 m². Odrážejí paprsky na velké parabolické zrcadlo na budově a odtud do ohniska. Výkon zařízení je přibližně 1 MW. Na fotografii jsou vpravo řady heliostatů, proti nim budova s parabolickým zrcadlem.
+:::
+
+## Virtuální prohlídky
+
+**3D modely OZE – Svět energie (ČEZ)**\
+<https://www.svetenergie.cz/3d/oze/>
+
+**Fotovoltaická elektrárna Buštěhrad – virtuální prohlídka (ČEZ)**\
+<http://virtualniprohlidky.cez.cz/cez-bustehrad/>
+
+::: notes
+Prohlídka FVE Buštěhrad: všimnout si konstrukce (pevná / natáčená), řazení panelů, střídačů a trafostanice. Úkol pro studenty: odhadnout z prohlídky plochu a výkon a porovnat s výpočtem 200 Wp/m².
+:::
+
+## Co si zapamatovat
+
+- Dvě cesty: **teplo** (kolektor, CSP) × **elektřina** (fotoelektrický jev).
+- Kolektor: orientace J–JZ, sklon \~50°; plochý × vakuový; selektivní absorbér.
+- Solární soustava = teplovodní soustava se slunečním zdrojem; samotížný × nucený oběh; zásobník, výměník, expanzní nádoba.
+- Dimenzování: 1–1,5 m² na osobu, 50 l zásobníku na 1 m².
+- FV: 1 kWp ≈ 980 kWh/rok; nesoulad výroby a spotřeby → akumulace, sdílení, flexibilita.
+- FV elektrárna: článek → panel → střídač; \~200 Wp/m²; účinnost klesá s teplotou.
+- CSP: žlab (\~400 °C), věž (až 1 000 °C), disk + Stirling; akumulace do roztavených solí.
+
+::: notes
+Záchytné body 11. cvičení zůstávají podle Richtera beze změny – zkontrolovat proti nim.
+:::
+
+## Příště
+
+**Větrné elektrárny**
+
+12\. cvičení
+
+::: notes
+12\. cvičení (podle revidovaného harmonogramu): větrné elektrárny – aerodynamika lopatek, rotor a strojovna, řízení výkonu, výstavba a provoz větrných parků.
+:::
+
+## Děkuji za pozornost
+
+**How do solar panels work? – Richard Komp** (TED-Ed, YouTube)\
+<https://www.youtube.com/watch?v=xKxrkht7CpY>
+
+![](img/video.png)
+
+::: notes
+Krátké animované video (TED-Ed, angl.): jak křemíkový článek vyrábí elektřinu – fotony uvolňují elektrony, PN přechod je usměrní. V závěru otázka, zda může svět žít jen ze slunce: nerovnoměrné rozložení záření, mraky a noc → potřeba akumulace a přenosu. Shrnutí FV části a návaznost na 9. cvičení (akumulace, flexibilita, páteřní síť).
+:::
