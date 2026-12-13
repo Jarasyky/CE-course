@@ -224,7 +224,7 @@ Velký vztlak znamená větší sílu při stejné ploše listu, malý odpor men
 
 :::: {.columns}
 ::: {.column}
-![](img/list-rez.png)
+![](img/list-rez.svg)
 :::
 ::: {.column}
 **Sklolaminát** – horní a spodní polovina se laminují do forem zvlášť.
@@ -482,19 +482,19 @@ Schéma vychází ze staršího postupu s odděleným územním a stavebním ř�
 
 V Německu se to týká elektráren z 90. let.
 
-![](img/zivotni-cyklus.jpg)
+![](img/zivotni-cyklus.svg)
 
 ::: notes
 Čtyři fáze: výroba komponent, doprava a instalace, provoz a údržba, demontáž a recyklace. Doprava je logisticky náročná, většina dílů jede jako nadměrný náklad. Elektrárna hlásí provozní hodnoty online, technici ji kontrolují přibližně jednou za půl roku.
 
-Ocel a měď se recyklují dobře. Schéma uvádí mezi recyklovanými materiály i sklolaminát, jeho recyklace je ale ve skutečnosti obtížná.
+Ocel a měď se recyklují dobře. Recyklace sklolaminátu z listů je obtížná.
 :::
 
 ## Vliv na okolí: hluk
 
 :::: {.columns}
 ::: {.column}
-![](img/hluk.png)
+![](img/hluk.svg)
 :::
 ::: {.column}
 **Aerodynamický** – svištění při obtékání listů.

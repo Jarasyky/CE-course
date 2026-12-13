@@ -117,4 +117,67 @@ def sily():
     save(fig, 12, "sily-na-profil")
 
 
-beaufort(); obtekani(); sily()
+GLUE, GREEN = "#E07B00", "#2E7D32"
+
+
+def list_rez():
+    """Two shells and a spar, glued together. A thick profile, as near the root of a blade."""
+    p = Profile(alpha=0, eps=.2, kappa=.09); X, Y, _ = p.surface(1441); fig, a = sch.canvas(6.2, 3.7); L, ox, oy = 5.9, .15, 1.75
+    k = X.argmin(); up, low = np.c_[X[:k + 1], Y[:k + 1]][::-1], np.c_[X[k:], Y[k:]]                 # both from the leading edge
+    P = lambda q: np.c_[ox + q[:, 0] * L, oy + q[:, 1] * L]; U, D = P(up), P(low)
+    yu, yd = (lambda x, q=q: np.interp(x, q[:, 0], q[:, 1]) for q in (U, D))
+    a.plot(*U.T, color=COLD, lw=7, zorder=4, solid_capstyle="butt"); a.plot(*D.T, color="#1F3F77", lw=7, zorder=4, solid_capstyle="butt")
+    x1, x2, t = 1.55, 2.6, .1
+    a.add_patch(Polygon([(x1, yd(x1) + t), (x2, yd(x2) + t), (x2, yu(x2) - t), (x1, yu(x1) - t)], fc="#EDEDED", ec=INK, lw=4, zorder=3, joinstyle="miter"))
+    for x in (x1 + .13, x2 - .13):                                                                  # glue on the spar
+        for y, dy in ((yu(x), -.09), (yd(x), .09)):
+            a.plot([x - .14, x + .14], [y + dy] * 2, color=GLUE, lw=6, zorder=5, solid_capstyle="round")
+    tail = (D[:, 0] > 5.15) & (D[:, 0] < 5.9); xs = D[tail, 0]; a.fill_between(xs, D[tail, 1], yu(xs), color=GLUE, lw=0, zorder=5)
+    a.plot(U[0, 0] + .03, U[0, 1], "o", color=GLUE, ms=13, zorder=5)
+    t_ = lambda x, y, s, c=INK, **kw: a.text(x, y, s, size=17, color=c, va="center", zorder=9, **kw)
+    t_(3.5, 3.45, "horní polovina", COLD, ha="center", weight="bold"); t_(3.5, .3, "spodní polovina", "#1F3F77", ha="center", weight="bold"); t_((x1 + x2) / 2, (yu(2) + yd(2)) / 2, "hlavní\nnosník", ha="center")
+    t_(3.75, 1.85, "lepidlo", GLUE, ha="center", weight="bold")
+    for x, y, x0, y0 in ((x2 + .05, yu(x2) - .12, 3.35, 2.0), (x2 + .05, yd(x2) + .12, 3.35, 1.7), (5.12, (yu(5.3) + yd(5.3)) / 2, 4.2, 1.85)):
+        a.plot([x0, x], [y0, y], color=GLUE, lw=1.6, zorder=6)
+    for x, y, y0 in ((3.5, yu(3.5) + .07, 3.25), (3.5, yd(3.5) - .07, .5)):
+        a.plot([x, x], [y0, y], color=GREY, lw=1.4)
+    save(fig, 12, "list-rez")
+
+
+def zivotni_cyklus():
+    fig, a = sch.canvas(*CAPTION); w, h, tip, top = 3.1, .95, .3, 3.85
+    steps = (("výroba", COLD, ("listy a hlava rotoru", "gondola se strojovnou", "stožár", "betonový základ")),
+             ("doprava a montáž", "#1F3F77", ("díly jedou jako\nnadměrný náklad", "montáž trvá 3–5 dnů,\nzáleží na počasí")),
+             ("provoz a údržba", GREEN, ("hodnoty hlásí online,\nstálý dohled", "kontrola technikem\nasi jednou za půl roku")),
+             ("demontáž a recyklace", "#7A3E9D", ("ocel a měď se\nrecyklují dobře", "sklolaminát z listů\nobtížně", "základ se odstraní,\nmísto se obnoví")))
+    for i, (name, color, items) in enumerate(steps):
+        x = .05 + i * w; left = 0 if i == 0 else tip
+        a.add_patch(Polygon([(x, top), (x + w - .08, top), (x + w - .08 + tip, top - h / 2), (x + w - .08, top - h), (x, top - h), (x + left, top - h / 2)], fc=color, lw=0))
+        a.text(x + w / 2 + (.12 if i else .05), top - h / 2, name.replace(" a ", "\na ") , size=18, weight="bold", color="white", ha="center", va="center", linespacing=1.1)
+        y = top - h - .38
+        for t in items:
+            n = t.count("\n"); a.plot(x + .2, y, "o", color=color, ms=7); a.text(x + .4, y + .13, t, size=16.5, va="top", linespacing=1.15); y -= .42 + n * .29
+    save(fig, 12, "zivotni-cyklus")
+
+
+def hluk():
+    """Levels read from the old picture, rounded to 5 dB."""
+    fig, a = sch.canvas(*COLUMN); Y = lambda db: .3 + db * 4.4 / 140; x0, x1 = 2.75, 3.15
+    for k in range(140):
+        g = k / 140; a.add_patch(Rectangle((x0, Y(k)), x1 - x0, Y(1.15) - Y(0), fc=plt.matplotlib.colors.LinearSegmentedColormap.from_list("", ["#F3F3F3", "#F2C9A0", HOT])(g), lw=0))
+    a.add_patch(Rectangle((x0, Y(0)), x1 - x0, Y(140) - Y(0), fc="none", ec=INK, lw=1.6, zorder=4))
+    sch.label(a, (x0 + x1) / 2, 4.88, "dB", 17, va="center", weight="bold")
+    def mark(db, text, side, color=INK, dy=0, **kw):
+        x, d = (x0, -1) if side == "l" else (x1, 1); a.plot([x, x + d * .15, x + d * .24], [Y(db), Y(db), Y(db) + dy], color=color, lw=1.8)
+        a.text(x + d * .3, Y(db) + dy, f"{db} {text}" if side == "r" else f"{text} {db}", size=15.5, color=color, ha="left" if d > 0 else "right", va="center", **kw)
+    for db, t in ((140, "start tryskáče (25 m)"), (100, "sbíječka"), (80, "rušná ulice"), (15, "les v bezvětří")):
+        mark(db, t, "l")
+    mark(40, "obývací pokoj", "l"); mark(55, "u paty elektrárny", "l", GREEN, weight="bold")
+    for db, t in ((110, "rockový koncert"), (85, "tovární hala"), (65, "rušná kancelář"), (0, "práh slyšení")):
+        mark(db, t, "r")
+    a.add_patch(Rectangle((x1, Y(35)), .12, Y(45) - Y(35), fc=GREEN, lw=0, zorder=5)); a.text(x1 + .3, Y(33), "35–45 elektrárna\nve vzdálenosti 350 m", size=15.5, color=GREEN, weight="bold", va="center", linespacing=1.1)
+    mark(50, "limit u domů ve dne", "r", HOT)
+    save(fig, 12, "hluk")
+
+
+beaufort(); obtekani(); sily(); list_rez(); zivotni_cyklus(); hluk()

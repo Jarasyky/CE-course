@@ -69,11 +69,17 @@ APPROVED = [    # already in the decks for good; move entries here after approva
      "Vypočtené proudění místo náčrtu."),
     ("A32", 12, 12, "Vztlak a odpor", "sily-na-profil.png", "sily-na-profil.svg",
      "Vítr zleva jako na předchozím snímku. Vypadl úhel α₀."),
+    ("A33", 12, 13, "Řez listem", "list-rez.png", "list-rez.svg",
+     "Stejné díly, lepidlo oranžově. Každá polovina má svou barvu."),
+    ("A34", 12, 26, "Životní cyklus", "zivotni-cyklus.jpg", "zivotni-cyklus.svg",
+     "Zkrácený text. Opraveno: sklolaminát se recykluje obtížně (dřív byl mezi dobře recyklovanými). Vypadlo tvrzení, že likvidace je výnosná."),
+    ("A35", 12, 27, "Stupnice hluku", "hluk.png", "hluk.svg",
+     "Stejné příklady, hodnoty odečtené ze starého obrázku a zaokrouhlené na 5 dB. Přibyl denní limit 50 dB z textu snímku."),
 ]
 
 FIGURES = [
 ]
-WIDE = {"A3", "A14", "A17", "A21a", "A24", "A27", "A28", "A29", "A31"}
+WIDE = {"A3", "A14", "A17", "A21a", "A24", "A27", "A28", "A29", "A31", "A34"}
 
 
 def uri(data, name):
