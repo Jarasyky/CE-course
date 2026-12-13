@@ -1,0 +1,610 @@
+---
+title: "KKE/CE – Člověk a Energie"
+subtitle: |
+  ZS 2026/2027\
+  12. cvičení
+output-file: 12cviceni-CE-Sýkora-2026
+---
+
+<!--
+Obsah podle CE-cviceni-12-podklady-doplnene.docx (Lukáš Richter, 13. 12. 2026)
+a CE_CV13_prez.pptx (loňská prezentace katedry, staré číslování = nové cv12).
+Navíc oproti podkladům: výkonová křivka (tools/plot_power_curve.py), oba výpočty,
+údaje o VtE Janov (ČEZ) a podíl větru v ČR (ERÚ / oEnergetice).
+-->
+
+## Plán cvičení – větrné elektrárny
+
+- Opakování – sluneční energie
+- Vítr: jak ho měříme a kolik nese energie
+  - **výpočet: výkon větrné elektrárny**
+- Rotor, strojovna, stožár a základy
+  - aerodynamika listu, řízení výkonu
+- Vliv výšky a drsnosti povrchu
+  - **výpočet: rychlost větru ve výšce rotoru**
+- Výstavba, provoz a vliv na okolí
+- Virtuální prohlídka VtE Janov
+
+## Opakování – sluneční energie
+
+**Teplo** – solární kolektor (domácnost), koncentrační elektrárna CSP (velké výkony).
+
+**Elektřina** – fotoelektrický jev; panely dávají stejnosměrný proud → střídač.
+
+**Výnos v ČR** – 1 kWp ≈ 980 kWh za rok.
+
+**Společný problém** – výroba závisí na počasí a nekryje se se spotřebou.
+
+**Otázka: kolik hodin ročně by musela FVE běžet na plný výkon? A kolik větrná elektrárna?**
+
+::: notes
+Navázání na 11. cvičení. 980 kWh z 1 kWp odpovídá 980 hodinám na plný výkon. U větrné elektrárny v ČR to bude zhruba dvojnásobek – vyjde nám to v prvním výpočtu na příkladu VtE Janov (asi 2 000 hodin).
+:::
+
+## Beaufortova stupnice
+
+:::: {.columns}
+::: {.column}
+![](img/beaufort.png)
+:::
+::: {.column}
+**Síla větru podle pozorovatelných účinků**\
+Stupně 0–12, na souši i na moři.
+
+**Francis Beaufort, 1805**\
+Původně podle toho, jaké plachty unese fregata.
+
+**Dnes** má každý stupeň přiřazenou rychlost větru.
+
+**Větrná elektrárna vyrábí při 4–25 m/s, tedy přibližně od 3. do 10. stupně.**
+:::
+::::
+
+::: notes
+Beaufortova stupnice umožňuje odhadnout sílu větru bez přístrojů. Při bezvětří stoupá kouř svisle, při silném větru se pohybují silné větve, při bouřlivém se mohou lámat. Stupnici pro moře vytvořil v roce 1805 britský námořní důstojník Francis Beaufort. Přibližně od roku 1850 se stupně porovnávaly s rychlostí měřenou anemometry, v roce 1874 přibyly účinky na souši a v roce 1926 byly odpovídající rychlosti mezinárodně schváleny. Rozšíření o stupně 13–17 (1946) se v běžné praxi nepoužívá.
+
+Otázka pro studenty: jaký stupeň je dnes venku?
+:::
+
+## Měření rychlosti a směru větru
+
+**Miskový anemometr** – rychlost z otáček misek. **Žhavený drátek** – proudící vzduch ho ochlazuje.
+
+**Směrovka** – udává světovou stranu, **odkud** vítr vane.
+
+![](img/mereni-vetru.png)
+
+::: notes
+Vítr vzniká rozdílem atmosférického tlaku: čím větší rozdíl na stejnou vodorovnou vzdálenost, tím větší síla vzduch urychluje. U země ho brzdí tření o povrch.
+
+Na obrázku zleva miskový anemometr, zapojení anemometru se žhaveným drátkem a větrná směrovka. Drátek je vyhřívaný proudem; čím rychleji vzduch proudí, tím víc ho ochlazuje a tím víc se mění jeho odpor, který měříme můstkem.
+
+Rychlost větru rozhoduje o energetickém využití lokality, proto se měří dlouhodobě – při hodinovém odečtu je to 8 760 hodnot za rok. K průběžnému záznamu slouží anemograf. Anemometr a směrovku má i každá větrná elektrárna na strojovně.
+:::
+
+## Jak pracuje větrná elektrárna
+
+:::: {.columns}
+::: {.column}
+![](img/elektrarna-schema.png)
+:::
+::: {.column}
+**Kinetická energie větru → mechanická energie rotoru → elektřina z generátoru**
+
+Rotor proud vzduchu **zpomaluje**, a tím mu odebírá část energie.
+
+**Hlavní části**\
+rotor, strojovna (gondola), stožár, základ.
+
+**Typický stroj 2 MW**\
+rotor 80–100 m, stožár 80–125 m.
+
+**Pracovní rychlost větru 4–25 m/s**
+:::
+::::
+
+::: notes
+Větrná elektrárna zpomaluje proud vzduchu, který protéká plochou rotoru, a odebírá mu část kinetické energie. Podle zákona zachování energie nelze odebrat víc, než kolik vítr obsahuje. Nelze ale odebrat ani všechno: vzduch by se za rotorem musel úplně zastavit a další by neměl kudy projít – viz Betzův limit na dalším snímku.
+
+Na obrázku si všimněte hmotností: list asi 6,5 t, rotor asi 40 t, strojovna asi 70 t, stožár 150–225 t, základ asi 1 150 t.
+:::
+
+## Kolik výkonu dá vítr
+
+**P = ½ · ρ · C~p~ · A · v³**
+
+| Veličina | Význam |
+|---|---|
+| ρ [kg/m³] | hustota vzduchu, přibližně 1,2 kg/m³ |
+| A [m²] | plocha, kterou rotor opisuje: A = π · D² / 4 |
+| v [m/s] | rychlost větru ve výšce osy rotoru |
+| C~p~ [–] | výkonový součinitel; nejvýše **0,59 (Betzův limit)**, v praxi kolem 0,4 |
+
+::: notes
+Odkud se vzorec bere: kinetická energie vzduchu je ½ · m · v² a za sekundu rotorem proteče hmotnost ṁ = ρ · A · v (rovnice kontinuity ze 4. cvičení). Dohromady ½ · ρ · A · v³.
+
+Dvojnásobná rychlost větru tedy znamená osminásobný výkon, dvojnásobný průměr rotoru čtyřnásobný výkon. Proto se staví co nejvýš a s co největším rotorem.
+
+Betzův limit 16/27 ≈ 59,3 % je teoretické maximum pro volně obtékaný rotor bez ohledu na počet listů. Rotory pracující na odporovém principu mají součinitel výrazně nižší než vztlakové.
+:::
+
+## Výpočet: výkon větrné elektrárny
+
+**Zadání:** VtE Janov u Litomyšle, jeden stroj má jmenovitý výkon 2 MW a průměr rotoru D = 80 m. Počítejte s ρ = 1,2 kg/m³ a C~p~ = 0,4.
+
+**a)** Jaký výkon má elektrárna při větru 6 m/s?
+
+**b)** Jaký při 12 m/s? Kolikrát víc?
+
+**c)** Stroj vyrobí přibližně 4 GWh za rok. Kolik hodin by musel běžet na plný výkon a jaký je jeho koeficient ročního využití?
+
+**d)** Kolik takových strojů vyrobí za rok tolik co jeden blok Temelína (7,9 TWh)?
+
+::: notes
+Nechat studenty počítat asi 5–8 minut. Údaje o Janově jsou od ČEZ: dva stroje Wikov W 2000 SPG, 2 × 2 MW, výška osy rotoru 80 m, průměr rotoru 80 m, předpokládaná výroba asi 8 GWh za rok dohromady. Hodnota 7,9 TWh je z výpočtu v 11. cvičení.
+:::
+
+## Výpočet: řešení
+
+A = π · 80² / 4 ≈ 5 027 m²
+
+**a)** P = ½ · 1,2 · 0,4 · 5 027 · 6³ ≈ 260 000 W ≈ **0,26 MW**
+
+**b)** P = ½ · 1,2 · 0,4 · 5 027 · 12³ ≈ 2 085 000 W ≈ **2,1 MW** → 2³ = **8× víc**, jmenovitý výkon
+
+**c)** 4 000 MWh / 2 MW = **2 000 h** → 2 000 / 8 760 ≈ **23 %**
+
+**d)** 7 900 GWh / 4 GWh ≈ **2 000 strojů**
+
+**Dvakrát rychlejší vítr = osmkrát větší výkon.**
+
+::: notes
+Bod c) srovnejte s fotovoltaikou (asi 980 h, tedy 11 %) a Temelínem (asi 90 %).
+
+Pro zvídavé: v Janově je průměrná rychlost větru 6–7 m/s. Kdybychom vzali výkon při 6 m/s a vynásobili ho 8 760 hodinami, vyjdou jen asi 2,3 GWh, ne 4. Výkon roste s třetí mocninou, takže krátká období silného větru vyrobí víc, než kolik odpovídá průměrné rychlosti. Proto nestačí znát průměr – potřebujeme celé rozdělení rychlostí.
+:::
+
+## Řízení výkonu
+
+:::: {.columns}
+::: {.column}
+![](img/vykonova-krivka.png)
+:::
+::: {.column}
+**Pod 4 m/s** – vítr je příliš slabý.
+
+**4 až cca 12 m/s** – výkon roste s v³, listy nastavené na nejvyšší C~p~.
+
+**Nad cca 12 m/s** – natáčení listů drží jmenovitý výkon, přebytek větru se nevyužije.
+
+**Nad 25 m/s** – odstavení: listy **do praporu**, kladou větru nejmenší odpor.
+:::
+::::
+
+::: notes
+Křivka je zjednodušená, spočítaná ze vzorce pro stroj z předchozího příkladu (D = 80 m, Cp = 0,4); skutečná křivka má u jmenovitého výkonu pozvolnější přechod. Šedá čára je celý výkon větru, modrá to, co dodá elektrárna.
+
+Rychlost větru neustále kolísá. Listy se proto natáčejí kolem podélné osy, mění se úhel náběhu, a to i během jedné otáčky. Při extrémním větru se z důvodu bezpečnosti a životnosti nastaví do praporu a vítr rotor neroztočí.
+
+Otázka: proč se elektrárna nenavrhuje na využití celého výkonu při 25 m/s? (Tak silný vítr fouká jen pár hodin v roce; generátor i konstrukce by byly zbytečně velké.)
+:::
+
+## List rotoru: jak vzniká vztlak
+
+**Stejný princip jako křídlo letadla.** Nad profilem vzduch zrychlí → podle Bernoulliho rovnice (4. cv.) tlak klesne.
+
+Pod profilem zpomalí → tlak stoupne. **Podtlak nahoře působí asi 2× víc než přetlak dole.**
+
+![](img/obtekani-tlaky.png)
+
+::: notes
+Na horní straně profilu se proudnice zhušťují, rychlost roste a statický tlak klesá. Na spodní straně je to naopak. Rozdíl tlaků dává sílu, která letadlo drží ve vzduchu a u větrné elektrárny roztáčí rotor.
+
+Protože větší část síly vzniká na horní straně, záleží hlavně na její čistotě a hladkosti. Námraza, hmyz nebo eroze náběžné hrany proto výkon elektrárny zřetelně snižují.
+:::
+
+## Vztlak a odpor
+
+:::: {.columns}
+::: {.column}
+![](img/sily-na-profil.png)
+:::
+::: {.column}
+**Vztlak** – kolmo na proud\
+F~y~ = ½ · ρ · c~y~ · A · v²
+
+**Odpor** – ve směru proudu\
+F~x~ = ½ · ρ · c~x~ · A · v²
+
+**Výslednice**\
+F = √(F~x~² + F~y~²)
+
+A = délka listu × tětiva b; α = úhel náběhu.
+
+**Chceme velké c~y~ a malé c~x~.**
+:::
+::::
+
+::: notes
+Výslednou sílu rozkládáme na vztlak kolmý na směr nenarušeného proudu a odpor ve směru proudu. Součinitele cy a cx závisí na tvaru profilu a na úhlu náběhu α, který svírá tětiva profilu se směrem proudu; α₀ je úhel nulového vztlaku.
+
+Pozor na plochu A: zde je to plocha listu (délka krát tětiva), zatímco ve vzorci pro výkon je A plocha, kterou rotor opisuje.
+
+Velký vztlak znamená větší sílu při stejné ploše listu, malý odpor menší ztráty a vyšší účinnost.
+:::
+
+## Z čeho je list vyrobený
+
+:::: {.columns}
+::: {.column}
+![](img/list-rez.png)
+:::
+::: {.column}
+**Sklolaminát** – horní a spodní polovina se laminují do forem zvlášť.
+
+**Hlavní nosník** přenáší většinu zatížení. Díly se slepí.
+
+**V listu je také**\
+bleskosvod, provozní senzory, případně vytápění proti námraze.
+
+**Konec listu letí asi 250 km/h**\
+D = 90 m, 15 ot/min: π · 90 · 15 / 60 ≈ 71 m/s
+:::
+::::
+
+::: notes
+List se skládá ze tří hlavních dílů: horní poloviny, spodní poloviny a nosníku. Lepidlo je na obrázku na náběžné a odtokové hraně a na nosníku. List stroje 2 MW váží asi 6,5 t.
+
+Rychlost konce listu je obvod kruhu krát otáčky: π · 90 m · 15 ot/min = 4 241 m/min ≈ 71 m/s ≈ 254 km/h. Rotor tedy vypadá pomalý, ale konce listů se pohybují velmi rychle. Souvisí s tím aerodynamický hluk i odlet ledu – vrátíme se k tomu.
+:::
+
+## Od rotoru ke generátoru
+
+:::: {.columns}
+::: {.column}
+![](img/prevod.png)
+:::
+::: {.column}
+**Rotor** 5–20 ot/min\
+**Generátor** 1 000–3 000 ot/min
+
+→ **převodovka 1 : 80 až 1 : 150**\
+15 ot/min · 100 = 1 500 ot/min
+
+**Bez převodovky**\
+mnohapólový generátor má stejné otáčky jako rotor.
+
+**Tři pohyby elektrárny**\
+1\. natáčení listů podle síly větru\
+2\. otáčení rotoru\
+3\. natáčení strojovny proti větru
+:::
+::::
+
+::: notes
+Čím větší rotor, tím pomaleji se otáčí – rotor o průměru 90 m asi 15 ot/min. Běžné generátory mají 1 000, 1 500 nebo 3 000 ot/min, proto je mezi nimi vícestupňová převodovka. Mezi převodovkou a generátorem bývá třecí kotoučová brzda, která rotor zastaví během několika sekund.
+
+Generátor může být asynchronní, synchronní nebo mnohapólový, který převodovku nepotřebuje. Méně pohyblivých dílů znamená méně údržby, ale generátor je větší a těžší.
+
+Strojovna se natáčí tak, aby byl rotor stále kolmo na směr větru; směr měří směrovka na strojovně.
+:::
+
+## Strojovna
+
+:::: {.columns}
+::: {.column}
+![](img/strojovna.png)
+:::
+::: {.column}
+1. hlavní hřídel
+2. nosný ocelový rám
+3. převodovka
+4. kotoučová třecí brzda
+5. generátor
+6. elektropohon natáčení strojovny
+7. hydraulický pohon (brzda, listy)
+8. parkovací brzda při údržbě
+9. systém natáčení listů
+:::
+::::
+
+::: notes
+Zdroj obrázku: Bosch. Celé soustrojí stojí na mohutném ocelovém rámu. Brzda a často i natáčení listů jsou hydraulické, proto je ve strojovně čerpadlo a hydraulické rozvody. Listy může natáčet také elektromotor.
+
+Tip: nechat studenty nejdřív hádat, co je pod čísly, a teprve potom číst legendu.
+:::
+
+## Stožár a základy
+
+**Stožár** – ocel, mírně kónický, 3–5 segmentů, 80–125 m, 150–225 t. Uvnitř žebřík či výtah a kabely.
+
+**Základ** – 16 × 16 m nebo ø 16–18 m, výška asi 2 m; 300–500 m³ betonu, 40–50 t výztuže.
+
+![](img/zaklady.jpg)
+
+::: notes
+Stožár se skládá ze segmentů kvůli přepravě. V patě stožáru je další řídicí vybavení elektrárny. Běžná výška je dnes nad 100 m.
+
+Základ váží 1 100–1 200 t, tedy několikrát víc než celá elektrárna nad ním – musí udržet klopný moment od větru na vrcholu stožáru. Vlevo armování s ocelovým prstencem, na který se přišroubuje první segment, vpravo hotový betonový základ před zasypáním zeminou.
+:::
+
+## Kam putuje vyrobená elektřina
+
+**Generátor 690 V → transformátor → kabel 22 nebo 35 kV → distribuční síť**
+
+Asynchronní generátor potřebuje k buzení síť; synchronní může pracovat i v **ostrovním provozu**.
+
+![](img/vyvedeni-vykonu.png)
+
+::: notes
+Transformátor je v gondole, v patě stožáru nebo v rozvodně mimo elektrárnu. Ve vnější rozvodně jsou ochrany, řídicí prvky a obchodní měření. Odtud vede zemní kabel do sítě 22 nebo 35 kV místního distributora.
+
+Proč transformovat: při nízkém napětí je proud velký a ztráty rostou s druhou mocninou proudu. Obrázek a podklady uvádějí pro 2 MW proud 3 000 A. Pro třífázový generátor 690 V ale vychází I = P / (√3 · U) = 2 000 000 / (1,73 · 690) ≈ 1 700 A (při účiníku 1), hodnotu 3 000 A proto berte jen jako řádovou.
+:::
+
+## Vývoj velikosti větrných elektráren
+
+**90. léta:** do 100 kW, rotor 20–30 m. **Dnes na pevnině:** běžně 2 MW a více, rotor 90 m a více.
+
+**Na moři (offshore):** kolem 10 MW a více. Větší rotor = větší A, vyšší stožár = větší v.
+
+![](img/vyvoj-velikosti.jpg)
+
+::: notes
+Vysvětlení je ve vzorci P = ½ · ρ · Cp · A · v³. Větší rotor zachytí víc energie (plocha roste s D²) a vyšší stožár dosáhne do silnějšího a klidnějšího větru, který méně ovlivňují překážky v terénu.
+
+Údaje v podkladech (2 MW na pevnině, 10 MW na moři, 20 MW ve vývoji) jsou spíš konzervativní, dnešní nové stroje bývají větší.
+:::
+
+## Proč stavět vysoko
+
+:::: {.columns}
+::: {.column}
+![](img/vyska-turbulence.png)
+:::
+::: {.column}
+**U země**\
+Vítr brzdí tření o povrch; stromy a budovy vytvářejí turbulence.
+
+**Ve výšce 80–125 m**\
+Vítr je rychlejší a klidnější → vyšší výroba, menší namáhání listů.
+
+**Mocninný vztah**\
+v / v₀ = (h / h₀)ⁿ
+
+v₀ – rychlost v referenční výšce h₀, obvykle 10 m\
+n – závisí na drsnosti povrchu
+:::
+::::
+
+::: notes
+Meteorologické stanice měří standardně 10 m nad zemí. Rychlost ve výšce osy rotoru odhadneme mocninným vztahem, který platí pro přibližně stejnorodý terén. Pro skutečný projekt to nestačí – vítr se na lokalitě měří, ideálně aspoň rok.
+:::
+
+## Vliv drsnosti povrchu
+
+| Charakter terénu | Exponent n |
+|---|---|
+| Hladký povrch, hladina jezera nebo oceánu | 0,10 |
+| Nízká tráva na neobdělávané půdě | 0,14 |
+| Rovina, tráva cca 30 cm, ojedinělé stromy | 0,16 |
+| Vysoké řádkové plodiny, živé ploty, několik stromů | 0,20 |
+| Četné stromy a ojedinělé budovy | 0,22–0,24 |
+| Zalesněná krajina, malá města a předměstí | 0,28–0,30 |
+| Městské oblasti s vysokými budovami | 0,4 |
+
+::: notes
+Čím drsnější povrch, tím víc brzdí vítr u země a tím rychleji roste rychlost s výškou – exponent je větší. Nad mořem je n malé: silný vítr je už nízko nad hladinou, což je jedna z výhod offshore elektráren.
+:::
+
+## Výpočet: vítr ve výšce rotoru
+
+**Zadání:** osa rotoru je ve výšce 80 m. V 10 m nad zemí jsme naměřili:
+
+**a)** nad loukou s nízkou trávou (n = 0,14) rychlost 6 m/s,
+
+**b)** v obci (n = 0,30) rychlost 4,3 m/s.
+
+Jaká je v obou místech rychlost větru v 80 m?
+
+**c)** Kolikrát větší výkon má nad loukou rotor v 80 m než stejný rotor v 10 m?
+
+::: notes
+Nechat asi 5 minut. Mocninu spočítají na kalkulačce tlačítkem xʸ: 8^0,14 a 8^0,30.
+:::
+
+## Výpočet: řešení
+
+**a)** v = 6 · (80 / 10)^0,14^ = 6 · 1,34 ≈ **8 m/s**
+
+**b)** v = 4,3 · (80 / 10)^0,30^ = 4,3 · 1,87 ≈ **8 m/s**
+
+→ Ve výšce fouká stejně, u země je rozdíl velký. Zástavba vítr brzdí víc.
+
+**c)** (8 / 6)³ ≈ **2,4×** větší výkon
+
+**O třetinu rychlejší vítr = více než dvojnásobný výkon. Proto vysoké stožáry.**
+
+::: notes
+Pro obec by stejné srovnání vyšlo (8 / 4,3)³ ≈ 6,4×. Malá elektrárna na střeše rodinného domu v zástavbě má proto velmi malý výnos: je nízko, vítr je slabý a turbulentní a rotor malý.
+
+Rotor o průměru desítek metrů samozřejmě nemůže mít osu v 10 m; bod c) je jen srovnání.
+:::
+
+## Větrné elektrárny v ČR
+
+:::: {.columns}
+::: {.column}
+**Průměrná rychlost větru ve 100 m**
+
+![](img/vetrna-mapa.jpg)
+:::
+::: {.column}
+**Kde elektrárny stojí**
+
+![](img/mapa-elektraren.jpg)
+:::
+::::
+
+::: notes
+Vlevo větrná mapa Ústavu fyziky atmosféry AV ČR, vpravo mapa elektráren. Otázka: proč se obě mapy úplně nekryjí? Nejvíc fouká v Krušných horách, na Vysočině a v Jeseníkách. Na části větrných míst se ale stavět nedá kvůli ochraně přírody nebo blízkosti obcí.
+:::
+
+## Potenciál a omezení v ČR
+
+**Dnes:** asi 380 MW instalovaného výkonu, podíl na výrobě elektřiny kolem **1 %**.
+
+**Co rozvoj omezuje**
+
+- Ochrana přírody – část větrných míst leží v chráněných oblastech.
+- Dostatečný odstup od obydlených míst.
+- Podmínky jako ve zbytku střední Evropy; větrnou elektřinu lze dovážet z okolních zemí.
+- Dlouhá příprava a souhlas obcí.
+- **NIMBY** (*Not In My Back Yard*, „ne na mém dvorku“) – větrnou energii obecně ano, ale ne u naší obce.
+
+::: notes
+Instalovaný výkon asi 377 MW na konci roku 2025 podle dat ERÚ, podíl kolem 1 % uvádí oEnergetice. Loňská prezentace uváděla 3 %, to neodpovídá.
+
+NIMBY označuje postoj, kdy lidé se stavbou obecně souhlasí, ale nechtějí ji ve svém okolí. Netýká se jen větrných elektráren, ale i jaderných úložišť, spaloven, dálnic nebo vedení vysokého napětí. Obavy z hluku, stínů nebo změny krajiny přitom mohou být oprávněné (viz vliv na okolí), proto pomáhá včasné jednání s obcí a podíl obce na přínosech. Otázka pro studenty: vadila by vám větrná elektrárna 500 m od domu? A co kdyby z ní obec měla příjem?
+
+Podklady říkají, že významný rozmach se v ČR čekat nedá. Je to jeden z pohledů: Komora OZE a Česká společnost pro větrnou energii odhadují realistický potenciál k roku 2040 na desítky procent dnešní spotřeby. Vhodné téma na krátkou diskusi.
+:::
+
+## Od myšlenky k provozu
+
+| Fáze | Doba |
+|---|---|
+| Záměr, výběr lokality, jednání s obcí a občany | 2 měsíce |
+| Vliv na životní prostředí (EIA), územní plán | 24 měsíců |
+| Rezervace kapacity v síti | 1 měsíc |
+| Územní a stavební řízení | 12 měsíců |
+| Financování, objednání elektráren | 6 měsíců |
+| Stavba (montáž jednoho stroje 3–5 dní) | 3 měsíce |
+| Zkušební provoz a kolaudace | 8 měsíců |
+| **Provoz** | **20 let** |
+
+::: notes
+Zjednodušeno podle schématu v podkladech. Příprava do stavebního povolení trvá 3–5 let, někdy i déle; samotná montáž jedné elektrárny jen 3–5 dní podle počasí. Součet do zahájení provozu je 56 měsíců, tedy asi 4 a půl roku. Nejdelší částí je posouzení vlivu na životní prostředí (EIA). Při výběru lokality investor zjišťuje, zda dost fouká, zda místo není chráněné a zda je kam elektrárnu připojit; ideálně aspoň rok měří vítr. Klíčovým partnerem je obec, která rozhoduje o využití svého území.
+
+Schéma vychází ze staršího postupu s odděleným územním a stavebním řízením; nový stavební zákon je spojuje do jednoho řízení o povolení záměru.
+:::
+
+## Životní cyklus elektrárny
+
+**Repowering** – po dožití se na stejném místě postaví výkonnější stroj, pokud to dovolí legislativa a základy.
+
+V Německu se to týká elektráren z 90. let.
+
+![](img/zivotni-cyklus.jpg)
+
+::: notes
+Čtyři fáze: výroba komponent, doprava a instalace, provoz a údržba, demontáž a recyklace. Doprava je logisticky náročná, většina dílů jede jako nadměrný náklad. Elektrárna hlásí provozní hodnoty online, technici ji kontrolují přibližně jednou za půl roku.
+
+Ocel a měď se recyklují dobře. Schéma uvádí mezi recyklovanými materiály i sklolaminát, jeho recyklace je ale ve skutečnosti obtížná.
+:::
+
+## Vliv na okolí: hluk
+
+:::: {.columns}
+::: {.column}
+![](img/hluk.png)
+:::
+::: {.column}
+**Aerodynamický** – svištění při obtékání listů.
+
+**Mechanický** – hučení převodovky a generátoru.
+
+**Ve vzdálenosti 350 m asi 35–45 dB**\
+Hygienický limit u obytných staveb: 50 dB ve dne, 40 dB v noci → odstup ověří hluková studie.
+
+**Infrazvuk (pod 20 Hz)**\
+U obydlí bývá pod prahem vnímání; škodlivý vliv při těchto hladinách se neprokázal.
+:::
+::::
+
+::: notes
+Rozlišujte dvě veličiny: hladina akustického výkonu popisuje zdroj (u elektrárny 100–110 dB), hladina akustického tlaku to, co slyší člověk v daném místě. Samotná vzdálenost nestačí, záleží i na typu a počtu elektráren, terénu a podmínkách šíření zvuku.
+
+Infrazvuk vzniká také ve větru v lese nebo při silniční dopravě. Měření v Německu 650–700 m od turbín ukázala hladiny srovnatelné s lesem za větru nebo okolím dálnice.
+:::
+
+## Další vlivy na okolí
+
+| Vliv | Co se děje | Jak se omezuje |
+|---|---|---|
+| Krajinný ráz | viditelnost na velkou vzdálenost | výběr lokality, zákon č. 114/1992 Sb. |
+| Stroboskopický efekt | stíny listů přecházejí přes okna | umístění, odstavení ve vypočtených časech |
+| Odlesky (diskoefekt) | odraz Slunce od listů | matný povrch listů |
+| Střety s ptáky | asi 5 ptáků na turbínu za rok (USA, 2013) | mimo migrační trasy a loviště dravců |
+| Odlet ledu | námraza odmrštěná z listu | vyhřívání listů, automatické odstavení |
+| Místní klima | turbulence promíchává přízemní vzduch | účinek slábne se vzdáleností |
+
+::: notes
+Stroboskopický efekt je nejvýraznější při nízkém Slunci, například v zimě, kdy stíny dosáhnou dál.
+
+Ptáci: podle americké studie z roku 2013 průměrně asi 5 ptáků na turbínu za rok, regionálně 3–8. Pro srovnání, na 100 sloupů distribučního vedení připadají asi 3 ptáci ročně usmrcení proudem; sloupů je ale mnohem víc, takže celkem zahyne víc ptáků na vedení.
+
+Odlet ledu: konec listu letí asi 250 km/h, proto může kus ledu dopadnout daleko. Elektrárna se při zjištění námrazy sama odstaví.
+:::
+
+## Virtuální prohlídka: VtE Janov
+
+**Dvě elektrárny Wikov W 2000 SPG u Litomyšle, v provozu od roku 2009**
+
+| Parametr | Hodnota |
+|---|---|
+| Výkon | 2 × 2 MW |
+| Výška osy rotoru / průměr rotoru | 80 m / 80 m |
+| Celková výška | 120 m |
+| Průměrná rychlost větru ve 100 m | 6–7 m/s |
+| Výroba | asi 8 GWh za rok, přibližně 2 000 domácností |
+
+::: notes
+Prohlídka: https://virtualniprohlidky.cez.cz/cez-janov/
+
+Elektrárny stojí asi 500 m od sebe, a přesto se rychlost větru na nich může lišit o 2–3 m/s. Při třetí mocnině rychlosti to znamená velký rozdíl výkonu. Údaje jsou z webu ČEZ.
+
+Při prohlídce se vraťte ke strojovně: hledejte převodovku, brzdu a generátor.
+:::
+
+## Odkazy
+
+**Virtuální prohlídka VtE Janov (ČEZ)**\
+<https://virtualniprohlidky.cez.cz/cez-janov/>
+
+**3D modely – Svět energie (ČEZ)**\
+<https://www.svetenergie.cz/3d/oze/>
+
+## Co si zapamatovat
+
+- Kinetická energie větru → rotor → generátor; vyrábí při větru 4–25 m/s.
+- P = ½ · ρ · C~p~ · A · v³: dvojnásobná rychlost = osminásobný výkon; Betzův limit 59 %.
+- List funguje jako křídlo: rozdíl tlaků → vztlak; chceme velký vztlak a malý odpor.
+- Tři pohyby: natáčení listů, otáčení rotoru, natáčení strojovny. Při silném větru listy do praporu.
+- Převodovka 1 : 80 až 1 : 150, nebo mnohapólový generátor bez převodovky.
+- Vítr s výškou sílí podle drsnosti povrchu: v / v₀ = (h / h₀)ⁿ.
+- Příprava trvá roky, stavba měsíce; vlivy na okolí: hluk, krajinný ráz, stíny, ptáci, led.
+
+::: notes
+Záchytné body pro 12. cvičení nebyly k dispozici, výběr vychází z podkladů.
+:::
+
+## Děkuji za pozornost
+
+**You are being misled about renewable energy technology.** (Technology Connections)\
+od 38:29: vítr; od 50:52: baterie a recyklace; předtím od 30:35: půda pro biopaliva\
+<https://youtu.be/KtQ9nt2ZeGM?t=2309>
+
+![](img/video.png)
+
+::: notes
+Video v angličtině, celé má 92 minut; odkaz i QR kód začínají na 38:29 (větrné elektrárny). Doporučené části:
+
+30:35 – využití půdy. V USA připadá 25–40 % ploch kukuřice na výrobu etanolu do benzinu. Z pole o 120 akrech (asi 49 ha) ujedou auta na etanol necelé 2 miliony mil za rok, elektromobily z fotovoltaiky na stejné ploše asi 74 milionů mil. Čísla jsou autorův odhad pro americké podmínky.
+
+38:29 – větrné elektrárny. Mohou stát na poli spolu s plodinami. Jedna turbína 2 MW by baterii autorova elektromobilu nabila asi za 2,5 minuty, kdyby takový výkon zvládla přijmout.
+
+50:52 – baterie. Materiál se v baterii nespotřebuje, jako se spálí palivo, a dá se z ní získat zpět. U olověných baterií se zachytí asi 99 % materiálu; recyklace lithiových se teprve rozbíhá, protože většina baterií ještě slouží.
+
+Otázka: co z toho platí i v ČR, kde se do paliv přidává složka z řepky a obilí?
+:::

@@ -6,8 +6,12 @@ Slides for my cvičení in *Člověk a energie* (ZČU FST), written in Quarto an
 
 - `decks/<NN>/deck.qmd`: one deck per lesson, numbered by the revised 2026/27 schedule (cv8 bezpečnost JE, cv9 podniková energetika, cv10 vodní, cv11 slunce, cv12 vítr). Pictures in `decks/<NN>/img/`.
   - `09`: podniková energetika, ported from Richter's `ce_cv9_prezentace.pptx`.
+  - `12`: větrné elektrárny, from Richter's extended podklady (`CE/12/`) and the college's old cv13 deck. `tools/plot_power_curve.py` draws its power curve.
   - `02`, `04`: ported from my hand-made decks to shape the template. The NAS still has the originals; `make publish` won't overwrite them without `FORCE=1`.
-- `templates/zcu-reference.pptx`: the pandoc reference-doc, in git. `make template` rebuilds it from the cv8 deck on the NAS with `tools/make_reference.py`, which renames the Czech layouts to the English names pandoc looks for, strips the slides, puts the logo, banner and title photo (`templates/assets/`) into the layouts, widens the content area, puts captions above their picture/table, and sets the accent colour to ZČU blue.
+- `templates/zcu-reference.pptx`: the pandoc reference-doc in the official FST style, in git. `make template` rebuilds it with `tools/make_reference.py` from pandoc's default file and the pictures in `templates/assets/`.
+  - Design: *FST-vzor prezentace 16x9.pptx*, the faculty's template, on [fst.zcu.cz → Studenti](https://www.fst.zcu.cz/cs/Students/). Colours: the 2025 *Logomanuál ZČU* on [zcu.cz → Média](https://www.zcu.cz/cs/University/Media/).
+  - Ours differs in smaller body text (20/18 pt), a higher content area, and the course name and slide number in the footer.
+- `tools/fix_pptx.py`: run by `make` after pandoc; gives numbered lists a hanging indent and pictures unique ids.
 - `_output/`: build output (not in git).
 
 Source materials (college decks, Richter's podklady) stay on the NAS in `~/nas/02_Projects/12_PhD/Teaching/CE/<n>/`. The finished deck goes back there with `make publish`.
