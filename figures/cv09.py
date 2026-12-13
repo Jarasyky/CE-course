@@ -2,7 +2,8 @@
 # requires-python = "==3.12.*"
 # dependencies = ["matplotlib==3.10.*", "numpy==2.*"]
 # ///
-"""Figures for cv9: wind and solar output, midday surplus, energy management cycle. Data: fetch_cv09.py."""
+"""Figures for cv9: wind and solar output, midday surplus, energy management cycle. Data: fetch.py."""
+from datetime import date
 from pathlib import Path
 
 import matplotlib.pyplot as plt
@@ -21,8 +22,12 @@ def load(name):
     return np.genfromtxt(Path(__file__).parent / name, delimiter=",", skip_header=2, names=True, dtype=None, encoding="utf-8")
 
 
+WEEKDAY = ("po", "út", "st", "čt", "pá", "so", "ne")
+czech = lambda q: f"{q.day}. {q.month}. {q.year}"
+
+
 def vitr_fv():
-    d = load("cz-vitr-fv.csv"); t = np.arange(len(d)) / 4
+    d = load("cz-vitr-fv.csv"); t = np.arange(len(d)) / 4; days = [date.fromisoformat(d["time"][i][:10]) for i in (0, 96, 192)]
     fig, ax = plt.subplots(1, 2, figsize=CAPTION, layout="constrained"); fig.get_layout_engine().set(wspace=.06, rect=(0, .05, 1, .95))
     for a, key, color, name, top in zip(ax, ("wind", "solar"), (COLD, SUN), ("větrné elektrárny v ČR", "fotovoltaika v ČR"), (340, 3700)):
         y = d[key]; k = y.argmax(); axes(a, "", "výkon [MW]", (0, 72), (0, top))
@@ -31,10 +36,10 @@ def vitr_fv():
         marks = [(0, "", "0")]
         for k in ([y.argmin(), y.argmax()] if key == "wind" else [96 + y[96:192].argmax(), y.argmax()]):
             a.plot([0, t[k]], [y[k]] * 2, color=GREY, lw=1.2, ls=(0, (5, 4)), zorder=1); a.plot(t[k], y[k], "o", color=INK, ms=7, zorder=6); marks.append((y[k], "", num(y[k])))
-        values(a, [(12, "", "pá 3. 4."), (36, "", "so 4. 4."), (60, "", "ne 5. 4.")], marks); a.tick_params(axis="x", length=0); a.grid(False, axis="x")
+        values(a, [(12 + 24 * i, "", f"{WEEKDAY[q.weekday()]} {q.day}. {q.month}.") for i, q in enumerate(days)], marks); a.tick_params(axis="x", length=0); a.grid(False, axis="x")
         for x in (24, 48):
             a.axvline(x, ymax=.84, color="#C8C8C8", lw=1.2, zorder=0)
-    fig.text(.005, .012, "Data: energy-charts.info (Fraunhofer ISE), 3.–5. 4. 2026, CC BY 4.0", **SOURCE)
+    fig.text(.005, .012, f"Data: energy-charts.info (Fraunhofer ISE), {czech(days[0])} – {czech(days[-1])}, CC BY 4.0", **SOURCE)
     save(fig, 9, "vitr-fv")
 
 
@@ -55,7 +60,7 @@ def prebytek():
     b.fill_between(t, price, 0, where=price < 0, step="post", color=ALT, alpha=.2, lw=0); b.axhline(0, color=INK, lw=1.2)
     b.text(.4, -300, "cena\n[€/MWh]", size=16, va="center", color=ALT, weight="bold")
     values(b, [(h, "", str(h)) for h in (0, 6, 12, 18, 24)], [(price.max(), "", num(price.max())), (0, "", "0"), (price[m], "", "−" + num(-price[m]))]); b.grid(False)
-    fig.text(.005, .01, "Německo 1. 5. 2026, data: energy-charts.info (Fraunhofer ISE), SMARD.de, CC BY 4.0", size=11, color=GREY)
+    fig.text(.005, .01, f"Německo {czech(date.fromisoformat(d['time'][0][:10]))}, data: energy-charts.info (Fraunhofer ISE), SMARD.de, CC BY 4.0", size=11, color=GREY)
     save(fig, 9, "prebytek")
 
 

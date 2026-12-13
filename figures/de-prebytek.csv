@@ -1,5 +1,5 @@
-# Germany, public net generation and load [MW], day-ahead price DE-LU [EUR/MWh] (Bundesnetzagentur | SMARD.de)
-# Source: energy-charts.info (Fraunhofer ISE), CC BY 4.0, downloaded 2026-12-13; local time.
+# Germany, public net generation and load [MW], day-ahead price DE-LU [EUR/MWh] (Bundesnetzagentur | SMARD.de), local time
+# Source: energy-charts.info (Fraunhofer ISE), CC BY 4.0, downloaded 2026-12-13.
 time,other,solar,load,price
 2026-05-01 00:00,41789.9,0,43292.6,115.99
 2026-05-01 00:15,41369.8,0,42629.4,108.86

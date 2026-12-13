@@ -3,6 +3,7 @@
 #   make publish N=9    copy deck 9's pptx + pdf to the NAS lesson folder
 #                       (refuses to overwrite files already there; FORCE=1 to overwrite)
 #   make figures N=2    redraw deck 2's generated figures (figures/cv02.py -> decks/02/img/*.svg)
+#   make update         once a year: new data for the figures, suggestions for cv9, rebuild deck 10
 #   make template       rebuild templates/zcu-reference.pptx (ZČU/FST style)
 
 NAS      := $(HOME)/nas/02_Projects/12_PhD/Teaching/CE
@@ -12,7 +13,7 @@ N  ?=
 NN := $(shell printf '%02d' $(N) 2>/dev/null)
 OUT := _output/decks/$(NN)
 
-.PHONY: deck figures publish template clean check-n
+.PHONY: deck figures update publish template clean check-n
 
 deck: check-n $(TEMPLATE)
 	quarto render decks/$(NN)/deck.qmd --to pptx
@@ -21,6 +22,9 @@ deck: check-n $(TEMPLATE)
 
 figures: check-n
 	uv run figures/cv$(NN).py
+
+update:
+	python3 figures/update.py
 
 publish: check-n
 	@mountpoint -q $(HOME)/nas || { echo "NAS not mounted: run 'mount ~/nas'"; exit 1; }

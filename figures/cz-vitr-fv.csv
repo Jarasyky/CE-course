@@ -1,5 +1,5 @@
-# Czechia, public net generation [MW]
-# Source: energy-charts.info (Fraunhofer ISE), CC BY 4.0, downloaded 2026-12-13; local time.
+# Czechia, public net generation [MW], local time
+# Source: energy-charts.info (Fraunhofer ISE), CC BY 4.0, downloaded 2026-12-13.
 time,wind,solar
 2026-04-03 00:00,73.8,0
 2026-04-03 00:15,70.6,0

@@ -1,0 +1,15 @@
+# Plzen, means 2005-2023: irradiation of a south-facing plane tilted 45 deg [kWh/m2 per month], air temperature [C]
+# Source: PVGIS 5.3 (European Commission, JRC), downloaded 2026-12-13.
+month,irradiation,temperature
+1,44.13,-0.12
+2,71.46,0.67
+3,113.53,4.32
+4,146.69,9.36
+5,154.35,13.66
+6,160.62,17.96
+7,166.05,19.73
+8,157.26,18.79
+9,132.22,14.64
+10,94.53,9.54
+11,49.58,4.29
+12,41.46,1.28

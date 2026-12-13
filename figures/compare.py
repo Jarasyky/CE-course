@@ -59,11 +59,15 @@ APPROVED = [    # already in the decks for good; move entries here after approva
      "Nová data: celá ČR, 3.–5. 4. 2026, v MW. Zdroj je v obrázku. Původní data byla z jedné farmy a jedné elektrárny bez uvedení zdroje."),
     ("A25", 9, 13, "Přebytek v poledne", "s09-1.png", "prebytek.svg",
      "Skutečný den místo schématu: Německo 1. 5. 2026. Přibyla cena elektřiny. Zdroj je v obrázku."),
+    ("A27", 10, 6, "Výroba vodních elektráren", "vyvoj.png", "vyroba.svg",
+     "Data Eurostatu do roku 2025 (dřív do 2018). Grafy instalovaného výkonu vypadly, skoro se nemění; hodnoty jsou v poznámkách."),
+    ("A28", 11, 8, "Potřeba tepla a solární zisk", "sezonni-bilance.png", "sezonni-bilance.svg",
+     "Nový výpočet pro Plzeň s daty PVGIS. Nově je vidět letní přebytek, o kterém mluví snímek."),
 ]
 
 FIGURES = [
 ]
-WIDE = {"A3", "A14", "A17", "A21a", "A24"}
+WIDE = {"A3", "A14", "A17", "A21a", "A24", "A27", "A28"}
 
 
 def uri(data, name):

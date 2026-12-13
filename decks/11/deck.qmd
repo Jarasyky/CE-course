@@ -121,10 +121,12 @@ Vpravo soustava navíc podporuje vytápění. Návratnost se tím obvykle prodlu
 - Vytápění potřebujeme v zimě, slunce nejvíc svítí v létě.
 - Větší kolektorová plocha = v létě přebytek tepla → odběr např. **bazén**.
 
-![](img/sezonni-bilance.png)
+![](img/sezonni-bilance.svg)
 
 ::: notes
-Graf ukazuje po měsících potřebu tepla domu (klasické vytápění a teplá voda) a kolik z ní pokryje solární soustava. Teplou vodu potřebujeme celý rok rovnoměrně, vytápění hlavně od října do dubna. Solární zisky jsou nejvyšší od května do srpna. Soustava navržená na podporu vytápění má proto v létě přebytky – a přebytek tepla, které nemá kam odejít, je problém (přehřívání kolektorů, stagnace kapaliny). Řešením je letní odběr, typicky bazén.
+Graf ukazuje po měsících potřebu tepla domu (vlevo) a zisk solární soustavy (vpravo). Je to výpočet pro rodinný dům v Plzni: vytápění 9 000 kWh a teplá voda 2 800 kWh za rok, 12 m² kolektorů se sklonem 45°, účinnost celé soustavy 40 %. Solární soustava pokryje asi třetinu roční potřeby, ale 40 % zisku zůstane v létě bez využití. Vytápění je rozdělené podle venkovní teploty (topí se, když je měsíční průměr pod 13 °C). Záření a teploty jsou průměry let 2005–2023 z databáze PVGIS (Evropská komise, JRC), staženo 13. 12. 2026.
+
+Teplou vodu potřebujeme celý rok rovnoměrně, vytápění hlavně od října do dubna. Solární zisky jsou nejvyšší od května do srpna. Soustava navržená na podporu vytápění má proto v létě přebytky – a přebytek tepla, které nemá kam odejít, je problém (přehřívání kolektorů, stagnace kapaliny). Řešením je letní odběr, typicky bazén.
 
 Stejný problém uvidíme u fotovoltaiky, jen v denním měřítku: výroba v poledne, spotřeba ráno a večer.
 :::

@@ -15,7 +15,7 @@ Slides for my cvičení in *Člověk a energie* (ZČU FST), written in Quarto an
 - `templates/zcu-reference.pptx`: the pandoc reference-doc in the official FST style, in git. `make template` rebuilds it with `tools/make_reference.py` from pandoc's default file and the pictures in `templates/assets/`.
   - Design: *FST-vzor prezentace 16x9.pptx*, the faculty's template, on [fst.zcu.cz → Studenti](https://www.fst.zcu.cz/cs/Students/). Colours: the 2025 *Logomanuál ZČU* on [zcu.cz → Média](https://www.zcu.cz/cs/University/Media/).
   - Ours differs in smaller body text (20/18 pt), a higher content area, and the course name and slide number in the footer.
-- `figures/`: scripts that draw the diagrams, one per lesson (`cv02.py`, …), all with the look in `figures/style.py`. They write vector SVGs into `decks/<NN>/img/`, which are in git, so building a deck doesn't need them. State points carry real values on the axes, computed in the script; water and steam come from the steam tables (`figures/steam.py`). Flow schemes are built from the symbols in `figures/scheme.py`. `figures/fetch_cv09.py` downloads the measured data for cv9 (the CSV files are committed). `figures/compare.py` puts old and new pictures side by side in one PDF.
+- `figures/`: scripts that draw the diagrams, one per lesson (`cv02.py`, …), all with the look in `figures/style.py`. They write vector SVGs into `decks/<NN>/img/`, which are in git, so building a deck doesn't need them. State points carry real values on the axes, computed in the script; water and steam come from the steam tables (`figures/steam.py`). Flow schemes are built from the symbols in `figures/scheme.py`. `figures/fetch.py` downloads the measured data for cv9–cv11 (the CSV files are committed). `figures/compare.py` puts old and new pictures side by side in one PDF.
 - `tools/fix_pptx.py`: run by `make` after pandoc; gives numbered lists a hanging indent, pictures unique ids, and SVGs the PNG copy PowerPoint needs.
 - `_output/`: build output (not in git).
 
@@ -26,6 +26,7 @@ Source materials (college decks, Richter's podklady) stay on the NAS in `~/nas/0
 Needs `quarto` (pinned in `mise.toml`: `mise install`) and LibreOffice (`soffice`, for the PDF) and `rsvg-convert`.
 
     make N=9           # -> _output/decks/09/9cviceni-CE-Sýkora-2026.{pptx,pdf}
+    make update       # once a year: new data for the figures, see figures/update.py
     make figures N=2   # redraw deck 2's generated figures (needs uv)
     make publish N=9   # copy both to ~/nas/02_Projects/12_PhD/Teaching/CE/9/
 

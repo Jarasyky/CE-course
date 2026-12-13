@@ -79,13 +79,15 @@ V roce 2018 dodaly klasické vodní elektrárny přibližně 1 545 GWh a přeče
 
 ## Výroba: klasické vodní × přečerpávací
 
-**Klasické vodní** (nahoře) – výroba kolísá podle toho, jak je rok vodný.\
-**Přečerpávací** (dole) – výroba do roku 2015 rostla: stále častěji vyrovnávají proměnlivé zdroje.
+**Klasické vodní** (vlevo) – výroba kolísá podle toho, jak je rok vodný.\
+**Přečerpávací** (vpravo) – výroba do roku 2015 rostla, od té doby kolísá kolem 1 100 GWh.
 
-![](img/vyvoj.png)
+![](img/vyroba.svg)
 
 ::: notes
-Vlevo instalovaný výkon, vpravo hrubá výroba v letech 2009–2018. Instalovaný výkon se téměř nemění, takže rozdíly ve výrobě nejsou dané novými elektrárnami. U klasických rozhoduje počasí, u přečerpávacích to, jak často je síť potřebuje.
+Hrubá výroba v Česku v letech 2009–2025, oba grafy mají stejné měřítko. Instalovaný výkon se téměř nemění (klasické asi 1 040 → 1 120 MW, přečerpávací 1 150 → 1 170 MW), takže rozdíly ve výrobě nejsou dané novými elektrárnami. U klasických rozhoduje počasí: nejvíc se vyrobilo v roce 2010, nejméně v roce 2025. U přečerpávacích rozhoduje, jak často je síť potřebuje – pomáhají vyrovnávat proměnlivé zdroje. Elektřinu ale jen ukládají, na čerpání jí spotřebují víc, než vyrobí.
+
+Data: Eurostat, tabulky nrg_bal_peh (výroba) a nrg_inf_epc (výkon), staženo 13. 12. 2026.
 :::
 
 ## Malé vodní elektrárny
