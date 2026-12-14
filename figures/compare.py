@@ -79,6 +79,18 @@ APPROVED = [    # already in the decks for good; move entries here after approva
      "Slova místo zkratek s legendou, teploty 70/50 °C ze snímku. Vypadl pojistný a odvzdušňovací ventil, vypouštěcí kohout a těleso v přízemí."),
     ("B30", 9, 34, "Chladicí okruh", "s27-1.png", "chladici-okruh.svg",
      "Názvy místo písmen s legendou, výkony z příkladu na snímku. Vypadl zásobník chladiva a ventilátory."),
+    ("B35", 11, 7, "Ohřev vody", "ohrev-tuv.jpg", "ohrev-tuv.svg",
+     "Vypadla regulace (je na B38) a směšovací ventil."),
+    ("B36", 11, 7, "Ohřev vody a vytápění", "ohrev-tuv-vytapeni.jpg", "ohrev-tuv-vytapeni.svg",
+     "Užitková voda má v zásobníku vlastní spirálu jako dřív. Vypadly ventily, regulace a expanzní nádoba."),
+    ("B37", 11, 11, "Samotížný oběh", "samotizny.png", "samotizny.svg",
+     "Přibylo vysvětlení, proč kapalina proudí. Vypadla fotografie a drobné armatury."),
+    ("B38", 11, 11, "Nucený oběh", "nuceny.png", "nuceny.svg",
+     "Důraz na regulaci: čerpadlo běží, jen když je kolektor teplejší než zásobník. Vypadl druhý zdroj tepla."),
+    ("B39", 11, 12, "Ohřev bazénu", "bazen.jpg", "bazen.svg",
+     "Stejný obsah, bez loga firmy."),
+    ("B40", 11, 12, "Teplá voda a přitápění", "tuv-pritapeni.jpg", "tuv-pritapeni.svg",
+     "Jedno schéma místo dvou, varianta s kotlem je v poznámkách. Bez loga firmy."),
 ]
 
 FIGURES = [

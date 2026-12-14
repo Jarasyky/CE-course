@@ -106,3 +106,32 @@ def coil(a, x, y, w, h, turns, color):
     ys = np.linspace(y + h, y, turns); xs = np.array([x, x + w])
     pts = [(xx, yy) for i, yy in enumerate(ys) for xx in (xs if i % 2 == 0 else xs[::-1])]
     a.plot(*np.array(pts).T, color=color, lw=PIPE, zorder=5, solid_joinstyle="round"); return pts[0], pts[-1]
+
+
+def sun(a, x, y, r=.26, color="#E8A200"):
+    a.add_patch(Circle((x, y), r, fc=color, lw=0, zorder=4))
+    for t in np.linspace(0, 2 * np.pi, 12, endpoint=False):
+        a.plot(x + np.cos(t) * np.array([1.3, 1.7]) * r, y + np.sin(t) * np.array([1.3, 1.7]) * r, color=color, lw=2.4, zorder=4, solid_capstyle="round")
+
+
+def collector(a, x, y, length, angle=42, d=.2):
+    """Solar collector from its lower end x, y. Returns the lower and the upper connection."""
+    t = np.radians(angle); u, n = np.array([np.cos(t), np.sin(t)]), np.array([-np.sin(t), np.cos(t)]); o = np.array([x, y])
+    a.add_patch(Polygon([o, o + u * length, o + u * length + n * d, o + n * d], fc="#4A4A4A", ec=INK, lw=2, zorder=5, joinstyle="round"))
+    a.plot(*np.array([o + n * d, o + u * length + n * d]).T, color="#E8A200", lw=5, zorder=6, solid_capstyle="butt")
+    return tuple(o), tuple(o + u * length)
+
+
+def tank(a, x, y, w, h, r=.22):
+    """Water tank with layers: warm at the top, cold at the bottom."""
+    box(a, x, y, w, h, r, fc="white", z=2); shape = FancyBboxPatch((x + r, y + r), w - 2 * r, h - 2 * r, boxstyle=f"round,pad={r}", transform=a.transData)
+    cold, warm = np.array([.66, .85, .94]), np.array([.96, .70, .66]); n = 40
+    for i in range(n):
+        s = a.add_patch(Rectangle((x, y + h * i / n), w, h / n * 1.15, fc=cold + (warm - cold) * i / (n - 1), lw=0, zorder=2.5)); s.set_clip_path(shape)
+    box(a, x, y, w, h, r, fc="none", z=2.8)
+
+
+def radiator(a, x, y, w=1.1, h=.6):
+    box(a, x, y, w, h)
+    for q in np.linspace(x + .15, x + w - .15, 7):
+        a.plot([q, q], [y + .1, y + h - .1], color="#B5B5B5", lw=2, zorder=5)

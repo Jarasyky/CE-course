@@ -101,19 +101,19 @@ Další typy: hadicové a rohožové kolektory pro sezónní ohřev bazénu, vzd
 ::: {.column}
 Ohřev teplé vody
 
-![](img/ohrev-tuv.jpg)
+![](img/ohrev-tuv.svg)
 :::
 ::: {.column}
 **Teplá voda + podpora vytápění**
 
-![](img/ohrev-tuv-vytapeni.jpg)
+![](img/ohrev-tuv-vytapeni.svg)
 :::
 ::::
 
 ::: notes
 Solární soustava ohřívá hlavně užitkovou vodu. Když slunce nestačí, vodu dohřeje elektrická topná patrona, elektrokotel, plynový kotel nebo kotel na pevná paliva; soustavu lze kombinovat i s tepelným čerpadlem.
 
-Vpravo soustava navíc podporuje vytápění. Návratnost se tím obvykle prodlužuje, protože potřeba tepla a solární zisky jsou v roce posunuté proti sobě – viz další snímek.
+Vpravo soustava navíc podporuje vytápění. V zásobníku je topná voda; užitková voda jím jen protéká ve vlastní spirále, takže se s topnou nemísí. Návratnost se tím obvykle prodlužuje, protože potřeba tepla a solární zisky jsou v roce posunuté proti sobě – viz další snímek.
 :::
 
 ## Sezónní nesoulad potřeby tepla a solárních zisků
@@ -168,12 +168,12 @@ Tabulka shrnuje, podle čeho soustavy dělíme. Nejdůležitější rozdíl pro 
 ::: {.column}
 **Samotížný** – zásobník (bojler) nad kolektorem.
 
-![](img/samotizny.png)
+![](img/samotizny.svg)
 :::
 ::: {.column}
 **Nucený** – čerpadlo v primárním okruhu.
 
-![](img/nuceny.png)
+![](img/nuceny.svg)
 :::
 ::::
 
@@ -182,7 +182,7 @@ Samotížný oběh nepotřebuje čerpadlo: ohřátá kapalina v kolektoru má me
 
 Nucený oběh zajišťuje čerpadlo. Řídicí jednotka porovnává teplotu v kolektoru a v zásobníku (kontrolní čidla) a čerpadlo pustí jen tehdy, když je kolektor teplejší. Zásobník pak může být kdekoli, třeba ve sklepě. To je běžné řešení u nás.
 
-Na levém schématu je číslovaný popis součástí: kolektorová plocha, odvzdušňovací ventil, expanzní nádoba, pojistný ventil, teplonosné médium, zásobník – stejné prvky jako v teplovodní soustavě.
+Ve schématech chybí expanzní nádoba, pojistný a odvzdušňovací ventil; skutečná soustava je mít musí, stejně jako teplovodní soustava z 9. cvičení.
 :::
 
 ## Zapojení podle místa odběru tepla
@@ -191,17 +191,17 @@ Na levém schématu je číslovaný popis součástí: kolektorová plocha, odvz
 ::: {.column}
 **Ohřev bazénu** – deskový výměník, oddělené okruhy.
 
-![](img/bazen.jpg)
+![](img/bazen.svg)
 :::
 ::: {.column}
-**Teplá voda + přitápění** – s elektropatronou / s kotlem.
+**Teplá voda + přitápění** – s elektropatronou.
 
-![](img/tuv-pritapeni.jpg)
+![](img/tuv-pritapeni.svg)
 :::
 ::::
 
 ::: notes
-Vlevo ohřev bazénu: bazénová voda a solární kapalina jsou ve dvou okruzích, teplo mezi nimi předává deskový výměník. Vpravo příprava teplé vody a přitápění ze zásobníku – v prvním případě se zásobník dohřívá elektropatronou, ve druhém je do soustavy zapojen kotel. Teplo pro vytápění se odebírá ze zásobníku (výstup do topení / vratka z topení).
+Vlevo ohřev bazénu: bazénová voda a solární kapalina jsou ve dvou okruzích, teplo mezi nimi předává deskový výměník. Vpravo příprava teplé vody a přitápění ze zásobníku topné vody. Zásobník se dohřívá elektropatronou, místo ní může být zapojen kotel. Užitková voda se ohřívá ve výměníku, s topnou vodou se nemísí. Teplo pro vytápění se odebírá ze zásobníku (výstup do topení / vratka z topení).
 :::
 
 ## Absorbér a trubkový registr
