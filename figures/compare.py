@@ -91,11 +91,19 @@ APPROVED = [    # already in the decks for good; move entries here after approva
      "Stejný obsah, bez loga firmy."),
     ("B40", 11, 12, "Teplá voda a přitápění", "tuv-pritapeni.jpg", "tuv-pritapeni.svg",
      "Jedno schéma místo dvou, varianta s kotlem je v poznámkách. Bez loga firmy."),
+    ("B41", 11, 15, "Solární zásobník", "zasobnik.png", "zasobnik.svg",
+     "Podrobný řez podle skutečného výrobku (Regulus R2DC 250): výšky přípojek, průměry a plochy výměníků souhlasí s návodem."),
+    ("B42", 11, 23, "Stavba článku", "stavba-clanku.png", "stavba-clanku.svg",
+     "Stejný pohled, barevně odlišené vrstvy, vyznačený PN přechod."),
+    ("B43", 11, 30, "Žlabová elektrárna", "zlab-schema.png", "zlab-schema.svg",
+     "Česky, každý okruh má svou barvu. Hodnoty z elektrárny Andasol 1."),
+    ("B44", 11, 31, "Věžová elektrárna", "vez-schema.png", "vez-schema.svg",
+     "Stejné značky jako B43. Hodnoty z elektrárny Gemasolar."),
 ]
 
 FIGURES = [
 ]
-WIDE = {"A3", "A14", "A17", "A21a", "A24", "A27", "A28", "A29", "A31", "A34"}
+WIDE = {"B43", "A3", "A14", "A17", "A21a", "A24", "A27", "A28", "A29", "A31", "A34"}
 
 
 def uri(data, name):

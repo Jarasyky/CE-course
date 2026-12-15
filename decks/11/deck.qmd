@@ -251,7 +251,7 @@ Expanzní nádoba – stejná funkce jako v teplovodní soustavě v 9. cvičení
 
 :::: {.columns}
 ::: {.column}
-![](img/zasobnik.png)
+![](img/zasobnik.svg)
 :::
 ::: {.column}
 **Uchovává teplo i bez slunečního svitu**\
@@ -265,7 +265,7 @@ Nahoře teplá voda k odběru, dole chladnější voda přijímá teplo ze solá
 ::::
 
 ::: notes
-Na řezu stojatým zásobníkem je dole solární výměník (spirála), výš výměník pro dohřev kotlem a elektrické topné těleso. Ve stojatém zásobníku se dobře udrží teplotní vrstvení: teplá voda má menší hustotu a zůstává nahoře, kde je výstup teplé vody. Dole je chladnější voda, která dokáže převzít teplo i z kolektoru, který zrovna není moc teplý. Kdybychom zásobník promíchali, ztratili bychom obojí: nahoře by nebyla dost teplá voda a kolektor by pracoval s vyšší teplotou a většími ztrátami.
+Na řezu stojatým zásobníkem je dole solární výměník (spirála), nad ním elektrické topné těleso a nahoře výměník pro dohřev kotlem. Hořčíková anoda chrání nádobu před korozí, sama se přitom spotřebovává. Čidla teploty řídí čerpadlo a dohřev. Rozměry na obrázku jsou podle skutečného zásobníku na 242 l. Ve stojatém zásobníku se dobře udrží teplotní vrstvení: teplá voda má menší hustotu a zůstává nahoře, kde je výstup teplé vody. Dole je chladnější voda, která dokáže převzít teplo i z kolektoru, který zrovna není moc teplý. Kdybychom zásobník promíchali, ztratili bychom obojí: nahoře by nebyla dost teplá voda a kolektor by pracoval s vyšší teplotou a většími ztrátami.
 :::
 
 ## Výpočet: kolektory a zásobník pro rodinu
@@ -411,7 +411,7 @@ Obrázek: cesta od ingotu (mono / poly) přes wafer a článek k panelu.
 
 :::: {.columns}
 ::: {.column}
-![](img/stavba-clanku.png)
+![](img/stavba-clanku.svg)
 :::
 ::: {.column}
 **PN přechod** – substrát typu P, dotováním povrchová oblast typu N.
@@ -427,6 +427,8 @@ Obrázek: cesta od ingotu (mono / poly) přes wafer a článek k panelu.
 ::::
 
 ::: notes
+Půlkruhy u zadního kontaktu na obrázku jsou silněji dotované oblasti P+, které zlepšují kontakt s křemíkem.
+
 Po řezání se povrch upraví broušením nebo leptáním. Na substrátu typu P se dotováním vytvoří tenká oblast typu N – vznikne PN přechod, který odděluje náboje uvolněné světlem. Texturizace do tvaru inverzních pyramid způsobí, že odražený paprsek dopadne znovu na článek – méně se odrazí. Pasivace (SiO₂) omezuje rekombinaci, tedy zánik párů elektron–díra dřív, než doputují ke kontaktům. Tloušťka antireflexní vrstvy ovlivňuje spektrum odraženého světla, proto jsou články modré nebo černé. Kontakty (sběrnice) na přední straně musí vést proud a přitom co nejméně stínit.
 :::
 
@@ -556,10 +558,12 @@ Teplonosným médiem je většinou olej – navázání na 9. cvičení (teplono
 
 Akumulace citelného nebo latentního tepla – roztavené soli (dusičnan sodný / draselný).
 
-![](img/zlab-schema.png)
+![](img/zlab-schema.svg)
 
 ::: notes
 Schéma: v solárním poli se ohřívá teplonosná látka (HTF – heat transfer fluid). Část tepla jde přímo na výrobu páry (SGS – steam generation system), přebytek se ukládá do dvou zásobníků roztavených solí (TES – thermal energy storage): horká sůl se nahřeje, v noci se ochlazuje a teplo vyrábí páru.
+
+Příklad na obrázku je Andasol 1 ve Španělsku: sůl se ohřívá z 290 na 390 °C, 28 500 t soli stačí na 7,5 hodiny provozu při plném výkonu 50 MW. V noci sůl proudí opačně a předává teplo oleji.
 
 Teplo lze akumulovat citelně (ohřátím látky), latentně (fázovou přeměnou – tání), termochemicky nebo sorpčně – poslední dva způsoby jsou ve vývoji. Nejslibnějšími médii pro první dva jsou roztavené soli, např. eutektikum dusičnanu sodného a draselného.
 
@@ -570,7 +574,7 @@ Porovnat se solárním zásobníkem z domácí soustavy – princip je stejný, 
 
 :::: {.columns}
 ::: {.column}
-![](img/vez-schema.png)
+![](img/vez-schema.svg)
 :::
 ::: {.column}
 **Heliostaty** – rovinná zrcadla kolem věže, každé natáčené ve **2 osách**; počítač upravuje polohu každých pár sekund.
@@ -585,6 +589,8 @@ Video: <https://www.youtube.com/watch?v=LMWIgwvbrcM&t=190s>
 
 ::: notes
 Každý heliostat má vlastní dvouosé natáčení. Počítač průběžně počítá polohu Slunce a každých pár sekund upraví zrcadlo tak, aby odráželo záření stále do jednoho bodu na vrcholu věže. V absorbéru se buď přímo přehřívá pracovní látka pro turbínu, nebo se část energie ukládá do roztavených solí. Díky velké koncentraci se dosahuje teplot až 1 000 °C i víc.
+
+Na obrázku je varianta s roztavenou solí, příklad Gemasolar ve Španělsku: sůl se v absorbéru ohřeje z 290 na 565 °C a zásoba vystačí asi na 15 hodin. Teploty kolem 1 000 °C jsou možné jen s jinou pracovní látkou, například se vzduchem.
 
 Proč je vyšší teplota lepší? Navázání na 3. cvičení: Carnotova účinnost η = 1 − T₂/T₁ roste s teplotou, při které teplo přivádíme.
 :::
