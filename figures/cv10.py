@@ -9,7 +9,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 import scheme as sch
-from style import ALT, CAPTION, COLD, COLUMN, GREY, INK, axes, num, save, values
+from style import ALT, CAPTION, COLD, GREY, INK, axes, num, save, values
 
 
 def vyroba():
@@ -38,7 +38,6 @@ KASKADA = (("Lipno I", 329.54, 725.6, 21.5, 48.0, 120), ("Lipno II", 319.12, 563
 def kaskada():
     """Longitudinal profile of the Vltava: reservoirs as wedges from the dam to the end of the backwater."""
     from matplotlib.patches import Polygon
-    from style import COLUMN
     from style import WIDE
     fig, a = plt.subplots(figsize=WIDE, layout="constrained"); fig.get_layout_engine().set(rect=(0, .04, 1, .96)); a.invert_xaxis()
     axes(a, "říční kilometr (od soutoku s Labem)", "nadmořská výška [m]", (390, 55), (150, 1060))
@@ -164,4 +163,4 @@ def prutocna():
     save(fig, 10, "prutocna")
 
 
-vyroba(); kaskada(); prutocna(); akumulacni()
+vyroba(); kaskada(); prutocna()
