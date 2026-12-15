@@ -121,11 +121,15 @@ APPROVED = [    # already in the decks for good; move entries here after approva
      "Česky, stejné uspořádání: předmět, částice, tekutina / netekutina."),
     ("B11", 4, 26, "Příště: elektrárna a T-s", "s26.png", "rc-schema.svg",
      "Dva už schválené obrázky ze 6. cvičení (schéma a T-s pro sytou páru) ve dvou sloupcích místo starého obrázku."),
+    ("B23", 9, 4, "Průmyslové revoluce", "s02-1.png", "prumyslove-revoluce.svg",
+     "Originál (Christoph Roser, CC BY-SA 4.0) z Commons ve verzi bez textu, 1332 px místo 794 px; český text vektorově, uveden autor."),
+    ("B29", 9, 32, "Přímý a nepřímý plynový ohřev", "s25.png", "primy-neprimy-ohrev.svg",
+     "Podle originálu: proudění kolem materiálu, hořák, ventilátor spalin; u nepřímého spaliny uvnitř výměníku, teplo přes stěnu do vzduchu."),
 ]
 
 FIGURES = [
 ]
-WIDE = {"B43", "A3", "A14", "A17", "A21a", "A24", "A27", "A28", "A29", "A31", "A34"}
+WIDE = {"B23", "B29", "B43", "A3", "A14", "A17", "A21a", "A24", "A27", "A28", "A29", "A31", "A34"}
 
 
 def uri(data, name):

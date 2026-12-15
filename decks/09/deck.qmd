@@ -41,7 +41,7 @@ Navázání na 8. cvičení.
 - 4\. průmyslová revoluce: digitalizace a automatizace výroby; kyberneticko-fyzikální systémy.
 - Propojení strojů, měření a řízení; změna pracovních činností a kvalifikace.
 
-![](img/s02-1.png)
+![](img/prumyslove-revoluce.svg)
 
 ::: notes
 Obrázek ukazuje přechod od mechanizace přes hromadnou výrobu a automatizaci k digitálně propojené výrobě. Průmysl 4.0 spojuje fyzická zařízení s měřením, výpočetními systémy a řízením. Takové propojení označujeme jako kyberneticko-fyzikální systém: senzory zjišťují stav zařízení a řídicí systém podle těchto informací ovlivňuje jeho činnost.
@@ -579,7 +579,7 @@ Výsledek vyjadřuje energii paliva. Užitečného tepla získáme méně podle 
 
 **V průmyslové peci nebo sušárně** – přímý (vlevo): spaliny jsou ve styku s materiálem, např. kovací pec; nepřímý (vpravo): spaliny odděluje stěna výměníku či sálavé trubky.
 
-![](img/s25.png)
+![](img/primy-neprimy-ohrev.svg)
 
 ::: notes
 Pojmy přímý a nepřímý ohřev mají dvě odlišné souvislosti. U přípravy teplé vody má přímotopný ohřívač vlastní zdroj tepla, například plynový hořák. Patří sem průtokový ohřívač „karma“ nebo plynový zásobníkový ohřívač. U nepřímotopného zásobníku nejprve kotel ohřeje otopnou vodu, která potom přes výměník ohřívá užitkovou vodu. Tyto vody se nemísí.

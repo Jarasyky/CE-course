@@ -2,7 +2,7 @@
 # requires-python = "==3.12.*"
 # dependencies = ["matplotlib==3.10.*", "numpy==2.*"]
 # ///
-"""Figures for cv9: wind and solar output, midday surplus, energy management cycle. Data: fetch.py."""
+"""Figures for cv9: wind and solar output, midday surplus, energy management cycle (data: fetch.py), schemes."""
 from datetime import date
 from pathlib import Path
 
@@ -116,4 +116,96 @@ def chlazeni():
     save(fig, 9, "chladici-okruh")
 
 
-vitr_fv(); prebytek(); pdca(); teplovodni(); chlazeni()
+def revoluce():
+    """Christoph Roser's Industry 4.0 picture (CC BY-SA 4.0, text-free version) with the Czech text as vector text."""
+    from matplotlib.patches import Rectangle
+    img = plt.imread(Path(__file__).with_name("prumysl-4.0.png")); H = 470; BOX, NAVY = 165, "#17375E"
+    fig = plt.figure(figsize=(7.9, 3.9)); a = fig.add_axes([0, 0, 1, 1]); a.set_axis_off()
+    a.set_xlim(0, 1332); a.set_ylim(H + BOX + 40, 0); a.imshow(img, extent=(0, 1332, H, 0), zorder=1)
+    items = ("mechanizace,\nvodní energie,\nparní energie", "masová produkce,\nmontážní linky,\nelektřina", "počítače,\nautomatizace", "kyberneticko-\nfyzikální systémy")
+    for k, text in enumerate(items):
+        x = 8 + k * 320; cx = 175 + k * 320
+        a.add_patch(Rectangle((cx - 60, 345), 120, 100, fc=NAVY, lw=0, zorder=2))
+        a.text(cx, 395, f"{k + 1}. průmyslová\nrevoluce", size=15, color="white", weight="bold", ha="center", va="center", linespacing=1.1, zorder=3)
+        a.add_patch(Rectangle((x, H + 10), 312, BOX, fc="#DCDCDC", lw=0, zorder=2)); a.text(x + 156, H + 10 + BOX / 2, text, size=14, ha="center", va="center", color=INK, zorder=3)
+    a.text(1332, H + BOX + 35, "Obrázek: Christoph Roser, AllAboutLean.com, CC BY-SA 4.0 (česky upraveno)", size=9, color=GREY, ha="right", va="bottom")
+    save(fig, 9, "prumyslove-revoluce")
+
+
+def flame(a, x, y, length, h=.2, sign=-1):
+    """Burner flame from x, y, pointing left (sign=-1) or right: orange outside, yellow core."""
+    q = np.linspace(0, 1, 50)
+    for L, H, c in ((length, h, "#F08A1C"), (.6 * length, .5 * h, "#FFD23F")):
+        r = H * np.sqrt(np.sin(np.pi * np.clip(q * .5 + .5 * q ** 2, 0, 1)) + 1e-9) * (1 - q) ** .3
+        a.fill(np.r_[x + sign * q * L, (x + sign * q * L)[::-1]], np.r_[y + r, (y - r)[::-1]], color=c, lw=0, zorder=4.6)
+
+
+def furnace(a, x0, y0, w, h, flue_x):
+    """Chamber with a lined wall (refractory, hatched) and an opening in the roof at flue_x. Returns the inside."""
+    from matplotlib.patches import Rectangle
+    d = .2; BRICK = "#D9C3A5"
+    roof = [(x0, y0 + h - d, w, d)] if flue_x is None else [(x0, y0 + h - d, flue_x - .2 - x0, d), (flue_x + .2, y0 + h - d, x0 + w - flue_x - .2, d)]
+    for r in [(x0, y0, w, d), (x0, y0, d, h), (x0 + w - d, y0, d, h)] + roof:
+        a.add_patch(Rectangle(r[:2], *r[2:], fc=BRICK, ec=INK, lw=1.5, hatch="////", zorder=3))
+    a.add_patch(Rectangle((x0 + d, y0 + d), w - 2 * d, h - 2 * d, fc="#FFF6EC", lw=0, zorder=1))
+    return x0 + d, y0 + d, x0 + w - d, y0 + h - d
+
+
+def billets(a, x0, x1, y):
+    """Three steel billets on piers."""
+    from matplotlib.patches import Rectangle
+    xs = np.linspace(x0, x1, 3)
+    for x in xs:
+        a.add_patch(Rectangle((x - .38, y + .18), .76, .42, fc="#7A7A7A", ec=INK, lw=1.8, zorder=5))
+        for dx in (-.25, .25):
+            a.add_patch(Rectangle((x + dx - .05, y), .1, .18, fc="#B0B0B0", ec=INK, lw=1, zorder=4))
+    return xs
+
+
+def smooth(pts, n=300):
+    """Chaikin-smoothed polyline through pts, resampled evenly along its length."""
+    p = np.array(pts, float)
+    for _ in range(5):
+        q = np.empty((2 * len(p) - 2, 2)); q[0::2] = .75 * p[:-1] + .25 * p[1:]; q[1::2] = .25 * p[:-1] + .75 * p[1:]; p = np.r_[p[:1], q, p[-1:]]
+    c = np.r_[0, np.cumsum(np.hypot(*np.diff(p, axis=0).T))]; u = np.linspace(0, c[-1], n)
+    return np.c_[np.interp(u, c, p[:, 0]), np.interp(u, c, p[:, 1])]
+
+
+def stream(a, pts, color, at=(.35, .75), lw=2.2, z=5.5):
+    """Smooth flow line with arrowheads along it."""
+    p = smooth(pts); a.plot(*p.T, color=color, lw=lw, zorder=z, solid_capstyle="round")
+    for f in at:
+        k = int(f * (len(p) - 3)); d = p[k + 2] - p[k]; sch.arrow(a, *p[k + 1], np.degrees(np.arctan2(d[1], d[0])), color, .1)
+
+
+def ohrev():
+    """Direct-fired chamber furnace vs radiant-tube furnace, section."""
+    fig, a = sch.canvas(*CAPTION); t = sch.label; GAS, RAD, TUBE = HOT, "#E07B00", "#F2C9C2"; Y, W = .5, 5.0
+    # direct: the flue gas sweeps over the billets and leaves through the roof
+    X = .2; fx = X + .8; l, b, r, top = furnace(a, X, Y, W, 2.7, fx); xs = billets(a, l + .75, r - 1.0, b)
+    sch.box(a, X + W, 1.95, .75, .55); t(a, X + W + .37, 2.22, "hořák", 13); flame(a, r, 2.22, 1.4, .2)
+    a.plot([r, X + W], [2.22, 2.22], color=INK, lw=7, zorder=4, solid_capstyle="butt"); f0 = r - 1.45
+    for k, (yy, at) in enumerate(((2.45, (.45,)), (1.93, (.3, .65)), (1.43, (.25, .55, .8)))):
+        stream(a, [(f0, 2.22 + (1 - k) * .06), (f0 - .7, yy), (xs[0] - .1 * k, yy), (l + .12 + .12 * (2 - k), min(yy + .4, top - .4)), (fx + .1 - .1 * k, top - .3), (fx + .1 - .1 * k, top - .1)], GAS, at)
+    sch.pipe(a, [(fx, top - .2), (fx, top + .75)], GAS, arrows=(.8,)); t(a, fx + .2, top + .55, "spaliny do komína", 13, ha="left", color=GAS)
+    t(a, xs[1] + .2, 2.78, "spaliny obtékají materiál", 13, color=GAS, weight="bold")
+    t(a, X + W / 2, .15, "přímý ohřev (např. kovací pec)", 16, weight="bold")
+    # indirect: the flame and the flue gas stay inside a U-shaped radiant tube
+    X, W = 6.55, 4.75; l, b, r, top = furnace(a, X, Y, W, 2.7, None); xs = billets(a, l + .75, r - .75, b)
+    yi, yo, R = 2.6, 2.05, .275; cx = l + .55; ch = X + W + 1.05
+    q = np.linspace(np.pi / 2, 3 * np.pi / 2, 40); arc = np.c_[cx + R * np.cos(q), (yi + yo) / 2 + R * np.sin(q)]
+    path = np.r_[[(X + W + .05, yi)], arc, [(ch, yo), (ch, 3.55)]]
+    a.plot(*path.T, color=INK, lw=23, solid_joinstyle="round", solid_capstyle="butt", zorder=4); a.plot(*path.T, color=TUBE, lw=19.5, solid_joinstyle="round", solid_capstyle="butt", zorder=4.1)
+    sch.box(a, X + W + .05, yi - .28, .75, .56, z=4.5); t(a, X + W + .42, yi, "hořák", 13); flame(a, r, yi, 1.2, .1)
+    sch.pipe(a, np.r_[[(r - 1.3, yi)], arc, [(ch, yo), (ch, 3.85)]], GAS, arrows=(.15, .62, .9), lw=2, z=5)
+    t(a, ch - .3, 3.45, "spaliny\ndo komína", 13, ha="right", color=GAS); t(a, (l + r) / 2 - .3, yi + .3, "sálavá trubka", 13)
+    for x in xs:                                                       # heat by radiation through the tube wall
+        for dx in (-.2, .2):
+            qq = np.linspace(0, 1, 30); y0 = yo - .22; y1 = b + .72
+            a.plot(x + dx + .045 * np.sin(qq * 5 * np.pi), y0 - qq * (y0 - y1), color=RAD, lw=1.8, zorder=5); sch.arrow(a, x + dx, y1, -90, RAD, .07)
+    t(a, (xs[1] + xs[2]) / 2, (yo + b + .5) / 2, "sálání", 13, color=RAD, weight="bold")
+    t(a, X + W / 2, .15, "nepřímý ohřev (pec se sálavými trubkami)", 16, weight="bold")
+    save(fig, 9, "primy-neprimy-ohrev")
+
+
+vitr_fv(); prebytek(); pdca(); teplovodni(); chlazeni(); revoluce(); ohrev()
