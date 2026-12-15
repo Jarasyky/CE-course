@@ -2,7 +2,7 @@
 # requires-python = "==3.12.*"
 # dependencies = ["matplotlib==3.10.*", "numpy==2.*"]
 # ///
-"""Figures for cv12: Beaufort scale, flow around a blade profile, forces on the profile."""
+"""Figures for cv12: Beaufort scale, flow around a blade profile, forces on the profile, the turbine, drive train, grid connection, wind profile."""
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.patches import Arc, Polygon, Rectangle
@@ -180,4 +180,209 @@ def hluk():
     save(fig, 12, "hluk")
 
 
-beaufort(); obtekani(); sily(); list_rez(); zivotni_cyklus(); hluk()
+BLUE, TOWER = "#1F3F77", "#5B7DB1"
+
+
+def vte(a, x, y0, H, D, k, angle=100, base=4.5, top=3.0, color=BLUE, nacelle=True):
+    """Turbine seen from the front, to scale: k inches per metre, hub height H, rotor diameter D."""
+    from matplotlib.patches import Circle
+    a.add_patch(Polygon([(x - base / 2 * k, y0), (x + base / 2 * k, y0), (x + top / 2 * k, y0 + H * k), (x - top / 2 * k, y0 + H * k)], fc=TOWER, ec=color, lw=1, zorder=3))
+    hx, hy = x, y0 + H * k; R = D / 2 * k
+    for q in np.radians(angle + np.array([0, 120, 240])):
+        u, n = np.array([np.cos(q), np.sin(q)]), np.array([-np.sin(q), np.cos(q)]); c = np.array([hx, hy])
+        w = np.array([.0, .075, .07, .045, .02]) * R; r = np.array([.05, .2, .45, .8, 1.0]) * R
+        pts = [c + u * rr + n * ww for rr, ww in zip(r, w)] + [c + u * R] + [c + u * rr - n * ww * .45 for rr, ww in zip(r[::-1], w[::-1])]
+        a.add_patch(Polygon(pts, fc=color, ec=color, lw=.6, zorder=4))
+    a.add_patch(Circle((hx, hy), max(2.2 * k, .035), fc=color, ec=INK, lw=.8, zorder=5))
+    return hx, hy
+
+
+def note(a, txt, xy, xt, yt, ha="left", size=12, **kw):
+    a.annotate(txt, xy, (xt, yt), size=size, ha=ha, va="center", zorder=9, arrowprops=dict(arrowstyle="-", color=GREY, lw=.8, shrinkA=2, shrinkB=0), **kw)
+
+
+def dim(a, p, q, txt, off=(0, 0), rot=0, size=12, color=INK):
+    a.annotate("", q, p, arrowprops=dict(arrowstyle="<|-|>,head_width=.18,head_length=.32", color=color, lw=1.1), zorder=6)
+    a.text((p[0] + q[0]) / 2 + off[0], (p[1] + q[1]) / 2 + off[1], txt, size=size, rotation=rot, ha="center", va="center", color=color, zorder=9,
+           bbox=dict(fc="white", ec="none", pad=1))
+
+
+def bok(a, x, y0, H, D, k, color=BLUE):
+    """Turbine seen from the side, to scale: rotor upwind on the left, one blade up, the other two overlap below (each R/2 in this view)."""
+    from matplotlib.patches import Ellipse, FancyBboxPatch
+    a.add_patch(Polygon([(x - 2.25 * k, y0), (x + 2.25 * k, y0), (x + 1.5 * k, y0 + H * k), (x - 1.5 * k, y0 + H * k)], fc=TOWER, ec=color, lw=1, zorder=3))
+    hy = y0 + H * k; L, h = 12 * k, 4 * k
+    a.add_patch(FancyBboxPatch((x - 3 * k, hy - h / 2), L, h, boxstyle=f"round,pad=0,rounding_size={h / 3}", fc="#DDE4F0", ec=color, lw=1.2, zorder=4))
+    hx = x - 5 * k; R = D / 2 * k
+    a.add_patch(Ellipse((hx, hy), 4 * k, 3.4 * k, fc=color, ec=INK, lw=.8, zorder=5))
+    for sgn, l, dx in ((1, R, 0), (-1, R / 2, .3 * k), (-1, R / 2, -.3 * k)):                 # blades, chord seen edge-on
+        w = np.array([1.6, 1.4, 1.0, .5, .2]) * k; r = np.array([.05, .2, .45, .8, 1.0]) * l
+        xs = hx + dx - r * .05 * sgn * 0; pts = [(hx + dx + ww, hy + sgn * rr) for rr, ww in zip(r, w)] + [(hx + dx, hy + sgn * l)] + [(hx + dx - ww, hy + sgn * rr) for rr, ww in zip(r[::-1], w[::-1])]
+        a.add_patch(Polygon(pts, fc=color, ec=color, lw=.6, zorder=4.5, alpha=1 if dx >= 0 else .7))
+    a.plot([x + 7 * k, x + 7 * k], [hy + h / 2, hy + h / 2 + 3 * k], color=INK, lw=1.2, zorder=5)    # anemometer mast
+    a.plot([x + 6 * k, x + 8 * k], [hy + h / 2 + 3 * k] * 2, color=INK, lw=1.2, zorder=5)
+    return hx, hy
+
+
+def schema():
+    """A typical 2 MW turbine to scale, front and side view (rotor 90 m, hub 100 m, as in the example on the slides); masses from the original picture."""
+    fig, a = sch.canvas(*COLUMN); k = .027; g = .55; H, D = 100, 90; R = D / 2 * k
+    a.plot([0, 6.2], [g, g], color=INK, lw=1.2, zorder=2); a.add_patch(Rectangle((0, .05), 6.2, g - .05, fc="#E9E1D3", lw=0, zorder=1))
+    xf, xs = 1.45, 3.75
+    for x in (xf, xs):
+        a.add_patch(Rectangle((x - 8 * k, g - 2 * k - .04), 16 * k, 2 * k + .04, fc="#BDBDBD", ec=INK, lw=1.2, zorder=3))   # foundation (thickness exaggerated)
+    hx, hy = vte(a, xf, g, H, D, k, 90)
+    sx, sy = bok(a, xs, g, H, D, k)
+    sch.label(a, xf, .3, "zepředu", 12, color=GREY); sch.label(a, xs, .3, "z boku", 12, color=GREY)
+    from matplotlib.patches import Circle as _C
+    a.add_patch(_C((hx, hy), R, fc="none", ec=GREY, lw=.8, ls=(0, (4, 3)), zorder=2))                    # swept circle
+    dim(a, (hx - R, hy + R + .1), (hx + R, hy + R + .1), "rotor D = 90 m", (0, .14))
+    for xx in (hx - R, hx + R):
+        a.plot([xx, xx], [hy - .05, hy + R + .17], color=GREY, lw=.6, zorder=2)
+    dim(a, (.12, g), (.12, hy), "výška osy 100 m", (0, 0), 90); a.plot([.04, hx - R - .03], [hy, hy], color=GREY, lw=.6, zorder=2)
+    a.plot([hx + R + .03, sx - .05], [hy, hy], color=GREY, lw=.6, ls=(0, (4, 3)), zorder=2)
+    a.annotate("", (sx - .12, hy + .6), (2.6, hy + .6), arrowprops=dict(arrowstyle="-|>,head_width=.2,head_length=.35", color=GREEN, lw=1.8), zorder=6)
+    sch.label(a, 2.95, hy + .82, "vítr 4–25 m/s", 11, color=GREEN, weight="bold")
+    X = 4.3
+    note(a, "list 44 m, ≈ 6,5 t\nkonec listu 71 m/s\npři 15 ot/min", (sx, hy + .75 * R), X, hy + .95, "left", 11)
+    note(a, "anemometr a směrovka", (xs + 7 * k, hy + 5 * k), X, hy + .38, "left", 11)
+    note(a, "rotor ≈ 40 t", (sx - .05, hy - .03), sx - .3, hy - .35, "right", 11)
+    note(a, "strojovna ≈ 70 t", (xs + 5 * k, hy), X, hy + .05, "left", 11)
+    note(a, "stožár 150–225 t, ø 4,5 m\ndole; stěna 15–20 mm\nnahoře, až 70 mm dole;\naž 5 segmentů", (xs + .03, g + .45 * H * k), X, g + .45 * H * k, "left", 11)
+    note(a, "základ 16 × 16 m, 2 m\n500 m³ betonu, 40 t\nvýztuže, ≈ 1 150 t", (xs + 8 * k, g - .03), X, g + .4, "left", 11)
+    sch.label(a, .05, .12, "Typický stroj 2 MW v měřítku 1 : 900 (tloušťka základu zvětšena). Hmotnosti podle původního obrázku.", 9.5, ha="left", color=GREY)
+    save(fig, 12, "elektrarna-schema")
+
+
+def gear(a, x, y, h, w=.09, color=BLUE):
+    """Spur gear in a kinematic scheme: a rectangle across the shaft, height = pitch diameter."""
+    a.add_patch(Rectangle((x - w / 2, y - h / 2), w, h, fc="white", ec=color, lw=2, zorder=5))
+
+
+def prevod():
+    """Drive train in the nacelle (kinematic scheme): rotor 15 rpm, two-stage gearbox 1 : 100, disc brake, coupling, generator 1 500 rpm; torques for 2 MW."""
+    from matplotlib.patches import FancyBboxPatch
+    fig, a = sch.canvas(*COLUMN); t = sch.label; y = 2.75; sh = dict(color=INK, solid_capstyle="butt", zorder=4)
+    a.add_patch(FancyBboxPatch((1.05, y - 1.45), 4.95, 2.25, boxstyle="round,pad=0,rounding_size=.25", fc="#F4F4F4", ec=GREY, lw=1.5, zorder=1))
+    t(a, 5.95, y + .95, "strojovna", 13, ha="right", color=GREY)
+    for yy in (y - 1.0, y - .5, y, y + .5, y + 1.0):
+        a.annotate("", (.5, yy), (.0, yy), arrowprops=dict(arrowstyle="-|>,head_width=.2,head_length=.35", color=GREEN, lw=1.8), zorder=2)
+    for d in (1, -1):                                                         # blade roots and hub
+        a.add_patch(Polygon([(.72, y + d * .15), (.98, y + d * .15), (1.0, y + d * 1.25), (.82, y + d * 1.3)], fc=TOWER, ec=BLUE, lw=1, zorder=3))
+    a.add_patch(FancyBboxPatch((.6, y - .3), .55, .6, boxstyle="round,pad=0,rounding_size=.28", fc=BLUE, ec=INK, lw=1.2, zorder=4))
+    # slow shaft with two bearings
+    a.plot([1.15, 2.75], [y, y], lw=7, **sh)
+    for xb in (1.45, 1.85):
+        for d in (1, -1):
+            a.add_patch(Polygon([(xb - .08, y + d * .07), (xb + .08, y + d * .07), (xb + .08, y + d * .2), (xb - .08, y + d * .2)], fc="#9E9E9E", ec=INK, lw=1, zorder=5))
+        a.plot([xb - .1, xb + .1], [y - .27, y - .27], color=INK, lw=1.2, zorder=5); [a.plot([xx, xx - .05], [y - .27, y - .35], color=INK, lw=.8, zorder=5) for xx in np.linspace(xb - .08, xb + .1, 4)]
+    t(a, 1.65, y - .6, "hřídel\nrotoru", 12)
+    # gearbox: housing, two stages (large wheel drives small pinion), 1 : 10 each
+    gx0, gx1, y2, y3 = 2.25, 3.65, y - .45, y - .78
+    a.add_patch(Rectangle((gx0, y - 1.15), gx1 - gx0, 1.75, fc="white", ec=INK, lw=2, zorder=3))
+    a.plot([2.55, 3.3], [y2, y2], lw=4, **sh); a.plot([3.15, 4.85], [y3, y3], lw=3, **sh)
+    D1, d1 = .7, .2; D2, d2 = .5, .16                                         # symbols: wheel and pinion touch (ratio written, not to scale)
+    gear(a, 2.75, y, D1, .11); gear(a, 2.75, y2, d1, .11)                     # stage 1: wheel on the rotor shaft, pinion on the intermediate shaft
+    gear(a, 3.15, y2, D2, .11); gear(a, 3.15, y3, d2, .11)                    # stage 2
+    t(a, (gx0 + gx1) / 2, y + .9, "převodovka 1 : 100", 13, weight="bold")
+    t(a, 2.75, y + .47, "1 : 10", 11, color=BLUE); t(a, 3.15, y - .07, "1 : 10", 11, color=BLUE)
+    # disc brake: disc on the fast shaft, caliper gripping its top edge
+    bx = 4.05; a.add_patch(Rectangle((bx - .03, y3 - .3), .06, .6, fc="#B0B0B0", ec=INK, lw=1.2, zorder=5))
+    a.add_patch(Polygon([(bx - .11, y3 + .1), (bx - .11, y3 + .4), (bx + .11, y3 + .4), (bx + .11, y3 + .1), (bx + .05, y3 + .1), (bx + .05, y3 + .3),
+                         (bx - .05, y3 + .3), (bx - .05, y3 + .1)], fc=HOT, ec=INK, lw=1.2, zorder=6))
+    t(a, bx, y3 + .7, "kotoučová\nbrzda", 12, color=HOT)
+    # coupling and generator
+    a.add_patch(Rectangle((4.45, y3 - .14), .06, .28, fc="#9E9E9E", ec=INK, lw=1, zorder=5)); a.add_patch(Rectangle((4.53, y3 - .14), .06, .28, fc="#9E9E9E", ec=INK, lw=1, zorder=5))
+    t(a, 4.52, y3 - .32, "spojka", 12)
+    a.add_patch(FancyBboxPatch((4.85, y3 - .42), .95, .84, boxstyle="round,pad=0,rounding_size=.1", fc=sch.BODY, ec=INK, lw=2, zorder=4)); sch.letter(a, 5.32, y3, "G", 22)
+    t(a, 5.32, y3 + .65, "generátor", 12)
+    rows = (("rotor", "15 ot/min", "1 270 kN·m"), ("generátor", "1 500 ot/min", "12,7 kN·m"))
+    t(a, .1, .95, "příklad 2 MW", 13, ha="left", weight="bold"); t(a, 2.6, .95, "otáčky", 13, weight="bold"); t(a, 4.5, .95, "moment M = P / ω", 13, weight="bold")
+    for i, (n, o, m) in enumerate(rows):
+        yy = .62 - i * .3; t(a, .1, yy, n, 13, ha="left"); t(a, 2.6, yy, o, 13); t(a, 4.5, yy, m, 13)
+    t(a, .1, 4.7, "Rotor se točí pomalu a s velkým momentem,\ngenerátor potřebuje rychlé otáčky.", 13, ha="left")
+    save(fig, 12, "prevod")
+
+
+def vyvedeni():
+    """Grid connection of a 2 MW turbine: voltages and the current I = P / (√3 U) at each level (power factor 1)."""
+    fig, a = sch.canvas(*CAPTION); t = sch.label; g = 1.0; P = 2e6
+    a.add_patch(Rectangle((0, .05), 12.7, g - .05, fc="#E9E1D3", lw=0, zorder=1)); a.plot([0, 12.7], [g, g], color=INK, lw=1.2, zorder=2)
+    hx, hy = vte(a, .9, g, 100, 90, .0185)
+    def box(x, w, h, title, fc="#F4F4F4"):
+        from matplotlib.patches import FancyBboxPatch
+        a.add_patch(FancyBboxPatch((x, g), w, h, boxstyle="round,pad=0,rounding_size=.05", fc=fc, ec=INK, lw=1.6, zorder=4)); t(a, x + w / 2, g + h / 2, title, 12)
+    def trafo(x, y, txt):
+        from matplotlib.patches import Circle
+        for d in (-.09, .09):
+            a.add_patch(Circle((x + d, y), .14, fc="none", ec=INK, lw=1.6, zorder=5))
+        t(a, x, y + .32, txt, 12)
+    trafo(1.55, g + .25, "0,69 / 22 kV")
+    a.plot([.9, .9, 1.32], [g + .6, g + .25, g + .25], color=INK, lw=1.6, zorder=3.5)                          # from the generator down the tower
+    a.plot([1.78, 1.9, 1.9, 3.55, 3.55], [g + .25, g + .25, g - .3, g - .3, g], color=COLD, lw=2.5, zorder=3)  # buried cable to the substation
+    t(a, 2.7, g - .47, "zemní kabel 22 / 35 kV", 12, color="#1F6E99")
+    box(3.3, 1.3, .65, "rozvodna\nochrany, měření")
+    def pylon(x, h):
+        a.plot([x - .15, x, x + .15], [g, g + h, g], color=INK, lw=1.6, zorder=3); a.plot([x - .22, x + .22], [g + h * .85] * 2, color=INK, lw=1.6, zorder=3)
+        return g + h * .85
+    def span(x0, x1, y0, y1, sag):
+        xx = np.linspace(x0, x1, 40); q = (xx - x0) / (x1 - x0); a.plot(xx, y0 + (y1 - y0) * q - 4 * sag * q * (1 - q), color=INK, lw=1, zorder=3)
+    # 22 kV: gantry on the substation, two pylons, down into the transforming station
+    ya = pylon(5.2, 1.5); pylon(6.6, 1.5)
+    a.plot([4.45, 4.45], [g + .65, ya], color=INK, lw=1.6, zorder=3); a.plot([4.35, 4.55], [ya, ya], color=INK, lw=1.6, zorder=3)
+    span(4.45, 5.2, ya, ya, .06); span(5.2, 6.6, ya, ya, .12); span(6.6, 7.85, ya, g + .9, .08)
+    t(a, 5.9, g + 1.75, "distribuční síť 22 / 35 kV", 12)
+    box(7.6, 1.45, .9, "transformovna\n22 / 110 / 400 kV")
+    # 400 kV: gantry on the station, two tall pylons, on to the right
+    yb = pylon(9.7, 2.3); pylon(11.4, 2.3)
+    a.plot([8.75, 8.75], [g + .9, yb], color=INK, lw=1.6, zorder=3); a.plot([8.65, 8.85], [yb, yb], color=INK, lw=1.6, zorder=3)
+    for d in (0, .13):
+        span(8.75, 9.7, yb - d, yb - d, .08); span(9.7, 11.4, yb - d, yb - d, .15); span(11.4, 12.7, yb - d, yb - .1 - d, .08)
+    t(a, 10.55, g + 2.6, "přenosová soustava 400 kV (ČEPS)", 12)
+    t(a, 2.3, 3.65, "Proud pro výkon 2 MW: I = P / (√3 · U)", 14, ha="left", weight="bold")
+    for x, U in ((1.1, 690), (5.8, 22e3), (10.5, 400e3)):
+        I = P / (np.sqrt(3) * U); v = num(U / 1e3, 0) + " kV" if U >= 1e3 else f"{U} V"
+        t(a, x, .2, f"{v}: {num(I, 0) if I > 10 else num(I, 1)} A", 14, weight="bold", color=HOT)
+    t(a, 12.65, .55, "Účiník 1. Transformátor bývá v gondole, v patě stožáru nebo vedle něj.", 10, ha="right", color=GREY)
+    save(fig, 12, "vyvedeni-vykonu")
+
+
+def vyska():
+    """Wind speed against height, power law v = v0 (h / h0)^n, v0 measured at 10 m; two turbines and the obstacles to scale."""
+    fig, a = sch.canvas(*COLUMN); k = .024; g = .55; Y = lambda h: g + h * k
+    from matplotlib.patches import Circle, Ellipse
+    def spruce(xx, hh):                                                         # conifer: trunk and four layers of branches
+        a.add_patch(Rectangle((xx - .5 * k, g), 1 * k, .25 * hh * k, fc="#6B4F2E", lw=0, zorder=3))
+        for i in range(4):
+            yb, yt, w = .2 + .19 * i, .45 + .18 * i + (.37 if i == 3 else 0), (.24 - .045 * i) * hh
+            a.add_patch(Polygon([(xx - w * k, Y(yb * hh)), (xx + w * k, Y(yb * hh)), (xx, Y(min(yt, 1) * hh))], fc="#2F5D3A", ec="#24472C", lw=.6, zorder=3.1 + i * .01))
+    def broadleaf(xx, hh):                                                      # deciduous tree: trunk and a round crown
+        a.add_patch(Rectangle((xx - .6 * k, g), 1.2 * k, .45 * hh * k, fc="#6B4F2E", lw=0, zorder=3))
+        for dx, dy, r in ((0, .68, .3), (-.2, .55, .22), (.2, .55, .22), (0, .82, .2)):
+            a.add_patch(Ellipse((xx + dx * hh * k, Y(dy * hh)), 2 * r * hh * k, 1.7 * r * hh * k, fc="#4E7D3A", ec="#3B5F2C", lw=.6, zorder=3.2))
+    spruce(.3, 25); broadleaf(.72, 18); spruce(1.6, 20)
+    a.add_patch(Rectangle((1.05, g), .3, 8 * k, fc="#E8E2D6", ec=INK, lw=1, zorder=3)); a.add_patch(Polygon([(1.02, Y(8)), (1.38, Y(8)), (1.2, Y(12))], fc="#B5523B", ec=INK, lw=1, zorder=3))
+    a.add_patch(Rectangle((0, .05), 6.2, g - .05, fc="#E9E1D3", lw=0, zorder=1)); a.plot([0, 6.2], [g, g], color=INK, lw=1.2, zorder=2)
+    rng = np.random.default_rng(3)
+    for _ in range(14):                                                                                              # eddies behind the obstacles
+        cx, cy = 1.95 + 1.0 * rng.random(), Y(10 + 30 * rng.random()); q = np.linspace(0, 1.6 * np.pi, 30); r = .03 + .05 * q / 5
+        a.plot(cx + r * np.cos(q), cy + r * np.sin(q), color=GREEN, lw=1.3, alpha=.8, zorder=2)
+    sch.label(a, 2.75, Y(55), "turbulence", 12, color=GREEN)
+    vte(a, 3.35, g, 45, 44, k, 95); vte(a, 4.85, g, 100, 90, k, 80)
+    sch.label(a, 3.35, Y(20), "45 m", 11, color="white", rotation=90); sch.label(a, 4.85, Y(40), "100 m", 11, color="white", rotation=90)
+    # profile, terrain with scattered trees n = 0,20, v0 = 4 m/s at 10 m
+    v0, n = 4.0, .20; h = np.linspace(2, 140, 200); v = v0 * (h / 10) ** n; X = lambda vv: .1 + vv * .3
+    a.plot(X(v), Y(h), color=INK, lw=2, zorder=6)
+    for hh in (10, 45, 100):
+        vv = v0 * (hh / 10) ** n; a.annotate("", (X(vv), Y(hh)), (X(0) + .02, Y(hh)), arrowprops=dict(arrowstyle="-|>,head_width=.18,head_length=.3", color=GREEN, lw=1.6), zorder=6)
+        a.text(X(vv) + .07, Y(hh), f"{num(vv, 1)} m/s", size=12, va="center", zorder=9, bbox=dict(fc="white", ec="none", pad=.5))
+    a.plot([X(0), X(0)], [g, Y(140)], color=INK, lw=1, zorder=5)
+    p45, p100 = (100 / 45) ** (3 * n), (100 / 10) ** (3 * n)
+    sch.label(a, 6.15, 4.8, f"v = v₀ (h / h₀)ⁿ, n = 0,20, v₀ = 4 m/s v 10 m", 12, ha="right")
+    sch.label(a, 6.15, 4.52, f"výkon ~ v³: ve 100 m {num(p45, 1)}× víc než ve 45 m", 12, ha="right", weight="bold")
+    sch.label(a, 6.15, 4.27, f"a {num(p100, 1)}× víc než v 10 m", 12, ha="right", weight="bold")
+    sch.label(a, .1, .2, "Výšky v měřítku. Exponent n pro krajinu s živými ploty a několika stromy (tabulka dále).", 10, ha="left", color=GREY)
+    save(fig, 12, "vyska-turbulence")
+
+
+beaufort(); obtekani(); sily(); list_rez(); zivotni_cyklus(); hluk(); schema(); prevod(); vyvedeni(); vyska()

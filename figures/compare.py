@@ -129,11 +129,19 @@ APPROVED = [    # already in the decks for good; move entries here after approva
      "Skutečná fotka zůstává vlevo; schéma ve vektoru, česky, se všemi prvky originálu a příkladem výkonu P = ρgQHη."),
     ("B33", 10, 16, "Vltavská kaskáda – nový snímek s profilem", "kaskada.png", "kaskada-profil.svg",
      "Mapa zůstává; nový snímek: podélný profil Vltavy se skutečnými hladinami, hloubkami, délkami vzdutí a výkony 9 elektráren."),
+    ("B45", 12, 6, "Větrná elektrárna s rozměry", "elektrarna-schema.png", "elektrarna-schema.svg",
+     "Technický výkres ve dvou pohledech (zepředu a z boku) v měřítku: rotor 90 m, osa 100 m; údaje z originálu, česky."),
+    ("B46", 12, 14, "Rotor – převodovka – generátor", "prevod.png", "prevod.svg",
+     "Kinematické schéma: hřídel s ložisky, dva stupně ozubených kol po 1 : 10, kotoučová brzda s třmenem, spojka, generátor; momenty M = P/ω pro 2 MW."),
+    ("B47", 12, 17, "Vyvedení výkonu", "vyvedeni-vykonu.png", "vyvedeni-vykonu.svg",
+     "Všechna vedení propojena: generátor – trafo – zemní kabel – rozvodna – 22 kV – transformovna – 400 kV; proudy I = P/(√3 U) 1 673 / 52 / 2,9 A."),
+    ("B49", 12, 19, "Výška a turbulence", "vyska-turbulence.png", "vyska-turbulence.svg",
+     "Výšky v měřítku, skutečný profil v = v₀(h/h₀)ⁿ pro n = 0,20: 4,0 → 5,4 → 6,3 m/s; stromy (smrky, listnáč) a dům."),
 ]
 
 FIGURES = [
 ]
-WIDE = {"B31", "B33", "B23", "B29", "B43", "A3", "A14", "A17", "A21a", "A24", "A27", "A28", "A29", "A31", "A34"}
+WIDE = {"B47", "B31", "B33", "B23", "B29", "B43", "A3", "A14", "A17", "A21a", "A24", "A27", "A28", "A29", "A31", "A34"}
 
 
 def uri(data, name):

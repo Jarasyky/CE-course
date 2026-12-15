@@ -71,7 +71,7 @@ Rychlost větru rozhoduje o energetickém využití lokality, proto se měří d
 
 :::: {.columns}
 ::: {.column}
-![](img/elektrarna-schema.png)
+![](img/elektrarna-schema.svg)
 :::
 ::: {.column}
 **Kinetická energie větru → mechanická energie rotoru → elektřina z generátoru**
@@ -249,7 +249,7 @@ Rychlost konce listu je obvod kruhu krát otáčky: π · 90 m · 15 ot/min = 4 
 
 :::: {.columns}
 ::: {.column}
-![](img/prevod.png)
+![](img/prevod.svg)
 :::
 ::: {.column}
 **Rotor** 5–20 ot/min\
@@ -321,12 +321,12 @@ Základ váží 1 100–1 200 t, tedy několikrát víc než celá elektrárna n
 
 Asynchronní generátor potřebuje k buzení síť; synchronní může pracovat i v **ostrovním provozu**.
 
-![](img/vyvedeni-vykonu.png)
+![](img/vyvedeni-vykonu.svg)
 
 ::: notes
 Transformátor je v gondole, v patě stožáru nebo v rozvodně mimo elektrárnu. Ve vnější rozvodně jsou ochrany, řídicí prvky a obchodní měření. Odtud vede zemní kabel do sítě 22 nebo 35 kV místního distributora.
 
-Proč transformovat: při nízkém napětí je proud velký a ztráty rostou s druhou mocninou proudu. Obrázek a podklady uvádějí pro 2 MW proud 3 000 A. Pro třífázový generátor 690 V ale vychází I = P / (√3 · U) = 2 000 000 / (1,73 · 690) ≈ 1 700 A (při účiníku 1), hodnotu 3 000 A proto berte jen jako řádovou.
+Proč transformovat: při nízkém napětí je proud velký a ztráty rostou s druhou mocninou proudu. Pro třífázový generátor 2 MW a 690 V vychází I = P / (√3 · U) = 2 000 000 / (1,73 · 690) ≈ 1 670 A (při účiníku 1); při 22 kV je to jen 52 A a při 400 kV necelé 3 A. Starší podklady uváděly 3 000 A, to je jen řádový odhad.
 :::
 
 ## Vývoj velikosti větrných elektráren
@@ -347,7 +347,7 @@ Vysvětlení je ve vzorci P = ½ · ρ · Cp · A · v³. Větší rotor zachyt�
 
 :::: {.columns}
 ::: {.column}
-![](img/vyska-turbulence.png)
+![](img/vyska-turbulence.svg)
 :::
 ::: {.column}
 **U země**\
