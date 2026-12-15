@@ -280,8 +280,10 @@ def stavy():
     y = rows[0][0]; d = np.array([.22, .16]); f = [(2.1, y - .42), (2.8, y - .42), (2.8, y + .28), (2.1, y + .28)]
     a.add_patch(Polygon(f, fc="#E8C547", ec=INK, lw=1.8, zorder=4)); a.add_patch(Polygon([f[3], f[2], tuple(f[2] + d), tuple(f[3] + d)], fc="#F2D978", ec=INK, lw=1.8, zorder=4)); a.add_patch(Polygon([f[1], tuple(f[1] + d), tuple(f[2] + d), f[2]], fc="#C9A830", ec=INK, lw=1.8, zorder=4))
     y = rows[1][0]; cup = [(2.1, y + .45), (2.2, y - .45), (2.9, y - .45), (3.0, y + .45)]
-    a.add_patch(Polygon([(2.13, y + .1), (2.2, y - .45), (2.9, y - .45), (2.97, y + .1)], fc=DARK, alpha=.85, lw=0, zorder=3.8)); a.plot(*np.array(cup).T, color=INK, lw=2, zorder=4)
-    q = np.linspace(2.13, 2.97, 40); a.plot(q, y + .1 + .025 * np.sin(q * 30), color=INK, lw=1.2, zorder=4)
+    xl, xr = 2.1 + .1 * .35 / .9, 3.0 - .1 * .35 / .9                       # walls at the height of the surface
+    q = np.linspace(xl, xr, 60); wave = y + .1 + .025 * np.sin((q - xl) / (xr - xl) * 6 * np.pi)   # whole waves, ends on the walls
+    a.add_patch(Polygon(np.r_[[(2.2, y - .45)], np.c_[q, wave], [(2.9, y - .45)]], fc=DARK, alpha=.85, lw=0, zorder=3.8)); a.plot(*np.array(cup).T, color=INK, lw=2, zorder=4)
+    a.plot(q, wave, color=INK, lw=1.2, zorder=4)
     y = rows[2][0]; a.add_patch(Ellipse((2.6, y + .15), .62, .74, fc=HOT, ec=INK, lw=1.8, zorder=4)); a.add_patch(Polygon([(2.6, y - .22), (2.53, y - .3), (2.67, y - .3)], fc=HOT, ec=INK, lw=1.2, zorder=4))
     v = np.linspace(0, 1, 30); a.plot(2.6 + .06 * np.sin(v * 9), y - .3 - .45 * v, color=INK, lw=1.2, zorder=3)
     # fluid / not fluid
