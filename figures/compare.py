@@ -125,11 +125,15 @@ APPROVED = [    # already in the decks for good; move entries here after approva
      "Originál (Christoph Roser, CC BY-SA 4.0) z Commons ve verzi bez textu, 1332 px místo 794 px; český text vektorově, uveden autor."),
     ("B29", 9, 32, "Přímý a nepřímý plynový ohřev", "s25.png", "primy-neprimy-ohrev.svg",
      "Podle originálu: proudění kolem materiálu, hořák, ventilátor spalin; u nepřímého spaliny uvnitř výměníku, teplo přes stěnu do vzduchu."),
+    ("B31", 10, 9, "Průtočná (derivační) VE", "prutocna.jpg", "prutocna.svg",
+     "Skutečná fotka zůstává vlevo; schéma ve vektoru, česky, se všemi prvky originálu a příkladem výkonu P = ρgQHη."),
+    ("B33", 10, 16, "Vltavská kaskáda – nový snímek s profilem", "kaskada.png", "kaskada-profil.svg",
+     "Mapa zůstává; nový snímek: podélný profil Vltavy se skutečnými hladinami, hloubkami, délkami vzdutí a výkony 9 elektráren."),
 ]
 
 FIGURES = [
 ]
-WIDE = {"B23", "B29", "B43", "A3", "A14", "A17", "A21a", "A24", "A27", "A28", "A29", "A31", "A34"}
+WIDE = {"B31", "B33", "B23", "B29", "B43", "A3", "A14", "A17", "A21a", "A24", "A27", "A28", "A29", "A31", "A34"}
 
 
 def uri(data, name):

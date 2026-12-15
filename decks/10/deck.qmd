@@ -126,7 +126,7 @@ Základní zatížení znamená nepřetržitou výrobu, špičkové jen několik
 - Výkon závisí na **okamžitém průtoku a spádu** – část MVE pracuje jen sezónně.
 - Malé spády, zhruba do 20 m → Kaplanova nebo Bánkiho turbína.
 
-![](img/prutocna.jpg)
+![](img/prutocna.svg)
 
 ::: notes
 Na schématu derivační elektrárna: jez vzduje vodu, náhon ji vede přes česle a lapač písku na turbínu a odpadní kanál ji vrací do původního řečiště.
@@ -248,6 +248,20 @@ K bodu c): tolik vody v českých řekách běžně neteče. Průměrný průtok
 Většina stupňů má velké elektrárny. Výjimkou jsou Lipno II (1,5 MW), Hněvkovice (2 × 4,8 MW) a Kořensko (2 × 1,9 MW), které patří mezi malé.
 
 Hněvkovice a Kořensko vznikly v letech 1986–1992 spolu s Temelínem. Souvislost se 7. cvičením: terciální okruh potřebuje doplňovat vodu, která se odpaří v chladicích věžích.
+:::
+
+## Vltavská kaskáda – podélný profil
+
+![](img/kaskada-profil.svg)
+
+::: notes
+Voda z Lipna projde až devíti elektrárnami. Mezi hladinou Lipna (725,6 m n. m.) a Vraného (200,1 m n. m.) je rozdíl 525 m.
+
+Graf ukazuje Vltavu od Lipna po Vrané z boku. Vodorovná osa je říční kilometr měřený od soutoku s Labem u Mělníka, svislá osa nadmořská výška. Modré klíny jsou nádrže: u hráze nejhlubší, proti proudu se ztenčují až do konce vzdutí.
+
+Největší spády zpracují Lipno I (přes 160 m, voda jde podzemním přivaděčem k Vyššímu Brodu), Orlík a Slapy. Proto mají i největší výkony. Nádrže na sebe navazují: vzdutí Kamýku sahá až pod hráz Orlíku, vzdutí Slap až pod Kamýk, takže mezi Orlíkem a Vraným téměř nezbývá volná řeka.
+
+Výkony devíti elektráren dávají 719 MW; s přečerpávací elektrárnou Štěchovice II (45 MW) je to asi 764 MW, proto se uvádí „asi 750 MW“.
 :::
 
 ## Virtuální exkurze
