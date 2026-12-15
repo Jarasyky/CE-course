@@ -91,7 +91,7 @@ F = F~G~ − F~VZ~ = V·g·(ρ~t~ − ρ~k~)
 **ρ~t~ < ρ~k~** – výslednice směřuje vzhůru, těleso stoupá a plave (část se vynoří).
 :::
 ::: {.column}
-![](img/s07-2.png)
+![](img/archimedes.svg)
 :::
 ::::
 
@@ -108,7 +108,7 @@ F = F~G~ − F~VZ~ = V·g·(ρ~t~ − ρ~k~)
 Je-li plocha S~2~ desetkrát větší než S~1~, působí na ni desetkrát větší síla.
 :::
 ::: {.column}
-![](img/s08-2.png)
+![](img/pascal.svg)
 :::
 ::::
 
@@ -139,7 +139,7 @@ h [m] … výška (hloubka) sloupce kapaliny, ρ [kg·m^−3^] … hustota, g [m
 Když se to nepovede: <https://m.youtube.com/watch?v=lU04l5c2Bfk>
 :::
 ::: {.column}
-![](img/s10-2.png)
+![](img/tlak-nadrz.svg)
 :::
 ::::
 
@@ -210,7 +210,7 @@ Q~V~ [m^3^·s^−1^] objemový průtok, Q~m~ [kg·s^−1^] hmotnostní průtok, 
 **Proudnice** – v každém bodě tečná ke směru rychlosti; v ustáleném proudění splývá s dráhou částice. Svazek proudnic tvoří **proudovou trubici**, kterou částice neopouští.
 :::
 ::: {.column}
-![](img/s14-2.png)
+![](img/proudnice.svg)
 :::
 ::::
 
@@ -226,7 +226,7 @@ nestlačitelné proudění: S~1~·v~1~ = S~2~·v~2~
 - Průřezem S~1~ proteče stejné množství tekutiny jako průřezem S~2~, jen průřezem S~2~ proteče menší rychlostí.
 :::
 ::: {.column}
-![](img/s15-2.png)
+![](img/vana.svg)
 :::
 ::::
 
@@ -340,7 +340,7 @@ Fázové přechody – kapalina, mokrá pára, pára.
 **Výsledek:** S~2~/S~1~ = 144 ⇒ r~2~ = 12·r~1~ = 48 cm ⇒ d~2~ = 96 cm.
 :::
 ::: {.column}
-![](img/s23-2.png)
+![](img/zvedak.svg)
 :::
 ::::
 
@@ -363,7 +363,7 @@ Fázové přechody – kapalina, mokrá pára, pára.
 **Výsledek:** p~v~ ≈ 152 kPa;  p~s~ = p~v~ + ρ~1~·g·h~1~ ≈ 165 kPa.
 :::
 ::: {.column}
-![](img/s25-2.png)
+![](img/manometr.svg)
 :::
 ::::
 

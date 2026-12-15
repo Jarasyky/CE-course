@@ -99,6 +99,20 @@ APPROVED = [    # already in the decks for good; move entries here after approva
      "Česky, každý okruh má svou barvu. Hodnoty z elektrárny Andasol 1."),
     ("B44", 11, 31, "Věžová elektrárna", "vez-schema.png", "vez-schema.svg",
      "Stejné značky jako B43. Hodnoty z elektrárny Gemasolar."),
+    ("B4", 4, 7, "Archimédův zákon", "s07-2.png", "archimedes.svg",
+     "Tři tělesa stejného objemu, obě síly z těžiště, délka šipek odpovídá silám. Dřevo je ponořené přesně z 60 %. Vypadly šipky tlaku kolem tělesa."),
+    ("B5", 4, 8, "Pascalův zákon", "s08-2.png", "pascal.svg",
+     "Česky, se skutečnými hodnotami: S₂ = 10·S₁, tedy F₂ = 10·F₁. Průměry pístů v poměru √10."),
+    ("B6", 4, 10, "Tlak v nádrži", "s10-2.png", "tlak-nadrz.svg",
+     "Napjatá hladina s příkladem a graf tlaku v závislosti na hloubce: složky pᵥ a ρ·g·h. Vypadl přívod s ventilem."),
+    ("B7", 4, 14, "Proudnice, proudová trubice", "s14-2.png", "proudnice.svg",
+     "Proudnice v zužujícím se proudu, proudová trubice s průřezy S₁, S₂, rychlosti tečně k proudnicím."),
+    ("B8", 4, 15, "Rovnice kontinuity", "s15-2.png", "vana.svg",
+     "Stejná bilance vany s hodnotami 50, 30 a 20 kg, kreslená v řezu."),
+    ("B9", 4, 23, "Příklad 1: hydraulický lis", "s23-2.png", "zvedak.svg",
+     "Jako v originálu: písty v jedné výšce, obě síly F = p·S. Hodnoty ze zadání, průměry v měřítku. Vypadla fotografie zvedáku."),
+    ("B10", 4, 25, "Příklad 3: nádoba s manometrem", "s25-2.png", "manometr.svg",
+     "Zapojení jako v originálu: srovnávací trubice, u srovnávací hladiny trubice, v ní roztok h₀ a nad ním rtuť h₂. Hodnoty ze zadání, výšky v měřítku."),
 ]
 
 FIGURES = [
