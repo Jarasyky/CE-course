@@ -198,7 +198,7 @@ Tlak – síla F působící **kolmo** na jednotku plochy S:
 **Diferenční** – rozdíl tlaků mezi dvěma body
 :::
 ::: {.column}
-![](img/torricelli.jpg)
+![](img/torricelli.svg)
 :::
 ::::
 
@@ -247,7 +247,7 @@ Teplo je energie předána mezi termodynamickou soustavou a okolím. Není to st
 
 :::: {.columns}
 ::: {.column}
-![](img/prace-plynu.png)
+![](img/prace-plynu.svg)
 :::
 ::: {.column}
 **Síla plynu na stěnu**\

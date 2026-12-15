@@ -173,8 +173,8 @@ def left_half(src, dst):
     (DECKS / dst).write_text(svg)
 
 
-schema("rc-schema", False, 7)
+schema("rc-schema", False, 7); schema("rc-schema", False, 4)
 schema("rc-schema", False); schema("rc-schema-hodnoty", True)
-rc_ts(); left_half("06/img/rc-ts.svg", "07/img/rc-ts-syta.svg"); deleni(); L, Z = leto_zima()
+rc_ts(); left_half("06/img/rc-ts.svg", "07/img/rc-ts-syta.svg"); left_half("06/img/rc-ts.svg", "04/img/rc-ts-syta.svg"); deleni(); L, Z = leto_zima()
 for n, c in (("sat", SAT), *((t, c) for t, c in CLASSES), ("leto", L), ("zima", Z)):
     print(f"{n}: t1 {c.t1:.1f} t2 {c.t2:.2f} s1 {c.s1:.2f} s3 {c.s3:.2f} s4 {c.s4:.2f} x4 {c.x4:.2f} wt {c.w_t:.0f} wp {c.w_p:.1f} eta {c.eta:.4f}")

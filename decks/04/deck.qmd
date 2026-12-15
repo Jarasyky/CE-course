@@ -72,7 +72,7 @@ Tekutina je v relativním pohybu (dějí se změny v čase).
 - ideální plyn ⇒ dokonale stlačitelný + nevazký
 :::
 ::: {.column}
-![](img/s06-2.png)
+![](img/skupenstvi.svg)
 :::
 ::::
 
@@ -369,9 +369,16 @@ Fázové přechody – kapalina, mokrá pára, pára.
 
 ## Příště
 
-- Exkurze do Doosan Škoda Power, potom **Rankin-Clausiův cyklus** a parní turbína.
+:::: {.columns}
+::: {.column}
+Exkurze do Doosan Škoda Power, potom **Rankin-Clausiův cyklus** a parní turbína.
 
-![](img/s26.png)
+![](img/rc-schema.svg)
+:::
+::: {.column}
+![](img/rc-ts-syta.svg)
+:::
+::::
 
 ## Závěrem… zpětná vazba
 

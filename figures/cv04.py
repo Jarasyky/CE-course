@@ -240,4 +240,55 @@ def manometr():
     save(fig, 4, "manometr")
 
 
-pvt_pt(); archimedes(); pascal(); nadrz(); proudnice(); vana(); zvedak(); manometr()
+def stavy():
+    """States of matter: an everyday object and its particles; to the right fluid / not fluid."""
+    from matplotlib.patches import Circle, Ellipse, Polygon, Rectangle
+    fig, a = sch.canvas(6.2, 5.0); B, X = 1.2, 3.25                # particle box size and left edge
+    rows = ((4.05, "pevná látka", "silné vazby", "#E8C547"), (2.5, "kapalina", "slabé vazby", DARK), (.95, "plyn", "velmi slabé vazby", HOT))
+    rng = np.random.default_rng(3)
+    for y, name, bond, col in rows:
+        t(a, .1, y + .15, name, 17, ha="left", weight="bold"); t(a, .1, y - .2, bond, 14, ha="left", color=GREY)
+        frame = a.add_patch(Rectangle((X, y - B / 2), B, B, fc="white", ec=INK, lw=2, zorder=3)); x0, y0 = X + .1, y - B / 2 + .1
+        r = .06
+        def spring(p, q, n=3, amp=.04):
+            p, q = np.array(p), np.array(q); u = (q - p) / np.hypot(*(q - p)); v = np.array([-u[1], u[0]]); p, q = p + u * r, q - u * r
+            k = np.linspace(0, 1, 2 * n + 1); z = np.r_[0, [(-1) ** m * amp for m in range(2 * n - 1)], 0]
+            a.plot(*(p + np.outer(k, q - p) + np.outer(z, v)).T, color=INK, lw=.9, zorder=3.5)
+        if col == "#E8C547":                                       # lattice, neighbours held by springs
+            g = np.linspace(.1, B - .3, 4)
+            for i in g:
+                for j in g:
+                    if i < g[-1]: spring((x0 + i, y0 + j), (x0 + i + g[1] - g[0], y0 + j))
+                    if j < g[-1]: spring((x0 + i, y0 + j), (x0 + i, y0 + j + g[1] - g[0]))
+                    a.add_patch(Circle((x0 + i, y0 + j), r, fc=col, ec=INK, lw=1, zorder=4))
+        elif col == DARK:                                          # close, no order, weak bonds to some neighbours
+            g = np.linspace(.12, B - .32, 4); p = [np.array((i, j)) + rng.uniform(-.06, .06, 2) + (x0, y0) for i in g for j in g][:15]
+            for m, c in enumerate(p):
+                for q in p[m + 1:]:
+                    d = np.hypot(*(q - c))
+                    if d < .34 and rng.random() < .75:
+                        u = (q - c) / d; a.plot(*np.array([c + u * .085, q - u * .085]).T, color=INK, lw=1, ls=(0, (1.5, 1.5)), zorder=3.5)
+                a.add_patch(Circle(tuple(c), .085, fc=col, ec=INK, lw=1, zorder=4))
+        else:                                                       # few particles far apart, no bonds; marks show their motion
+            for c, d in (((.2, .8), (.9, -.4)), ((.75, .85), (-.6, -.7)), ((.45, .4), (.8, .5)), ((.85, .2), (-.9, .3)), ((.15, .15), (.3, .95))):
+                c = np.array(c) * (B - .2) + (x0, y0); d = np.array(d) / np.hypot(*d); n = np.array([-d[1], d[0]])
+                for o in (-.03, .03):
+                    l, = a.plot(*np.array([c - d * .14 + n * o, c - d * .26 + n * o]).T, color=GREY, lw=1.4, zorder=3.5); l.set_clip_path(frame)
+                a.add_patch(Circle(tuple(c), .085, fc=col, ec=INK, lw=1, zorder=4))
+        a.plot([2.95, X], [y, y], color=INK, lw=1.2, zorder=2); a.plot(2.95, y, "o", color=INK, ms=5, zorder=6)
+    # the objects
+    y = rows[0][0]; d = np.array([.22, .16]); f = [(2.1, y - .42), (2.8, y - .42), (2.8, y + .28), (2.1, y + .28)]
+    a.add_patch(Polygon(f, fc="#E8C547", ec=INK, lw=1.8, zorder=4)); a.add_patch(Polygon([f[3], f[2], tuple(f[2] + d), tuple(f[3] + d)], fc="#F2D978", ec=INK, lw=1.8, zorder=4)); a.add_patch(Polygon([f[1], tuple(f[1] + d), tuple(f[2] + d), f[2]], fc="#C9A830", ec=INK, lw=1.8, zorder=4))
+    y = rows[1][0]; cup = [(2.1, y + .45), (2.2, y - .45), (2.9, y - .45), (3.0, y + .45)]
+    a.add_patch(Polygon([(2.13, y + .1), (2.2, y - .45), (2.9, y - .45), (2.97, y + .1)], fc=DARK, alpha=.85, lw=0, zorder=3.8)); a.plot(*np.array(cup).T, color=INK, lw=2, zorder=4)
+    q = np.linspace(2.13, 2.97, 40); a.plot(q, y + .1 + .025 * np.sin(q * 30), color=INK, lw=1.2, zorder=4)
+    y = rows[2][0]; a.add_patch(Ellipse((2.6, y + .15), .62, .74, fc=HOT, ec=INK, lw=1.8, zorder=4)); a.add_patch(Polygon([(2.6, y - .22), (2.53, y - .3), (2.67, y - .3)], fc=HOT, ec=INK, lw=1.2, zorder=4))
+    v = np.linspace(0, 1, 30); a.plot(2.6 + .06 * np.sin(v * 9), y - .3 - .45 * v, color=INK, lw=1.2, zorder=3)
+    # fluid / not fluid
+    for y0, y1, name in ((rows[0][0] - .65, rows[0][0] + .65, "netekutina"), (rows[2][0] - .65, rows[1][0] + .65, "tekutina")):
+        a.plot([4.6, 4.75, 4.75, 4.6], [y0, y0, y1, y1], color=INK, lw=1.8); t(a, 4.85, (y0 + y1) / 2, name, 16, ha="left", weight="bold")
+    a.plot([.1, 6.1], [3.27, 3.27], color=GREY, lw=1, ls=(0, (5, 4)))
+    save(fig, 4, "skupenstvi")
+
+
+pvt_pt(); stavy(); archimedes(); pascal(); nadrz(); proudnice(); vana(); zvedak(); manometr()

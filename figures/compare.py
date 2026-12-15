@@ -113,6 +113,14 @@ APPROVED = [    # already in the decks for good; move entries here after approva
      "Jako v originálu: písty v jedné výšce, obě síly F = p·S. Hodnoty ze zadání, průměry v měřítku. Vypadla fotografie zvedáku."),
     ("B10", 4, 25, "Příklad 3: nádoba s manometrem", "s25-2.png", "manometr.svg",
      "Zapojení jako v originálu: srovnávací trubice, u srovnávací hladiny trubice, v ní roztok h₀ a nad ním rtuť h₂. Hodnoty ze zadání, výšky v měřítku."),
+    ("B1", 1, 12, "Torricelliho pokus", "torricelli.jpg", "torricelli.svg",
+     "Tři kroky jako v originálu, bez rukou. Sloupec je skutečných 760 mm (101 325 Pa, rtuť 13 595 kg/m³), u nakloněné trubice zůstává svislá výška stejná. Výšky v měřítku."),
+    ("B2", 1, 17, "Práce plynu", "prace-plynu.png", "prace-plynu.svg",
+     "Překreslená ruční skica: tlak zevnitř, atmosféra zvenku, F, F₀, dl, dV = S·dl, dQ."),
+    ("B3", 4, 6, "Skupenství a vazby", "s06-2.png", "skupenstvi.svg",
+     "Česky, stejné uspořádání: předmět, částice, tekutina / netekutina."),
+    ("B11", 4, 26, "Příště: elektrárna a T-s", "s26.png", "rc-schema.svg",
+     "Dva už schválené obrázky ze 6. cvičení (schéma a T-s pro sytou páru) ve dvou sloupcích místo starého obrázku."),
 ]
 
 FIGURES = [
