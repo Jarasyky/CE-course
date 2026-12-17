@@ -3,944 +3,500 @@ title: "KKE/CE – Člověk a Energie"
 subtitle: |
   ZS 2026/2027\
   9. cvičení
-date: 2026-11-24
 output-file: 9cviceni-CE-Sýkora-2026
 ---
 
 <!--
-Obsah převzat z ce_cv9_prezentace.pptx a ce_cv9_podklady.docx (Lukáš Richter),
-přeneseno do šablony ZČU. Obrázky sNN-* = snímek NN původní prezentace.
+Zdroje: CE_CV12_text.docx a CE_CV12_prez.pptx (Pospíchal, staré číslování: cv12 = voda). Výpočty jsou nové.
 -->
 
-## Plán cvičení – podniková energetika
+## Plán cvičení – vodní elektrárny
 
 :::: {.columns}
 ::: {.column}
-- Opakování – jaderná bezpečnost
-- Průmysl 4.0 a Energetika 4.0
-  - chytré sítě, prosumer, virtuální elektrárna, HDO
-- Energetické hospodářství podniku
-  - teplo, zemní plyn, chlazení, stlačený vzduch, elektřina
-- Energetický management
-  - EnPI, EnB, PDCA
+- Opakování – podniková energetika
+- Vodní elektrárny v ČR, typy a vodní turbíny
+  - **výpočet: výkon vodní elektrárny**
+- Vltavská kaskáda
+- Virtuální exkurze
+  - Lipno I, Štěchovice I a II, Dlouhé stráně
+  - **výpočet: kolik energie uloží Dlouhé stráně**
 :::
 ::: {.column}
 ![](img/mapa.svg)
 :::
 ::::
 
-## Opakování – jaderná bezpečnost
+## Opakování – podniková energetika
 
-**Dohled** – SÚJB (ČR) a MAAE (svět); stupnice INES 0–7, havárie od stupně 4.
+**Elektřina** – výroba a spotřeba musí být v každém okamžiku v rovnováze.
 
-**Před – při – po** – analýzy, pasivní a aktivní bezpečnostní prvky, havarijní plány.
+**Proměnlivá výroba** z větru a slunce → přebytky, někdy i záporné ceny.
 
-**Havárie** – Bohunice INES 4, TMI 5, Fukušima 7, Černobyl 7.
+**Řešení** – řízení spotřeby, flexibilní zdroje, přeshraniční výměna, **akumulace**.
 
-**Společný jmenovatel** – zbytkové teplo je nutné odvádět i po odstavení; havárie = řetězec selhání techniky i lidí.
-
-::: notes
-Navázání na 8. cvičení.
-:::
-
-## Průmysl 4.0
-
-- 4\. průmyslová revoluce: digitalizace a automatizace výroby; kyberneticko-fyzikální systémy.
-- Propojení strojů, měření a řízení; změna pracovních činností a kvalifikace.
-
-![](img/prumyslove-revoluce.svg)
+**Otázka: která elektrárna umí elektřinu ve velkém i uložit?**
 
 ::: notes
-Obrázek ukazuje přechod od mechanizace přes hromadnou výrobu a automatizaci k digitálně propojené výrobě. Průmysl 4.0 spojuje fyzická zařízení s měřením, výpočetními systémy a řízením. Takové propojení označujeme jako kyberneticko-fyzikální systém: senzory zjišťují stav zařízení a řídicí systém podle těchto informací ovlivňuje jeho činnost.
-
-Jednotlivé celky, například výrobní linka nebo kompresorovna, mohou ve vymezeném rozsahu rozhodovat samostatně a spolupracovat s ostatními. Digitalizace umožňuje také automatickou diagnostiku nebo hlášení problémů. Mění přitom nároky na pracovníky: některé opakované činnosti přebírají stroje, současně vznikají úkoly vyžadující jinou nebo vyšší kvalifikaci.
+Navázání na 8. cvičení. Vodní elektrárny jsou v tom výjimečné: akumulační najedou během minut a přečerpávací navíc umí přebytečnou elektřinu odebrat a uložit. Dnes uvidíme jak.
 :::
 
-## Prostředky, přínosy a rizika
+## Jak pracuje vodní elektrárna
 
-**Přínosy:** úspora času a zdrojů, vyšší flexibilita firem; možnost omezit negativní vlivy.
+**Polohová energie vody → kinetická a tlaková energie → rotace turbíny → elektřina**
 
-**Rizika a nevýhody:** kybernetické útoky, zneužití dat; potřeba kvalitní sítě a hardwaru.
+**P = ρ · g · Q · H · η**\
+za sekundu proteče ṁ = ρ · Q (rovnice kontinuity, 4. cv.) a klesne o spád H
 
-| Prostředek | Využití |
+| Veličina | Význam |
 |---|---|
-| Internet věcí | Zařízení, senzory a řídicí jednotky si vyměňují data. |
-| Internet služeb | Vzdálená diagnostika, analýza dat a cloudové služby. |
-| Digitální ekonomika | Přesun vybraných činností do digitálního prostředí. |
+| ρ [kg/m³] | hustota vody, 1 000 kg/m³ |
+| g [m/s²] | tíhové zrychlení, 9,81 m/s² |
+| Q [m³/s] | průtok turbínou (hltnost) |
+| H [m] | spád – rozdíl hladin |
+| η [–] | účinnost turbíny, generátoru a přivaděče, obvykle 0,8–0,9 |
 
 ::: notes
-Internet věcí propojuje samotná zařízení. Senzory a řídicí jednotky si předávají informace a umožňují sledování i ovládání na dálku. Internet služeb na těchto datech staví služby, například vzdálenou diagnostiku nebo analýzu provozu. Mohou využívat cloud, tedy vzdálené výpočetní prostředky a úložiště. Digitální ekonomika je širší pojem pro přesun činností a služeb do digitálního prostředí.
+Odkud se vzorec bere: za sekundu proteče turbínou hmotnost vody ṁ = ρ · Q (rovnice kontinuity ze 4. cvičení). Tato voda klesne o výšku H, a odevzdá tedy výkon ṁ · g · H. Skutečný výkon je menší o ztráty v přivaděči, turbíně a generátoru.
 
-Přínosem může být úspora času, nákladů a zdrojů i pružnější výroba. Výsledek ale závisí na kvalitě dat, spolehlivosti komunikace a vhodném řízení. Propojení zařízení současně vytváří požadavky na ochranu dat a zabezpečení proti kybernetickým útokům.
+Na rozdíl od tepelné elektrárny tu nic neomezuje Carnotova účinnost, protože nejde o tepelný stroj. Proto je účinnost tak vysoká.
+
+Stejný výkon dá velký průtok při malém spádu i malý průtok při velkém spádu. Podle toho se volí typ turbíny.
 :::
 
-## Energetika 4.0
+## Vodní elektrárny v ČR
 
-**Myšlenka Průmyslu 4.0 přenesená do energetiky**\
-Digitalizace, měření, komunikace a řízení propojují výrobu, sítě, akumulaci a spotřebu do jednoho koordinovaného systému.
+**3,5 %** výroby elektřiny v roce 2025, z toho přečerpávací 1,4 % (suchý rok: klasické vodní o 40 % méně než 2024). Velké elektrárny (nad 10 MW): 11 zdrojů, 1 918 MW. Malé vodní elektrárny (MVE, do 10 MW): asi 1 600 zdrojů, 348 MW.\
+*Zdroj: Eurostat nrg_bal_peh; ERÚ, Roční zpráva o provozu ES ČR 2024 a 2025.*
 
-- Od centralizované k decentralizované výrobě: mnoho menších, často obnovitelných zdrojů blízko spotřeby.
-- Odběratel se z pasivního spotřebitele mění v aktivního účastníka – prosumer, akumulace, flexibilita.
-- Páteřní síť propojuje oblasti; chytré sítě koordinují zdroje a spotřebu.
+| Elektrárna | Typ | Výkon [MW] | Spuštění | Řeka |
+|---|---|---|---|---|
+| **Dlouhé stráně** | přečerpávací | 650 | 1996 | Divoká Desná |
+| **Dalešice** | přečerpávací | 480 | 1978 | Jihlava |
+| **Orlík** | akumulační | 364 | 1961–62 | Vltava |
+| **Slapy** | akumulační | 144 | 1954–55 | Vltava |
+| **Lipno I** | akumulační | 120 | 1959 | Vltava |
+| **Štěchovice II** | přečerpávací | 45 | 1947, nová 1996 | Vltava |
+| Kamýk, Štěchovice I, Vranov, Vrané | akumulační | 40; 22,5; 18,9; 13,8 | 1934–61 | Vltava, Dyje |
+| Střekov | průtočná | 19,5 | 1936 | Labe |
 
 ::: notes
-Energetika 4.0 přenáší principy Průmyslu 4.0 – propojení, měření a automatizované řízení – do výroby, přenosu a spotřeby energie. Soustava už není jen jednosměrný tok od velkých elektráren k odběratelům: přibývá menších zdrojů, akumulace a odběratelů, kteří sami vyrábějí nebo přizpůsobují spotřebu. Aby taková soustava fungovala spolehlivě, potřebuje informace o stavu výroby, spotřeby a sítě a možnost je koordinovaně řídit.
+Údaje jsou z podkladu ke cvičení a platí k roku 2018. Z 1 918 MW velkých elektráren připadá 1 175 MW na přečerpávací a 743 MW na akumulační a průtočné.
+
+V roce 2018 dodaly klasické vodní elektrárny přibližně 1 545 GWh a přečerpávací 1 055 GWh.
 :::
 
-## Energetika 4.0 a chytré sítě
+## Výroba: klasické vodní × přečerpávací
+
+**Klasické vodní** (vlevo) – výroba kolísá podle toho, jak je rok vodný.\
+**Přečerpávací** (vpravo) – výroba do roku 2015 rostla, od té doby kolísá kolem 1 100 GWh.
+
+![](img/vyroba.svg)
+
+::: notes
+Hrubá výroba v Česku v letech 2009–2025, oba grafy mají stejné měřítko. Instalovaný výkon se téměř nemění (klasické asi 1 040 → 1 120 MW, přečerpávací 1 150 → 1 170 MW), takže rozdíly ve výrobě nejsou dané novými elektrárnami. U klasických rozhoduje počasí: nejvíc se vyrobilo v roce 2010, nejméně v roce 2025. U přečerpávacích rozhoduje, jak často je síť potřebuje – pomáhají vyrovnávat proměnlivé zdroje. Elektřinu ale jen ukládají, na čerpání jí spotřebují víc, než vyrobí.
+
+Data: Eurostat, tabulky nrg_bal_peh (výroba) a nrg_inf_epc (výkon), staženo 13. 12. 2026.
+:::
+
+## Malé vodní elektrárny
+
+**1933** – 11 700 elektráren. **1979** – jen asi 100, většinu zrušilo úřední rozhodnutí. **80. léta** – návrat. Dnes jsou vhodná místa skoro obsazená; zbývají hlavně malé spády kolem 2 m.
+
+| Rok | Počet | Instalovaný výkon [MW] | Roční výroba [MWh] |
+|---|---|---|---|
+| 1933 | 11 700 | 150 | 200 000 |
+| 1980 | 135 | 10 | 30 000 |
+| 1985 | 250 | 20 | 80 000 |
+| 1990 | 900 | 65 | 170 000 |
+| 1995 | 1 200 | 200 | 500 000 |
+| 2001 | 1 380 | 275 | 710 000 |
+| 2024 | 1 614 | 348 | – |
+
+::: notes
+Malé vodní elektrárny dřív zásobovaly obce, podniky i jednotlivce. V 50. až 70. letech jich většina skončila z politických a hospodářských důvodů: v roce 1953 jich bylo 4 392, v roce 1966 už jen 450 a na konci 70. let 109. Často se rušily jen administrativně a objekty pak chátraly.
+
+Otázka pro studenty: kolik výkonu připadá na jednu elektrárnu v roce 1933 a kolik v roce 2001? (13 kW a 200 kW.)
+:::
+
+## Tři typy vodních elektráren
+
+| Typ | Odkud bere vodu | Zatížení | Příklad |
+|--------------|--------------------------------|--------------------------|-------------------|
+| **Průtočná** | okamžitý průtok řeky, bez velké nádrže | základní | Střekov, většina MVE |
+| **Akumulační** | nádrž za přehradou | pološpičkové a špičkové | Orlík, Slapy, Lipno I |
+| **Přečerpávací** | horní nádrž, kterou si sama naplní | špičkové | Dlouhé stráně, Dalešice, Štěchovice II |
+
+::: notes
+Základní zatížení znamená nepřetržitou výrobu, špičkové jen několik hodin denně, kdy je spotřeba nejvyšší. Průtočná elektrárna si vybrat nemůže: co nevyrobí hned, to odteče. Akumulační a přečerpávací se zapínají podle potřeby sítě, protože najedou během několika minut.
+:::
+
+## Průtočné elektrárny
+
+- Výkon závisí na **okamžitém průtoku a spádu** – část MVE pracuje jen sezónně.
+- Malé spády, zhruba do 20 m → Kaplanova nebo Bánkiho turbína.
+
+![](img/prutocna.svg)
+
+::: notes
+Na schématu derivační elektrárna: jez vzduje vodu, náhon ji vede přes česle a lapač písku na turbínu a odpadní kanál ji vrací do původního řečiště.
+:::
+
+## Akumulační elektrárny
 
 :::: {.columns}
 ::: {.column}
-![](img/s04-1.png)
+![](img/akumulacni.jpg)
 :::
 ::: {.column}
-**Páteřní síť**\
-Přenosová vedení, rozvodny a transformátory propojují velké zdroje, jednotlivé oblasti a distribuční sítě. Umožňuje přenos velkých výkonů a spolupráci oblastí při nedostatku i přebytku výroby.
+- **Přehrada vytváří spád i zásobu vody** – vyrábí, když je elektřina potřeba.
+- Pološpičkové a špičkové zatížení, rychlý náběh.
 
-**Smart Grids – chytré sítě**\
-Pomocí měření, komunikace a řízení koordinují zdroje, spotřebiče a akumulaci. Propojují fyzickou energetickou síť s informační sítí a umožňují reagovat na změny výroby a spotřeby.
+**Nádrž slouží i jinak**
 
-**Páteřní a lokální chytré sítě se doplňují; podle vize Energetiky 4.0 postupně klesá podíl centrální výroby.**
+- ochrana před povodněmi
+- voda pro vodárny, průmysl a zemědělství
+- plavba a rekreace
 :::
 ::::
 
 ::: notes
-Páteřní síť propojuje velké zdroje a jednotlivé oblasti. Umožňuje například přenést elektřinu z oblasti s přebytkem výroby tam, kde právě chybí. Tvoří ji fyzická zařízení – vedení, rozvodny a transformátory.
-
-Smart Grids využívají informace o výrobě, spotřebě a stavu zařízení k jejich koordinovanému řízení. Fyzickou síť tak doplňuje měření, komunikace a řízení. Páteřní síť a chytré sítě proto nejsou dvě oddělené alternativy: chytré řízení se uplatňuje v přenosové i distribuční soustavě.
-
-Podle uvedené vize Energetiky 4.0 postupně roste podíl decentralizované výroby. Páteřní síť však nadále umožňuje spolupráci oblastí a vyrovnávání jejich přebytků a nedostatků.
+Cesta vody: vtok s česlemi, rychlouzávěr, přivaděč, turbína a výpusť pod hrází. Generátor stojí nad turbínou na společné svislé hřídeli.
 :::
 
-## Centralizovaná a decentralizovaná výroba
+## Přečerpávací elektrárny
 
 :::: {.columns}
 ::: {.column}
-![](img/s05-1.png)
+**Přebytek elektřiny** → voda se čerpá do horní nádrže.
+
+**Nedostatek elektřiny** → voda teče dolů přes turbínu.
+
+- Účinnost celého cyklu asi **75 %** – vyrobí méně, než spotřebuje.
+- Vyplatí se díky rozdílu cen: čerpá levně, vyrábí draze.
+- **Reverzní Francisova turbína** – tentýž stroj je turbína i čerpadlo.
 :::
 ::: {.column}
-**Centralizovaná výroba**\
-Výroba je soustředěna do menšího počtu velkých elektráren. Elektřina proudí přes přenosovou a distribuční síť k odběratelům.
-
-**Decentralizovaná výroba**\
-Výroba je rozložena mezi mnoho menších, ideálně obnovitelných zdrojů, často blízko spotřeby – například podnikové fotovoltaiky nebo kogenerační jednotky. Lokální celky mohou podle okamžité bilance elektřinu ze sítě odebírat nebo do ní dodávat.
-
-**Prosumer elektřinu spotřebovává i vyrábí. Consumer = spotřebitel; prosumer = spotřebitel i výrobce.**
+![](img/dlouhe-strane-foto.jpg)
 :::
 ::::
 
 ::: notes
-Vlevo na obrázku je výroba soustředěna do menšího počtu velkých elektráren. Elektřina od nich putuje přes sítě k odběratelům. Vpravo je výroba rozložena mezi mnoho menších zdrojů, často přímo u spotřeby. Patří sem například podniková fotovoltaika nebo kogenerační jednotka. Decentralizovaný zdroj ale přitom nutně nemusí být obnovitelný.
+Přečerpávací elektrárna není zdroj energie, ale akumulátor. Dřív čerpala hlavně v noci, kdy byl přebytek z jaderných a uhelných elektráren. Dnes čím dál víc čerpá kolem poledne, kdy je přebytek ze slunce.
 
-Podnik s vlastní výrobou může být prosumerem, tedy výrobcem i spotřebitelem. Vyrobenou elektřinu využívá pro své stroje; při nedostatku odebírá ze sítě a případné přebytky může dodávat do sítě.
-
-Centralizovaná a decentralizovaná výroba v soustavě spolupracují. S větším počtem aktivních odběratelů se mění velikost i směr toků elektřiny, což zvyšuje požadavky na měření a koordinované řízení.
+Na fotografii Dlouhé stráně: nahoře horní nádrž, v údolí dolní.
 :::
 
-## Role maloodběratele ve Smart Grids
+## Vodní turbíny
 
-- **Aktivní spotřebitel** – díky průběhovému měření vidí svou spotřebu a může ji využívat účinněji.
-- **Výrobce (prosumer)** – vlastní fotovoltaika nebo jiný zdroj; přebytky dodává do sítě.
-- **Akumulace** – domácí baterie, elektromobil nebo zásobník tepla uchovají energii na později.
-- **Flexibilita** – přesouvá spotřebu podle ceny a potřeb sítě, např. ohřev vody nebo nabíjení auta.
-- **Součást virtuální elektrárny** – jeho řiditelná zařízení mohou být řízena společně s dalšími.
+**Kaplanova** – malý spád, velký průtok; natáčivé lopatky. **Francisova** – střední spády. **Peltonova** – velký spád, malý průtok; paprsek z trysky. **Bánkiho** – malé průtoky, MVE.
+
+Rozváděcí lopatky vodu usměrní, oběžné kolo jí odebere energii – jako stupeň parní turbíny (5. cv.). Zleva: Bánki, Francis, Kaplan, Pelton.
+
+![](img/turbiny.jpg)
 
 ::: notes
-Maloodběratel, tedy domácnost nebo malá firma, už nemusí být jen pasivním spotřebitelem. S průběhovým měřením a vhodnou smlouvou může reagovat na ceny, s vlastním zdrojem se stává prosumerem a s baterií nebo zásobníkem tepla může energii uchovat. Řiditelná zařízení mnoha maloodběratelů lze sdružit a řídit společně – navenek pak vystupují jako jeden celek, virtuální elektrárna.
+Rovnotlaké turbíny (Pelton, Bánki) mění veškerou energii vody na kinetickou už před oběžným kolem. U přetlakových (Francis, Kaplan) klesá tlak i při průchodu oběžným kolem a jejich savka využije i spád pod turbínou.
+
+Orientační spády: Kaplan do několika desítek metrů, Francis desítky až stovky metrů, Pelton stovky metrů a víc.
+
+Princip je stejný jako u stupně parní turbíny ze 5. cvičení: rozváděcí lopatky vodu usměrní a oběžné kolo jí odebere energii.
 :::
 
-## Chytré sítě v ČR – implementace
+## Výpočet: výkon vodní elektrárny
 
-**NAP SG: 2015 → 2019–2030 → aktualizace 2025–2030**
+**Zadání:** Přečerpávací elektrárna Štěchovice II má spád H = 220 m, hltnost turbíny Q = 24 m³/s a celkovou účinnost η = 87 %. Horní nádrž má objem 500 000 m³.
 
-**Integrace nových prvků**\
-Decentralizované zdroje, akumulace a elektromobilita.
+**a)** Jaký výkon elektrárna dodává?
 
-**Aktivní zákazník**\
-Dostupné informace, účinnější spotřeba a zapojení do trhu.
+**b)** Na jak dlouho nádrž při plném výkonu vystačí?
 
-**Spolehlivost a bezpečnost**\
-Kvalita dodávky, obnova po výpadku a odolnost sítě včetně kybernetické bezpečnosti.
+**c)** Jaký průtok by potřebovala elektrárna se stejným výkonem a účinností na jezu se spádem 5 m?
 
 ::: notes
-Rozvoj chytrých sítí v ČR zastřešuje Národní akční plán pro chytré sítě, zkráceně NAP SG. První plán byl schválen v roce 2015, následovala aktualizace pro období 2019–2030 a poté aktualizace pro roky 2025–2030.
-
-Jeho cíle lze shrnout do tří oblastí. První je začlenění decentralizovaných zdrojů, akumulace a elektromobility do řízení soustavy. Druhou je dostupnost informací, aby zákazníci mohli účinněji využívat energii a aktivně se zapojovat do trhu. Třetí je spolehlivost, kvalita a bezpečnost dodávek: omezení výpadků, schopnost obnovy zásobování i odolnost vůči nepříznivému počasí a kybernetickým útokům.
+Nechat studenty počítat asi 5 minut. Řešení je na dalším snímku.
 :::
 
-## Proměnlivá výroba z větru a slunce
+## Výpočet: řešení
 
-- Výroba závisí na počasí; předpověď je zatížena nejistotou.
-- Proměnlivý výkon je nutné sladit se spotřebou a možnostmi soustavy.
+**a)** P = ρ · g · Q · H · η = 1 000 · 9,81 · 24 · 220 · 0,87 ≈ 45 · 10⁶ W = **45 MW**
 
-![](img/vitr-fv.svg)
+**b)** t = V / Q = 500 000 / 24 ≈ 20 800 s ≈ **5,8 h**\
+Ve skutečnosti nejvýše asi 5 h – nádrž se nesmí úplně vypustit.
+
+**c)** Q = P / (ρ · g · H · η) = 45 · 10⁶ / (1 000 · 9,81 · 5 · 0,87) ≈ **1 060 m³/s**
+
+**Spád a průtok se zastoupí: 44× menší spád = 44× větší průtok.**
 
 ::: notes
-Skutečná data za celou Českou republiku, 3.–5. dubna 2026 po 15 minutách. Vítr se za tři dny změnil z 25 na 268 MW. Fotovoltaika měla v sobotu maximum 983 MW, v neděli 2 948 MW. Jedna farma nebo elektrárna kolísá ještě víc, v součtu za celou zemi se rychlé výkyvy vyrovnávají.
+K bodu b): dno nádrže je jílové. Kdyby vyschlo, popraskalo by a přestalo těsnit.
 
-Data: energy-charts.info (Fraunhofer ISE), licence CC BY 4.0, staženo 13. 12. 2026.
-
-Grafy ukazují, že výkon větrných a slunečních zdrojů se v čase mění. U fotovoltaiky je patrný denní průběh, který dále ovlivňuje oblačnost. U větru se výroba mění podle větrných podmínek.
-
-Výrobu lze předpovídat, předpověď však obsahuje nejistotu. Proměnlivost sama o sobě není totéž co nepředvídatelnost. Pro soustavu je podstatné průběžně vyrovnávat výrobu se spotřebou, která má vlastní časový průběh a nemusí se s výrobou z OZE shodovat.
+K bodu c): tolik vody v českých řekách běžně neteče. Průměrný průtok Vltavy v Praze je asi 150 m³/s, tedy zhruba sedmkrát méně. Proto mají jezové elektrárny malé výkony.
 :::
 
-## Jak vyrovnávat výrobu a spotřebu?
-
-**Další zdroje + řízení spotřeby + akumulace + přeshraniční výměna elektřiny**
-
-**Tepelné elektrárny**\
-Částečné zatížení může snížit účinnost. Změny výkonu a spouštění zvyšují náklady a opotřebení.
-
-- Na 1 MWh mohou růst spotřeba paliva a emise CO₂; nízká teplota spalin může zhoršit funkci některých technologií čištění.
-- Jaderné elektrárny mohou regulovat výkon, ale kvůli vysokým investičním nákladům je zpravidla výhodnější stabilní provoz blízko jmenovitého výkonu.
-
-**Posuzujeme dopady provozu celé soustavy.**
-
-::: notes
-Bilanci lze vyrovnávat změnou výkonu dalších zdrojů, řízením spotřeby, akumulací a přeshraniční výměnou. Možnosti jednotlivých elektráren se liší podle technologie a provozních podmínek; jaderné elektrárny mohou podle svého provedení regulovat výkon. Vzhledem k vysokým investičním a fixním nákladům je však zpravidla výhodný stabilní provoz blízko jmenovitého výkonu. Dlouhodobé omezování výroby zvyšuje náklady na vyrobenou MWh a může prodlužovat návratnost investice.
-
-U spalovacích elektráren může nižší zatížení snížit účinnost, a zvýšit tak spotřebu paliva a emise CO₂ na vyrobenou MWh. Časté změny výkonu a spouštění zvyšují náklady a opotřebení. Pokles teploty spalin může navíc zhoršit funkci některých technologií čištění, například katalytického odstraňování oxidů dusíku. Dopady proto hodnotíme za celou soustavu: vyšší emise na MWh jedné elektrárny nemusí znamenat vyšší celkové emise, pokud současně klesá výroba z fosilních paliv.
-:::
-
-## Přebytky a záporné ceny elektřiny
+## Vltavská kaskáda
 
 :::: {.columns}
 ::: {.column}
-![](img/prebytek.svg)
+![](img/kaskada.png)
 :::
 ::: {.column}
-Vysoká výroba a nízká spotřeba, omezená akumulace a flexibilita mohou vést k záporné ceně.
+**9 přehrad, 1930–1992, celkem asi 750 MW**
 
-Některým zdrojům se krátkodobě vyplatí zaplatit za odběr místo odstavení.
+- výroba elektřiny, hlavně ve špičce
+- ochrana před povodněmi
+- plavba – lepší průtoky na Vltavě a dolním Labi
+- rekreace a zásobování vodou
 
-Nižší cena může motivovat odběratele ke zvýšení nebo přesunu spotřeby do levnějšího období, pokud to provoz umožňuje.
+**Hněvkovice a Kořensko** – hlavně zásoba technologické vody pro JE Temelín.
+
+Řídí se z centrálního dispečinku ve **Štěchovicích**.
 :::
 ::::
 
 ::: notes
-Skutečný den: Německo, svátek 1. května 2026. V poledne byla výroba až o 15 GW vyšší než spotřeba (ve 13.45: 54 GW proti 39 GW). Přebytek odešel do zahraničí a do přečerpávacích elektráren. Cena na denním trhu klesla na −500 €/MWh a záporná byla celkem 8 hodin. Večer a v noci bylo naopak výroby méně než spotřeby, rozdíl pokryl dovoz.
+Většina stupňů má velké elektrárny. Výjimkou jsou Lipno II (1,5 MW), Hněvkovice (2 × 4,8 MW) a Kořensko (2 × 1,9 MW), které patří mezi malé.
 
-Česká cena klesla ve stejnou dobu také na −500 €/MWh, i když v Česku samotném velký přebytek nebyl: trhy jsou propojené.
-
-Data: energy-charts.info (Fraunhofer ISE), ceny Bundesnetzagentur | SMARD.de, licence CC BY 4.0, staženo 13. 12. 2026.
-
-Při vysoké výrobě z OZE a nízké spotřebě může cena elektřiny výrazně klesnout, někdy až pod nulu. Přispívají k tomu omezené možnosti akumulace a přizpůsobení výroby či odběru. Některým velkým zdrojům se krátkodobě vyplatí za odběr zaplatit, protože odstavení a opětovné spuštění by bylo nákladnější.
+Hněvkovice a Kořensko vznikly v letech 1986–1992 spolu s Temelínem. Souvislost se 6. cvičením: terciální okruh potřebuje doplňovat vodu, která se odpaří v chladicích věžích.
 :::
 
-## Přebytky a záporné ceny elektřiny
+## Vltavská kaskáda – podélný profil
 
-- Protože mají větrné a fotovoltaické zdroje nízké náklady na výrobu další jednotky elektřiny, uplatňují se na trhu zpravidla před dražšími zdroji a snižují potřebu výroby z klasických elektráren.
-- Odběratel využije cenový signál, má-li průběhové měření a smlouvu promítající tržní cenu. U pevné ceny se okamžité změny trhu přímo neprojeví.
-- Záporná burzovní cena neznamená zápornou celkovou platbu: připočítává se distribuce a další položky.
+![](img/kaskada-profil.svg)
 
 ::: notes
-Záporná cena je signálem, že má ekonomický smysl omezit výrobu nebo zvýšit využitelný odběr. Zákazník ji ale pocítí pouze tehdy, pokud má průběhové měření a smlouvu promítající tržní ceny do plateb. U pevné ceny se okamžitě neprojeví. Ani záporná burzovní cena automaticky neznamená záporný účet: zákazník hradí také distribuci a další platby. Měření a řízení spotřeby umožňují na cenové signály reagovat.
+Voda z Lipna projde až devíti elektrárnami. Mezi hladinou Lipna (725,6 m n. m.) a Vraného (200,1 m n. m.) je rozdíl 525 m.
+
+Graf ukazuje Vltavu od Lipna po Vrané z boku. Vodorovná osa je říční kilometr měřený od soutoku s Labem u Mělníka, svislá osa nadmořská výška. Modré klíny jsou nádrže: u hráze nejhlubší, proti proudu se ztenčují až do konce vzdutí.
+
+Největší spády zpracují Lipno I (přes 160 m, voda jde podzemním přivaděčem k Vyššímu Brodu), Orlík a Slapy. Proto mají i největší výkony. Nádrže na sebe navazují: vzdutí Kamýku sahá až pod hráz Orlíku, vzdutí Slap až pod Kamýk, takže mezi Orlíkem a Vraným téměř nezbývá volná řeka.
+
+Výkony devíti elektráren dávají 719 MW; s přečerpávací elektrárnou Štěchovice II (45 MW) je to asi 764 MW, proto se uvádí „asi 750 MW“.
 :::
 
-## Co s přebytkem energie?
+## Virtuální exkurze
 
-- **Uložit** – baterie, přečerpávací elektrárna, ohřev vody nebo zásobník tepla.
-- **Spotřebovat** – zvýšit nebo přesunout spotřebu do období přebytku: nabíjení, ohřev, chlazení do zásoby.
-- **Dodat jinam** – do sítě, do sousedních oblastí nebo do zahraničí, pokud je poptávka a přenosová kapacita.
-- **Omezit výrobu** – snížit výkon nebo odpojit část zdrojů, pokud přebytek nelze jinak využít.
+**Virtuální prohlídky elektráren ČEZ**\
+<http://virtualniprohlidky.cez.cz/cez-virtualni-prohlidky/>
+
+**3D model vodní elektrárny Štěchovice – Svět energie**\
+<https://www.svetenergie.cz/cz/aplikace/3d-elektrarny-vodni-elektrarny-stechovice>
+
+**Najděte v prohlídce**
+
+- česle a rychlouzávěr
+- spirálu a rozváděcí lopatky turbíny
+- generátor a transformátor
 
 ::: notes
-Chytré sítě umožňují o přebytku vědět včas a reagovat na něj. Nejvýhodnější je energii uložit nebo využít tam, kde vznikla – nabít baterie či elektromobily, ohřát vodu, předchladit zásobníky. Dodávka do sítě nebo vývoz jsou možné jen tehdy, když o elektřinu někdo stojí a sítě ji dokážou přenést. Až poslední možností je omezit výrobu, tedy energii nevyužít.
+Na dalších snímcích jsou tři elektrárny, které prohlídka nabízí. Doporučené pořadí: Lipno I (podzemní akumulační), Štěchovice (akumulační i přečerpávací na jednom místě), Dlouhé stráně (největší přečerpávací).
 :::
 
-## Virtuální elektrárna
-
-**Společně řízený soubor**\
-Různorodé zdroje, akumulace a řiditelné zátěže navenek vystupují jako jeden celek.
-
-- Zařízení fyzicky existují, mohou však být na různých místech.
-- Koordinace zlepšuje výsledný profil výroby a možnosti regulace.
-- Smart Grids umožňují řízení spotřeby podle cen; export přebytků vyžaduje poptávku a dostatečnou přenosovou kapacitu.
-
-**Možnosti řízení podniku určují jeho skutečná zařízení.**
-
-::: notes
-Virtuální elektrárnu tvoří skutečná zařízení, která mohou být rozmístěna na různých místech. Mohou mezi nimi být výrobní zdroje, baterie i řiditelné spotřebiče. Společné řízení je koordinuje tak, aby navenek vystupovaly jako jeden celek s vhodnějším průběhem výroby a spotřeby a určitou schopností regulace.
-
-Součástí takového řízení může být reakce na cenu elektřiny. Přebytky lze také ukládat nebo vyvážet, ale vývoz vyžaduje dostatečnou přenosovou kapacitu a možnost elektřinu uplatnit v zahraničí. Včasná předpověď pomáhá tyto možnosti plánovat. Zapojení podniku do podobného řízení vždy závisí na tom, které jeho zdroje a odběry lze skutečně ovládat.
-:::
-
-## HDO a dvoutarifní sazba
-
-**Hromadné dálkové ovládání**\
-Kódované povely šířené elektrickou sítí přepínají tarifní registr a podle zapojení umožňují či blokují vybrané spotřebiče.
-
-- Příklady: elektrické vytápění a ohřev vody v bojleru. Odběrné místo musí splnit podmínky dané sazby.
-- V nízkém tarifu se nižší cena za distribuci odebrané elektřiny vztahuje na celé odběrné místo.
-- Cena samotné silové elektřiny závisí na smlouvě s dodavatelem.
-
-**HDO samo spotřebu elektřiny neměří.**
-
-::: notes
-HDO znamená hromadné dálkové ovládání. Distributor vysílá po elektrické síti povely, které přijímače využívají k přepínání tarifního registru elektroměru a k povolení nebo blokování vybraných spotřebičů. Typickým příkladem je elektrický bojler nebo elektrické vytápění.
-
-Odběrné místo musí splnit podmínky příslušné dvoutarifní distribuční sazby. V době nízkého tarifu se nižší cena za distribuci odebrané elektřiny vztahuje na celé odběrné místo, tedy i na ostatní právě používané spotřebiče. Cenu samotné silové elektřiny určuje smlouva s dodavatelem. HDO přenáší řídicí povel; vlastní spotřebu měří elektroměr. Tyto dvě funkce je potřeba rozlišovat.
-:::
-
-## Smart Grids × HDO
-
-| Smart Grids | HDO |
-|---|---|
-| Obousměrná komunikace: povely i údaje o stavu a spotřebě. | Převážně jednosměrné povely; bez zpětných údajů o spotřebě. |
-| Individuální řízení spotřeby, výroby a akumulace podle uživatele, cen i sítě. | Skupinové řízení vybraných spotřebičů a tarifů distributorem. |
-| Aktivní zapojení odběratelů, vlastní výroby, akumulace a flexibility. | Tarifní řízení spotřeby; použitelné i na liberalizovaném trhu. |
-| Průběhové měření odběrného místa; samo nerozliší každý spotřebič. | HDO neměří. Běžný dvoutarifní elektroměr sčítá spotřebu ve VT a NT. |
-| Vyžaduje kybernetické zabezpečení a ochranu dat. | Také vyžaduje ochranu; nelze obecně tvrdit nulové zabezpečení. |
-
-::: notes
-Hlavní rozdíl je v rozsahu informací a řízení. HDO předává převážně jednosměrné povely skupinám přijímačů a nemá zpětnou informaci o skutečné spotřebě jednotlivých zařízení. Chytré sítě využívají měření a obousměrnou komunikaci k širší koordinaci zdrojů, spotřeby a akumulace, včetně reakce zákazníka na ceny.
-
-Ani chytrý elektroměr sám o sobě neznamená znalost spotřeby každého stroje: obvykle měří celé odběrné místo, jednotlivé spotřebiče vyžadují další měření. HDO může fungovat i na liberalizovaném trhu. U obou systémů je nutné řešit zabezpečení; nelze jednoduše tvrdit, že HDO nemá žádnou ochranu nebo že chytrá síť je nenapadnutelná.
-:::
-
-## Jak ušetřit energii se Smart Grids
-
-- **Měření a přehled** – průběhové měření ukáže, kde a kdy se energie spotřebovává, a odhalí zbytečný provoz.
-- **Automatické řízení** – vypínání zařízení mimo provoz, regulace topení, chlazení a osvětlení podle skutečné potřeby.
-- **Vlastní výroba blízko spotřeby** – elektřina putuje kratší cestou, ztráty v sítích jsou menší.
-- **Řízení sítě** – sledování toků a napětí pomáhá snížit ztráty v rozvodu.
-
-**Pozor: přesun spotřeby do levnějších hodin šetří náklady, energii ušetřit nemusí.**
-
-::: notes
-Smart Grids samy energii nešetří, poskytují ale informace a možnosti řízení, díky nimž lze úspor dosáhnout. Měření odhalí, kde energie odchází zbytečně; automatické řízení zajistí, že zařízení běží jen tehdy a s takovým výkonem, jak je třeba. Výroba blízko spotřeby a lepší řízení toků v síti snižují ztráty při přenosu. Odlišujme to od flexibility: přesun spotřeby do levnějších hodin sníží náklady nebo pomůže síti, celková spotřeba energie se ale nemusí změnit.
-:::
-
-## Energetické hospodářství podniku
-
-**Přívod / výroba → úprava → rozvod → využití**
-
-Akumulace vyrovnává časový nesoulad mezi dodávkou a spotřebou – například akumulační nádrž, vzdušník nebo baterie. **Centrální a místní zdroje lze v areálu kombinovat.**
-
-| Systém | Příklad zdroje / přívodu | Příklad konečného využití |
-|---|---|---|
-| Teplo | Kotel, výměníková stanice | Vytápění, lázeň, pec |
-| Zemní plyn | Přípojka a regulace | Kotel, pec, zářič |
-| Stlačený vzduch | Kompresor a úprava | Pneumatika, tryskání |
-| Elektřina | Síť a vlastní zdroje | Pohony, ohřev, světlo |
-| Chlazení | Chladič, chladicí stroj | Stroje a technologie |
-
-::: notes
-Energetické hospodářství podniku zahrnuje cestu energie od nákupu nebo vlastní výroby přes úpravu a rozvody až ke konečnému použití. V jednom závodě tak vedle sebe najdeme elektrickou síť, zásobování teplem a plynem, stlačený vzduch i chlazení.
-
-Například elektřina pohání kompresor, vzduch se upravuje, rozvádí potrubím a u stroje vykonává potřebnou práci. Součástí může být také akumulace, která vyrovnává časový nesoulad mezi dodávkou a spotřebou. U stlačeného vzduchu tuto funkci plní vzdušník, u tepla akumulační nádrž a u elektřiny baterie.
-
-Každá část má vlastní požadavky a ztráty. Zdroje mohou být centrální pro celý areál nebo místní u spotřebičů; obě řešení se často kombinují. Při analýze proto sledujeme nejen celkovou spotřebu, ale také to, kde se energie získává, přeměňuje, ukládá a využívá.
-:::
-
-## Pro volbu zdroje nestačí roční spotřeba
-
-**Rozhodují teplota, výkon a časový průběh**
-
-Stejné množství tepla neznamená stejný zdroj. Rozběh může vyžadovat vyšší výkon než průměr.
-
-| Parametr | Mycí lázeň | Kalicí pec |
-|---|---|---|
-| Teplota procesu | 60 °C | 850 °C |
-| Dodané teplo za rok | 100 MWh | 100 MWh |
-| Doba odběru | 4 000 h/rok | 1 000 h/rok |
-| Průměrný výkon při odběru | 25 kW | 100 kW |
-
-::: notes
-Mycí lázeň a kalicí pec mají v příkladu stejnou roční spotřebu 100 MWh, ale jejich požadavky jsou zásadně odlišné. Lázeň potřebuje přibližně 60 °C, zatímco pec 850 °C. Zdroj vhodný pro lázeň proto nemusí být použitelný pro pec; voda o teplotě 80 °C nemůže zajistit ohřev na 850 °C.
-
-Liší se také doba provozu. Podělením energie provozními hodinami získáme u lázně průměrný výkon 25 kW a u pece 100 kW. To jsou průměry, nikoli nutně potřebné maximální výkony: při rozběhu může být požadavek vyšší. Pro volbu zdroje tedy vedle množství tepla potřebujeme teplotní úroveň, výkon a časový průběh odběru.
-:::
-
-## Možné zdroje tepla
-
-**Koncepce zásobování musí odpovídat potřebám procesu.**
-
-| Varianta | Co je podstatné |
-|---|---|
-| Nakupované teplo | Předávací stanice a požadované parametry. |
-| Kotelna | Spalování paliva; teplá voda, horká voda nebo pára. |
-| Kogenerace | Současná výroba elektřiny a tepla; využití tepla. |
-| Tepelné čerpadlo | Zvýšení teplotní úrovně za pomoci hnací energie. |
-| Elektrický ohřev | Elektrokotel, odporový nebo indukční ohřev. |
-| Odpadní teplo | Vhodná teplota a dostupnost v době odběru. |
-
-::: notes
-Zdroje tepla volíme podle požadavků spotřebičů a podmínek podniku. Nakupované teplo přichází do předávací stanice, vlastní kotel vyrábí teplo spalováním paliva. Kogenerační jednotka dodává elektřinu i teplo; pro její využití je důležité, zda podnik potřebuje obě formy energie ve vhodném čase.
-
-Tepelné čerpadlo využívá nízkoteplotní zdroj, ale pro zvýšení teploty potřebuje pohonnou energii. Elektrický ohřev může dodávat teplo přímo u technologie, například odporově nebo indukčně. Odpadní teplo má smysl využít tehdy, když odpovídá požadované teplotě a je dostupné v době potřeby. V podniku se proto často uplatní kombinace několika zdrojů.
-:::
-
-## Teplovodní soustava
+## Lipno I – elektrárna v podzemí
 
 :::: {.columns}
 ::: {.column}
-![](img/teplovodni-soustava.svg)
+![](img/lipno.jpg)
 :::
 ::: {.column}
-V teplárenském členění do 110 °C.\
-70/50 °C = přívod / zpátečka.\
-Voda předává teplo ochlazením a vrací se ke zdroji.
+**2 × 60 MW, Francisovy turbíny, 375 ot./min**
 
-**Q̇ = ṁ · c · (t₁ − t₂)** – kalorimetrická rovnice (1. cv.)
+- strojovna **160 m** pod povrchem
+- plný výkon asi do **2 minut**, provoz zhruba 8 h denně
+- 46 m³/s na jednu turbínu
+- voda odtéká tunelem dlouhým 3,6 km
 
-Čerpadlo zajišťuje oběh.\
-Expanzní nádoba vyrovnává změny objemu vody.\
-Akumulační nádrž uchovává teplo.\
-Topná a užitková voda nejsou totéž.
+**1** hráz, **2** šikmý výtah, **3** kulové uzávěry, **4** strojovna, **5** kaverna, **6** generátory
 :::
 ::::
 
 ::: notes
-V teplovodní soustavě voda přenáší teplo a u spotřebičů se ochlazuje. Označení 70/50 °C udává teplotu přívodu a zpátečky v určitém provozním stavu. Voda se vrací ke zdroji a znovu ohřívá. V teplárenském členění se teplovodní síť vymezuje výpočtovou teplotou do 110 °C.
+Lipno má největší vodní plochu z českých nádrží, téměř 50 km². Leží na horním toku, kde Vltava nemá dost vody na nepřetržitou výrobu, a proto slouží jako špičkový zdroj. Turbíny najíždějí obvykle dvakrát až třikrát denně.
 
-Přenášený výkon závisí na hmotnostním průtoku, měrné tepelné kapacitě vody a rozdílu teplot. Oběhové čerpadlo překonává odpory potrubí a zařízení, regulační prvky přizpůsobují dodávku potřebě. Ve schématu rozlišme kotel, čerpadlo, otopná tělesa a expanzní nádobu. Expanzní nádoba vyrovnává změny objemu vody při zahřívání; akumulační nádrž naopak uchovává teplo. Provoz vyžaduje vhodnou kvalitu vody a odvzdušnění. Otopná voda je oddělena od užitkové vody.
+Kolísání odtoku vyrovnává malá elektrárna Lipno II (1,5 MW) asi 10 km po proudu.
+
+Modernizace jednoho soustrojí v letech 2012–2014 zvýšila účinnost asi o 4 % a roční výrobu o 4 miliony kWh.
 :::
 
-## Horkovodní soustava a potrubí
+## Lipno I – kulový uzávěr a turbína
 
-**Vyšší teplota vyžaduje odpovídající tlak**\
-Nad 110 °C; např. 130/70 °C. Při 150 °C je tlak sytosti asi 4,76 bar absolutně. Provozní tlak musí být s rezervou vyšší.
+Kulový uzávěr (vlevo) se otevře při každém najetí. Spirála (vpravo) rozvede vodu na **20 rozváděcích lopatek**, jejich natočení řídí průtok a tím i výkon.
 
-- Udržování tlaku brání varu; řeší se dilatace, těsnění a izolace. Výměník může oddělit horkovodní a teplovodní okruh.
-- Teplovodní rozvody: ocel, měď, nerez; vhodné plastové a vícevrstvé trubky podle teploty, tlaku a pokynů výrobce.
-- U vyšších parametrů horkovodních rozvodů se obvykle používá ocel.
-
-**Materiál potrubí se volí podle provozních podmínek.**
+![](img/lipno-foto.jpg)
 
 ::: notes
-Horkovodní soustavy pracují s výpočtovou teplotou nad 110 °C, například se spádem 130/70 °C. Voda zůstává kapalná díky dostatečnému tlaku. Při 150 °C je tlak sytosti přibližně 4,76 bar absolutně, tedy asi 3,75 bar přetlaku; provozní tlak musí mít potřebnou rezervu, aby voda místně nezačala vřít.
+Dva tlačné přivaděče mají průměr 4,5 m a zužují se na 2,5 m. Kulové uzávěry leží v samostatné komoře oddělené od strojovny, aby případná porucha strojovnu nezatopila.
 
-Vyšší teplota klade nároky na tlakové provedení, těsnění, izolaci a vyrovnání roztažnosti potrubí. U běžného vytápění lze podle podmínek použít ocel, měď, nerez nebo vhodné plastové a vícevrstvé trubky. Pro horkou vodu se obvykle používá ocel. Výměník může oddělit horkovodní síť od teplovodního okruhu budovy; obě vody se nemísí a mohou mít odlišné tlaky i kvalitu.
+Rozváděcí lopatky jsou spojené regulačním kruhem, kterým otáčejí servomotory na tlakový olej. Otáčky jsou stálé, protože generátor je spojen se sítí. Mění se výkon od 0 do 60 MW.
+
+Voda z oběžného kola padá do savky, která se rozšiřuje. Pod kolem tak vzniká podtlak a využije se i zbytek spádu – podobnou roli má vakuum v kondenzátoru parní elektrárny.
 :::
 
-## Tepelné ztráty rozvodu
+## Štěchovice I – akumulační
+
+Hráz z let 1938–1944 vyrovnává odtok ze Slap. **2 Kaplanovy turbíny po 11,25 MW**, 80 m³/s; s rozváděcími lopatkami se natáčejí i lopatky oběžného kola.
+
+![](img/stechovice-rez.png)
+
+::: notes
+Hráz je dlouhá 120 m a vysoká 22,5 m. Díky vyrovnávání odtoku může elektrárna Slapy pracovat ve špičkách.
+
+Cesta vody: hrubé česle zachytí stromy a prkna, jemné česle s roztečí 5 cm menší nečistoty. Rychlouzávěr z ocelových tabulí po 60 tunách zavře přívod vody do 40 sekund, zpátky nahoru jede 10 minut.
+
+Povodeň v roce 2002 zničila téměř celou strojní část elektrárny.
+:::
+
+## Kaplanova turbína
 
 :::: {.columns}
 ::: {.column}
-**Q̇z ≈ Uₗ · L · (tᵥ − tₒ)**
-
-Uₗ [W/(m·K)] zahrnuje vedení, proudění i sálání. L je délka rozvodu; tᵥ a tₒ jsou teploty vody a vzduchu.
-
-**Q̇sál = ε · σ · A · (Tₚ⁴ − Tₒₖ⁴)**
-
-Teploty povrchu a okolních ploch dosazujeme v kelvinech. Jde o rozdíl čtvrtých mocnin, nikoli o čtvrtou mocninu rozdílu.
-
-**S vyšší teplotou může růst i lineární součinitel Uₗ.**
+![](img/kaplan.png)
 :::
 ::: {.column}
-| Povrch / okolí | 40 / 20 °C | 80 / 20 °C |
-|---|---|---|
-| Sálání z 1 m²; ε = 0,9 | 114 W | 417 W |
+**Cesta vody**\
+spirála → pevné lopatky → natáčivé rozváděcí lopatky → oběžné kolo → savka
+
+**Dvojí regulace**\
+Natáčejí se rozváděcí lopatky **i** lopatky oběžného kola → vysoká účinnost i při malém průtoku.
+
+**Svislá hřídel**\
+Generátor je nad turbínou a celé soustrojí visí na jednom axiálním ložisku.
 :::
 ::::
 
 ::: notes
-První vztah odhaduje tepelnou ztrátu z délky potrubí, rozdílu teplot vody a okolí a délkového součinitele Uₗ. Tento součinitel zahrnuje vliv potrubí, izolace i přestupu tepla do okolí a nemusí být při různých teplotách stejný.
-
-Druhý vztah vysvětluje sálání. Dosazují se absolutní teploty v kelvinech a odečítají se jejich čtvrté mocniny. Pro uvedený povrch 1 m² vzroste při zvýšení jeho teploty ze 40 na 80 °C sálavá ztráta ze 114 na 417 W, zatímco okolí zůstává na 20 °C. Sálání tak roste rychleji než teplotní rozdíl. Rozhoduje teplota vnějšího povrchu; izolace ji snižuje a omezuje ztráty.
+Model pochází z 3D aplikace Štěchovice. Soustrojí má čtyři ložiska: jedno axiální, na kterém visí, a tři radiální, která ho drží ve svislé poloze.
 :::
 
-## Pára a kondenzát
+## Štěchovice II – přečerpávací
 
 :::: {.columns}
 ::: {.column}
-![](img/s19-1.png)
+![](img/stechovice2.jpg)
 :::
 ::: {.column}
-- Sytá pára předává teplo kondenzací; její teplota souvisí s tlakem.
-- Odvaděč odvádí kondenzát a omezuje únik páry. Návrat čistého teplého kondenzátu šetří palivo i úpravu vody.
-- Nahromaděná voda zhoršuje ohřev a může způsobit vodní ráz.
+**45 MW, reverzní Francisova turbína, spád 220 m**
+
+- horní nádrž na vrchu **Homole**, 500 000 m³
+- přivaděč dlouhý 590 m
+- strojovna 45 m pod zemí
+- plný výkon nejvýše asi 5 hodin
+
+**Vyrovnávací komora** – otevřený válec vysoký 35 m tlumí rázy v potrubí při odstavení čerpadla.
 :::
 ::::
 
 ::: notes
-Pára proudí ke spotřebičům díky rozdílu tlaků. U nepřímého ohřevu předává podstatnou část tepla kondenzací. Při přibližně stálém tlaku sytá pára kondenzuje při přibližně stálé teplotě, což umožňuje rovnoměrný ohřev.
+Původní elektrárna pracovala od roku 1947, v roce 1991 ji odstavili kvůli zastaralosti. Nová z roku 1996 převzala horní nádrž a část přivaděčů. Dvě původní soustrojí nahradilo jedno.
 
-Ve schématu sledujme zvlášť parní přívod a návrat kondenzátu. Odvaděč odvádí vzniklou vodu a omezuje únik nezkondenzované páry. Vhodný kondenzát se vrací, protože obsahuje teplo a již upravenou vodu; snižuje tak potřebu ohřevu i úpravy nové vody. Znečištěný kondenzát nelze vracet bez posouzení. Hromadění vody zhoršuje ohřev. Proud páry může navíc rozběhnout vodní zátku, jejíž náraz například do armatury vyvolá vodní ráz a poškodí zařízení.
+Vodní ráz: když se čerpadlo zastaví, sloupec vody v potrubí se obrátí a tlak prudce vzroste. Ve vyrovnávací komoře voda místo toho vystoupá a ráz se utlumí.
 :::
 
-## Kolik tepla předá 1 kg vody a páry?
+## Reverzní Francisova turbína
 
 :::: {.columns}
 ::: {.column}
-**Voda: ochlazení o 20 °C**\
-Q = m · c · Δt\
-Q = 1 · 4,18 · 20 ≈ 84 kJ
-
-**Sytá pára: kondenzace při 100 °C, p = 0,10142 MPa absolutně**\
-Q = m · lᵥ\
-lᵥ = h″ − h′ = 2 675,6 − 419,10\
-lᵥ = 2 256,5 kJ/kg
-
-**Q = 1 · 2 256,5 ≈ 2,26 MJ**
-
-**h′ a h″ odečteme z parních tabulek (voda a pára, 4. cv.).** Porovnáváme teplo, nikoli účinnost soustav.
+![](img/francis.png)
 :::
 ::: {.column}
-| 100 °C | Hodnota |
-|---|---|
-| p [MPa abs.] | 0,10142 |
-| h′ [kJ/kg] | 419,10 |
-| h″ [kJ/kg] | 2 675,6 |
+**Turbínový provoz**\
+kulový uzávěr → spirála → rozváděcí lopatky → oběžné kolo → savka
+
+**Čerpadlový provoz**\
+Opačný směr otáčení i proudění, generátor pracuje jako motor.
+
+**Rozběh čerpadla**
+
+1. roztočit kolo **bez vody**
+2. vpustit vodu a vyrovnat tlak
+3. otevřít rozváděcí lopatky, začne se čerpat
 :::
 ::::
 
 ::: notes
-U vody použijeme kalorimetrickou rovnici. Jeden kilogram při ochlazení o 20 °C předá přibližně 1 × 4,18 × 20, tedy 84 kJ. U kondenzující páry potřebujeme rozdíl měrných entalpií páry a vzniklé kapaliny.
-
-V parních tabulkách vyhledáme řádek pro 100 °C. Odpovídá mu tlak přibližně 0,10142 MPa absolutně. Hodnota h′ patří syté kapalině a h″ suché syté páře. Jejich rozdíl 2 675,6 − 419,1 dává skupenské teplo 2 256,5 kJ/kg. Kondenzací jednoho kilogramu páry tak získáme asi 2,26 MJ, i bez dalšího ochlazení kondenzátu. Porovnáváme množství předaného tepla na kilogram média; samo o sobě to není porovnání účinnosti celých soustav.
+Rozběh s vodou by potřeboval obrovský záběrný moment, proto se kolo roztáčí ve vzduchu. Ve Štěchovicích se soustrojí rozbíhá jako asynchronní motor, v Dlouhých stráních ho roztočí pomocný „pony“ motor.
 :::
 
-## Teplonosný olej
+## Dlouhé stráně
 
-**Vyšší teploty při nižším tlaku než u vody**\
-Často přibližně 200–300 °C podle zvolené kapaliny. Olej předává teplo ochlazením; nemusí jít o beztlakou soustavu.
+**650 MW – nejvýkonnější vodní elektrárna v ČR, spád 510 m**\
+2 reverzní Francisovy turbíny po 325 MW; horní nádrž 1 350 m n. m., objem 2,72 mil. m³. Celá strojovna je pod zemí, protože leží v chráněné krajinné oblasti.
 
-- Použití: ohřev lisů, válců, sušicích zařízení a například polymeračních reaktorů.
-- Důležité jsou přípustná teplota oleje a teplosměnné plochy, dostatečný průtok a ochrana proti oxidaci.
-- Přehřátí zhoršuje vlastnosti oleje; řeší se hořlavost, těsnost a vyšší viskozita při studeném startu.
-
-**Výběr média určuje zdroj, potrubí i spotřebič.**
+![](img/dlouhe-strane-schema.jpg)
 
 ::: notes
-Teplonosný olej se používá tam, kde potřebujeme vyšší teplotu při nižším tlaku než u vody. Podle zvolené kapaliny může jít například o provoz kolem 200 až 300 °C. Čerpadlo jej dopravuje k lisům, válcům, sušárnám nebo reakčním nádobám například pro výrobu polymerů; ochlazený olej se vrací ke zdroji.
+V provozu od roku 1996. Horní nádrž je zapuštěná do vrcholu hory, který byl kvůli tomu asi o 3 m snížen. Dolní nádrž leží na Divoké Desné. Nádrže spojují dva ocelové přivaděče o průměru 3,6 m a délce přibližně 1,5 km.
 
-Ani olejová soustava však není bez omezení. Je nutné dodržet přípustnou teplotu kapaliny i teplotu u ohřívané stěny a zajistit dostatečný průtok, aby se olej místně nepřehříval. Důležité jsou také jeho stárnutí a oxidace, těsnost a požární vlastnosti. Za studena vyšší viskozita ztěžuje čerpání. Volba konkrétní kapaliny proto ovlivňuje celé technické řešení.
+Hladiny při provozu kolísají až o 20 m. Na odtoku z dolní nádrže je ještě malá elektrárna s výkonem 162 kW.
+
+Výkon řídí dispečink ČEZ ve spolupráci s ČEPS.
 :::
 
-## Ohřátý vzduch a rekuperace
+## Dlouhé stráně – v podzemí
 
-:::: {.columns}
-::: {.column}
-![](img/s22-1.png)
-:::
-::: {.column}
-- Vzduch předává teplo ochlazením; při sušení také odnáší vlhkost.
-- Malá tepelná kapacita na jednotku objemu → velké průtoky, vzduchovody a ventilátory.
+**Strojovna** 87,5 × 25,5 × 50 m, soustrojí vysoké 24 m. **Transformátory** jsou ve vedlejší komoře: 22 → 400 kV, přímo do přenosové soustavy.
 
-**Recirkulace** – část stejného vzduchu se vrací do oběhu.
-
-**Rekuperace** – odváděný vzduch předává teplo přiváděnému přes výměník; proudy se nemísí.
-
-Rozsah určuje vlhkost, čistota a požadavky procesu.
-:::
-::::
+![](img/dlouhe-strane-vnitrek.jpg)
 
 ::: notes
-Ohřátý vzduch předává teplo ochlazením. Při sušení zároveň odnáší vlhkost, takže nestačí řídit jen jeho teplotu. Ve srovnání s vodou přenese stejný objem vzduchu výrazně méně tepla; potřebujeme proto větší objemové průtoky, vzduchovody a ventilátory. Vzduch lze ohřívat výměníkem, elektricky nebo přímo spalováním, pokud to proces dovoluje.
+Rotor generátoru chladí demineralizovaná voda, která nevede proud, stator vzduch. Rozběh do čerpadlového provozu obstará pomocný asynchronní motor s proudem asi 2 000 A. Jakmile soustrojí dosáhne synchronních otáček, připojí se k síti hlavní stroj a pomocný motor se odpojí.
 
-Rozlišujme recirkulaci a rekuperaci. Při recirkulaci se část použitého vzduchu vrací do procesu. Její rozsah omezují vlhkost a nečistoty. Při rekuperaci předává odváděný teplý vzduch ve výměníku teplo přiváděnému chladnějšímu vzduchu. Na obrázku sledujme dva oddělené proudy: teplo přechází přes stěny výměníku, vzduch se běžně nemísí.
+Další fotografie: reportáž Dlouhé stráně skrz naskrz na webu iDNES Technet.
 :::
 
-## Zásobování zemním plynem
+## Výpočet: baterie jménem Dlouhé stráně
 
-**Přípojka → HUP → měření / regulace → spotřebiče**
+**Zadání:** Horní nádrž má objem V = 2,72 mil. m³, spád je H = 510 m, výkon 650 MW. Účinnost v turbínovém provozu je 90 %, účinnost celého cyklu 75 %.
 
-- HUP umožňuje uzavřít přívod; plynoměr měří objem. Regulace upravuje tlak pro navazující rozvod a hořáky.
-- Kapacita přípojky a potrubí musí pokrýt současný odběr při potřebném tlaku. Samotná roční spotřeba nestačí.
+**a)** Kolik elektřiny vyrobí jedna plná nádrž?
 
-**Centrální zdroj** – plyn do kotelny; po areálu se rozvádí voda nebo pára.
+**b)** Jak dlouho může elektrárna jet na plný výkon?
 
-**Místní spotřebiče** – plyn k peci, sušárně, zářiči nebo teplovzdušné jednotce.
+**c)** Kolik elektřiny je potřeba na načerpání?
 
 ::: notes
-Zemní plyn přivádíme tam, kde jeho chemickou energii využijeme spalováním. Přípojka propojuje podnik s distribučním plynovodem, hlavní uzávěr umožňuje přívod uzavřít, plynoměr měří odběr a regulátor upravuje tlak. Skutečné pořadí měření a regulace závisí na konkrétním zapojení.
-
-V centrálním řešení plyn spálíme v kotelně a po areálu rozvádíme vodu nebo páru. Při místním řešení vedeme plyn přímo k pecím, zářičům nebo teplovzdušným jednotkám. Obě koncepce lze kombinovat. Vedle roční spotřeby potřebujeme znát největší současný odběr a tlak dostupný u spotřebičů. Kapacita přípojky a regulace musí tomuto odběru odpovídat; každé spalovací zařízení také potřebuje vhodně řešený přívod vzduchu a odvod spalin.
+Nechat studenty počítat asi 5 minut. Nápověda: polohová energie E = m · g · h; 1 MWh = 3,6 · 10⁹ J.
 :::
 
-## Zemní plyn: z m³ na MWh
+## Výpočet: řešení
 
-:::: {.columns}
-::: {.column}
-**Plynoměr měří objem, faktura uvádí energii v plynu.**
+**a)** E = m · g · H = 2,72 · 10⁹ · 9,81 · 510 ≈ 1,36 · 10¹³ J ≈ 3 780 MWh\
+Vyrobená elektřina: 0,9 · 3 780 ≈ **3 400 MWh**
 
-**E = V · k · Hₛ = 10 812 kWh = 10,812 MWh**
+**b)** t = 3 400 / 650 ≈ **5,2 h**
 
-k zohledňuje podmínky měření; Hₛ závisí na složení plynu.
+**c)** 3 400 / 0,75 ≈ **4 500 MWh** → ztráta asi 1 100 MWh na cyklus
 
-100 MWh v palivu při účinnosti 90 % → 90 MWh užitečného tepla.
-:::
-::: {.column}
-| Údaj | Hodnota |
-|---|---|
-| Naměřený objem V | 1 000 m³ |
-| Přepočtový koeficient k | 1,02 |
-| Spalné teplo Hₛ | 10,6 kWh/m³ |
-:::
-::::
+**Pro srovnání:** blok Temelína (1 080 MW, 6. cv.) vyrobí 3 400 MWh zhruba za 3 hodiny.
 
 ::: notes
-Plynoměr ukazuje objem, ale faktura účtuje energii. Nejprve naměřený objem převedeme na vztažné podmínky, protože se objem plynu mění s tlakem a teplotou. Potom jej vynásobíme spalným teplem, které vyjadřuje energii obsaženou v jednotce objemu.
+Počítáme s celým objemem nádrže. Ve skutečnosti se nevypouští až na dno, takže výsledek je horní odhad.
 
-V příkladu je výpočet 1 000 × 1,02 × 10,6 = 10 812 kWh, tedy 10,812 MWh. Koeficient určuje distributor podle podmínek měření; spalné teplo vychází z měřeného složení plynu. Pro skutečný odběr použijeme údaje z vyúčtování.
-
-Výsledek vyjadřuje energii paliva. Užitečného tepla získáme méně podle účinnosti zařízení: ze 100 MWh paliva při účinnosti 90 % přibližně 90 MWh. Účinnost přitom musí být vztažena ke stejné energetické základně, zde ke spalnému teplu.
-:::
-
-## Přímý a nepřímý plynový ohřev
-
-**Při přípravě teplé vody** – přímý: vlastní hořák (karma, plynový zásobník); nepřímý: otopná voda z kotle předává teplo vodě v zásobníku.
-
-**V průmyslové peci nebo sušárně** – přímý (vlevo): spaliny jsou ve styku s materiálem, např. kovací pec; nepřímý (vpravo): spaliny odděluje stěna výměníku či sálavé trubky.
-
-![](img/primy-neprimy-ohrev.svg)
-
-::: notes
-Pojmy přímý a nepřímý ohřev mají dvě odlišné souvislosti. U přípravy teplé vody má přímotopný ohřívač vlastní zdroj tepla, například plynový hořák. Patří sem průtokový ohřívač „karma“ nebo plynový zásobníkový ohřívač. U nepřímotopného zásobníku nejprve kotel ohřeje otopnou vodu, která potom přes výměník ohřívá užitkovou vodu. Tyto vody se nemísí.
-
-U průmyslových pecí a sušáren naopak rozlišujeme kontakt se spalinami. Při přímém ohřevu spaliny obtékají materiál, například ocel před kováním. Nemusí jej přímo zasahovat plamen. Při nepřímém ohřevu odděluje spaliny stěna výměníku nebo sálavé trubky. Tak pracuje například teplovzdušný ohřívač haly s výměníkem; spaliny odcházejí samostatně ven.
-:::
-
-## Odvod tepla do okolí
-
-**Chlazení určují požadovaná teplota, výkon a průběh zatížení.**
-
-**Suchý chladič**\
-Teplo předává venkovnímu vzduchu přes výměník s ventilátory. Bez odparu nechladí pod teplotu tohoto vzduchu.
-
-**Mokrá chladicí věž**\
-Využívá odpar části vody; může dosáhnout nižší teploty. Záleží na vlhkosti vzduchu; potřebuje doplňování a úpravu vody.
-
-Vodní nebo nemrznoucí okruh odvádí teplo od technologie. Nemrznoucí směs mění tepelnou kapacitu i nároky čerpadla.
-
-::: notes
-Chlazení odvádí teplo z procesu nebo zařízení. Volba způsobu závisí hlavně na požadované teplotě, výkonu a průběhu zatížení. Suchý chladič předává teplo z kapaliny venkovnímu vzduchu přes výměník s ventilátory. Bez odparu nemůže kapalinu ochladit pod teplotu tohoto vzduchu.
-
-Mokrá chladicí věž využívá odpar části vody. Proto může dosáhnout nižší teploty, než je teplota okolního vzduchu, ale záleží také na jeho vlhkosti. Potřebuje doplňování a úpravu vody. V okruzích vystavených mrazu lze použít nemrznoucí směs; její vlastnosti však ovlivní přenos tepla i potřebný příkon čerpadla. Pokud okolí požadovanou teplotu nezajistí, přichází v úvahu chladicí stroj.
-:::
-
-## Kompresorové chlazení a EER
-
-:::: {.columns}
-::: {.column}
-**EER = chladicí výkon / elektrický příkon**
-
-100 kW chlazení / 25 kW příkonu → EER = 4.\
-Do okolí se odvádí přibližně 125 kW: teplo z procesu i příkon.
-
-Vyšší přípustná teplota chlazené vody zpravidla snižuje nároky kompresoru.
-
-Ve výparníku chladivo odebírá teplo, kompresor zvyšuje jeho tlak a teplotu, kondenzátor předává teplo okolí a škrticí ventil tlak opět snižuje.
-:::
-::: {.column}
-![](img/chladici-okruh.svg)
-:::
-::::
-
-::: notes
-Ve výparníku chladivo přijímá teplo z chlazeného prostředí. Kompresor zvýší jeho tlak a teplotu, v kondenzátoru se teplo předá do okolí a po snížení tlaku v expanzním prvku se chladivo vrací do výparníku. Chladivový okruh je přitom oddělen od okruhu chlazené vody.
-
-Body ve schématu: 1 pára před kompresorem, 2 stlačená horká pára, 3 kapalina za kondenzátorem, 4 směs za škrticím ventilem.
-
-EER porovnává chladicí výkon s elektrickým příkonem. Odvádíme-li z procesu 100 kW při příkonu 25 kW, EER je 4. Do okolí však odchází přibližně 125 kW: teplo odebrané procesu i dodaná elektrická energie. Stroj teplo přesouvá, proto může být EER vyšší než jedna. Vyšší přípustná teplota chlazené vody obvykle snižuje nároky kompresoru. Pomáhají čisté výměníky a vhodné průtoky; izolace studeného potrubí potřebuje parotěsnou vrstvu proti kondenzaci.
-:::
-
-## Stlačený vzduch: výroba a využití
-
-:::: {.columns}
-::: {.column}
-![](img/s28-1.png)
-:::
-::: {.column}
-Pneumatické pohony, upínání, nářadí, ovládání armatur, tryskání, lakování a ofukování.
-
-**Pístový:** menší či přerušované odběry, vyšší tlaky.\
-**Šroubový:** běžný průmyslový provoz.\
-**Turbokompresor:** velké průtoky.
-
-**Požadavek na vzduch vytváří také odběr elektřiny.**
-:::
-::::
-
-::: notes
-Stlačený vzduch zajišťuje pohyb pneumatických válců, upínání dílců, pohon nářadí nebo ovládání armatur. Používá se také při otryskávání, lakování a ofukování. Vyrábí jej kompresor, obvykle poháněný elektromotorem, takže spotřeba vzduchu vytváří odběr elektřiny.
-
-Na obrázku sledujme cestu od kompresoru přes vzdušník a úpravu vzduchu do rozvodu. Vzdušník vytváří zásobu, sušička a filtry zajišťují požadovanou kvalitu; zachycený kondenzát je potřeba odvést a podle složení zpracovat. Ve strojírenství jsou běžné šroubové kompresory. Pístové se uplatňují například u menších či přerušovaných odběrů a vyšších tlaků, turbokompresory u velkých průtoků. Konkrétní provedení volíme podle průběhu odběru a požadovaných parametrů.
-:::
-
-## Tlak a výkonnost kompresoru
-
-**Rozhoduje tlak přímo u spotřebiče**\
-Na filtrech, sušičce, potrubí a armaturách vznikají tlakové ztráty; s odběrem mohou růst. Tlak se zpravidla uvádí jako přetlak.
-
-**Objemový průtok potřebuje referenční podmínky**\
-Výkonnost FAD (Free Air Delivery) vyjadřuje skutečnou dodávku přepočtenou na podmínky sání. Není to objem stlačeného vzduchu v potrubí ani automaticky normální m³.
-
-- Srovnávat lze údaje při srovnatelném tlaku a teplotě.
-- Úniky, zbytečně vysoký tlak a chod naprázdno zvyšují spotřebu elektřiny.
-
-::: notes
-Pro spotřebič je rozhodující tlak přímo v místě odběru. Na filtrech, sušičce, potrubí a armaturách vznikají tlakové ztráty, které při vyšším průtoku zpravidla rostou. Dostatečný tlak u kompresoru proto nezaručuje dostatečný tlak u vzdáleného stroje. Než zvýšíme tlak v celé soustavě, ověříme například zanesený filtr nebo nedostatečnou kapacitu konkrétní větve.
-
-Tlak se běžně udává jako přetlak vůči atmosféře. U průtoku musíme znát referenční tlak a teplotu. Výkonnost FAD vyjadřuje skutečnou dodávku kompresoru přepočtenou na podmínky sání. Není to objem stlačeného vzduchu ve výtlačném potrubí ani automaticky údaj v normálních metrech krychlových. Dodávku kompresoru a spotřebu zařízení proto porovnáváme na stejné referenční bázi. Úniky, zbytečně vysoký tlak a chod naprázdno zvyšují náklady na výrobu vzduchu.
-:::
-
-## Vlhkost a kondenzát ve stlačeném vzduchu
-
-**Stlačení samo neznamená 100% relativní vlhkost**\
-Při stlačování se vzduch zahřívá. Při následném ochlazování relativní vlhkost roste až k nasycení.
-
-Při stejné teplotě: vzduch s 50% relativní vlhkostí po zmenšení objemu na polovinu dosáhne přibližně nasycení.
-
-- Při dalším chlazení část vodní páry kondenzuje. Chladič a odlučovač odstraní teplo a kapalnou vodu.
-- Odloučení kapek neodstraní všechnu vodní páru. Další ochlazení potrubí může vytvořit nový kondenzát.
-- Důsledky: koroze, poruchy pneumatických prvků, vady výroby a při mrazu zamrzání.
-
-::: notes
-Nasávaný vzduch obsahuje vodní páru. Při stlačování roste její koncentrace, současně se však vzduch zahřívá. Bezprostředně po stlačení proto nemusí mít relativní vlhkost 100 %. Nasycení obvykle nastává až při následném ochlazování.
-
-Představme si pro zjednodušení vzduch s relativní vlhkostí 50 %: při stejné teplotě a zmenšení objemu na polovinu se přiblíží nasycení. Jakmile pak nasycený vzduch dále chladíme, část páry zkondenzuje. Chladič a odlučovač odstraní vzniklou kapalnou vodu, ale vzduch stále obsahuje vodní páru. V chladnějším potrubí proto může vzniknout další kondenzát. Ten podporuje korozi, poruchy pneumatických prvků a vady procesu; v mrazu může také zamrznout.
-:::
-
-## Úprava vzduchu a vzdušník
-
-| Prvek / parametr | Úloha |
-|---|---|
-| Kondenzační sušička | Ochladí vzduch, oddělí vodu; může jej znovu přihřát. |
-| Adsorpční sušička | Váže páru na silikagel, aktivovaný oxid hlinitý či molekulární síto; náplň se regeneruje. |
-| Tlakový rosný bod | Teplota začátku kondenzace při daném tlaku. Pod +3 °C může u vzduchu s TRB +3 °C vznikat voda. |
-| Filtry | Odstraňují částice a aerosoly; aktivní uhlí také olejové páry. |
-| Vzdušník | Vyrovnává krátkodobé rozdíly výroby a odběru; dlouhodobý nedostatek dodávky nepokryje. |
-
-::: notes
-Sušička snižuje množství vodní páry. Kondenzační sušička vzduch ochladí a vzniklou vodu oddělí. Adsorpční zachycuje páru na porézním materiálu, například silikagelu, aktivovaném oxidu hlinitém nebo molekulárním sítu, a umožňuje nižší rosný bod. Materiál je nutné regenerovat suchým vzduchem nebo teplem.
-
-Tlakový rosný bod říká, při jaké teplotě začne za daného tlaku kondenzace. Při rosném bodu +3 °C tedy další ochlazení pod tuto teplotu může vyvolat vznik vody. Filtry odstraňují částice a aerosoly, například jemné kapky oleje. Olejové páry zachycuje aktivní uhlí. Ani bezolejový kompresor neodstraňuje nečistoty přicházející se vzduchem.
-
-Vzdušník vyrovnává krátké špičky odběru, ale nenahradí dlouhodobě chybějící výkon kompresoru. Za sušičkou poskytuje zásobu již upraveného vzduchu. Kvalitu i velikost zásoby volíme podle potřeb spotřebičů.
-:::
-
-## Zásobování elektřinou a náklady
-
-**Energie a výkon nejsou totéž:** dva stroje 100 kW, každý 1 hodinu: vždy 200 kWh. Současně potřebují 200 kW; postupně pouze 100 kW.
-
-| Připojení | Technické a ekonomické důsledky |
-|---|---|
-| NN: 400 / 230 V | Zpravidla bez vlastní trafostanice; stálá distribuční platba podle hlavního jističe. |
-| VN: např. 22 kV | Vlastní transformace; k ceně distribuce přičíst pořízení, provoz, údržbu a ztráty trafostanice. |
-| VVN: např. 110 kV | Pro velké odběry; posuzuje se připojení a náklady vlastních elektrických zařízení. |
-
-::: notes
-Menší podnik bývá připojen na nízké napětí 400/230 V a zpravidla nepotřebuje vlastní transformátor. Větší podnik může odebírat na 22 kV a elektřinu si transformovat ve vlastní trafostanici. Velké areály mohou být připojeny i na 110 kV. Některé velké pohony využívají vysoké napětí přímo.
-
-Vyšší napěťová hladina může nabídnout výhodnější distribuci, ale přináší náklady na pořízení, údržbu a ztráty vlastních zařízení. Porovnáváme proto celkové náklady. Cenu silové elektřiny sjednává dodavatel, distribuční ceny stanovuje ERÚ.
-
-Vedle energie záleží na souběhu odběrů. Dva stroje o příkonu 100 kW pracující každý hodinu spotřebují celkem 200 kWh. Při současném chodu požadují 200 kW, při postupném jen 100 kW. Spotřeba energie je stejná, zatížení přípojky jiné.
-:::
-
-## Rezervovaný příkon a maximum
-
-**Příklad: rezervovaný příkon 800 kW, nejvyšší čtvrthodinový odběr v měsíci 550 kW** – platí se za příkon 800 kW a za naměřené maximum 550 kW. Snížit maximum řízením souběhu strojů se vyplatí každý měsíc. *Zdroj: ERÚ, tarifní struktura VN a VVN od 2027.*
-
-| Rezervovaný příkon | Maximální odebraný výkon – VN / VVN od 2027 |
-|---|---|
-| Dlouhodobě smluvně zajištěný rozsah odběru ve smlouvě o připojení. | Nejvyšší čtvrthodinový průměr v měsíci, naměřený a placený. |
-| NN: hlavní jistič, např. 3 × 63 A. VN / VVN: např. 800 kW. | Nic se předem nesjednává; nahradil rezervovanou kapacitu. |
-
-::: notes
-Rezervovaný příkon stanovuje dlouhodobě smluvně zajištěný rozsah odběru. Na NN jej vyjadřuje hlavní jistič, například 3 × 63 A; na VN a VVN jde o hodnotu v kW nebo MW. Podle jističe a sazby se na NN odvíjí stálá měsíční distribuční platba.
-
-Do konce roku 2026 se na VN a VVN navíc sjednávala rezervovaná kapacita (roční nebo měsíční) a platilo se za její překročení. Od 1. 1. 2027 ERÚ kapacitu zrušil: platí se cena za rezervovaný příkon a cena za maximální odebraný výkon, tedy nejvyšší čtvrthodinový průměr v měsíci. Platbu za příkon nově hradí i výrobci, kteří byli dosud osvobozeni. NN se změna netýká.
-
-Příliš vysoký rezervovaný příkon se platí zbytečně – ERÚ vyzýval podniky, aby ho do konce 2026 upravily podle skutečné potřeby.
-:::
-
-## Maximální čtvrthodinový průměr
-
-:::: {.columns}
-::: {.column}
-**P₁₅ = E₁₅ / 0,25 h**
-
-**P₁₅ = 100 kWh / 0,25 h = 400 kW**
-
-Měsíční maximum je nejvyšší z těchto průměrů. Krátká okamžitá špička není totéž co čtvrthodinové maximum.
-
-**Na VN a VVN se od 2027 platí za toto měsíční maximum (předchozí snímek).**
-:::
-::: {.column}
-| Průběh během čtvrthodiny | Odebraná energie |
-|---|---|
-| 600 kW po dobu 5 minut | 50 kWh |
-| 300 kW po dobu 10 minut | 50 kWh |
-:::
-::::
-
-::: notes
-Čtvrthodinový průměr vypočítáme z energie odebrané za daných 15 minut, kterou vydělíme čtvrt hodinou. Nejde tedy o nejvyšší okamžitý údaj příkonu.
-
-V příkladu podnik odebírá pět minut 600 kW a dalších deset minut 300 kW. První část představuje 50 kWh a druhá také 50 kWh. Celkových 100 kWh vydělíme 0,25 hodiny a dostaneme průměr 400 kW. Maximem za měsíc je nejvyšší z takto stanovených čtvrthodinových průměrů.
-
-Řízením souběhu strojů lze toto maximum omezit, i když se celková energie nezmění. Od 1. ledna 2027 se na VN a VVN za toto maximum přímo platí, místo dřívější rezervované kapacity.
-:::
-
-## Účiník a kompenzace
-
-:::: {.columns}
-::: {.column}
-Činný výkon P koná práci. Jalový výkon Q souvisí s ukládáním a vracením energie v elektrických a magnetických polích.
-
-**cos φ = P / S** (pro sinusový průběh)
-
-- Kondenzátorová kompenzace omezuje odběr jalového výkonu: menší proud a ztráty, uvolnění kapacity vedení a transformátorů.
-- VN/VVN 2026: při induktivním cos φ pod 0,95 další platba; zpoplatněna může být i dodávka jalové energie při překompenzování.
-
-**Kompenzace sama přímo nemění rezervovaný příkon ani kapacitu v kW.**
-:::
-::: {.column}
-| P = 100 kW; stejné napětí | cos φ = 0,80 | cos φ = 0,95 |
-|---|---|---|
-| Zdánlivý výkon S | 125 kVA | 105 kVA |
-| Proud | 180 A | 152 A |
-:::
-::::
-
-::: notes
-Činný výkon P se využívá k práci, teplu nebo světlu. Motory a transformátory současně potřebují magnetické pole, v němž se při střídavém proudu energie ukládá a vrací do obvodu. Tato výměna souvisí s jalovým výkonem a zvyšuje proudové zatížení.
-
-Pro sinusový průběh vyjadřuje účiník cos φ poměr činného a zdánlivého výkonu. Při stejném činném výkonu znamená nižší účiník vyšší proud. V příkladu zvýšení cos φ z 0,8 na 0,95 sníží proud přibližně ze 180 na 152 A. Klesnou ztráty v přívodu a odlehčí se transformátoru; potřebná výrobní práce zůstává stejná. Horší účiník mívají málo zatížené asynchronní motory a motory běžící naprázdno.
-
-Kondenzátorová baterie zajišťuje část výměny jalové energie místně. Regulátor její stupně připojuje i odpojuje. Na VN/VVN v roce 2026 při induktivním cos φ pod 0,95 vzniká přirážka. Příliš mnoho připojených kondenzátorů může naopak způsobit zpoplatněnou dodávku jalové energie do sítě. Kompenzace přímo nesnižuje rezervovaný příkon ani kapacitu v kW; na NN pomáhá lépe využít proudový limit jističe.
-:::
-
-## Vlastní zdroje, akumulace a záloha
-
-- Menší nákup ze sítě nemusí znamenat menší spotřebu zařízení.
-- Běžná FVE při výpadku automaticky nezálohuje; záložní provoz vyžaduje odpovídající zapojení.
-
-| Zařízení | Co rozhoduje |
-|---|---|
-| Fotovoltaika | Sluneční záření, střídač a souběh výroby se spotřebou. |
-| Kogenerace | Současná výroba elektřiny a využitelného tepla. |
-| Baterie | Výkon v kW a uložená energie v kWh. |
-| Generátor | Po spuštění může převzít vybrané odběry. |
-| UPS | Elektronický zdroj se zásobou energie, obvykle baterií; překlene výpadek např. pro řízení. |
-
-::: notes
-Vlastní zdroj posuzujeme podle průběhu výroby a potřeby podniku. U fotovoltaiky je důležitý souběh sluneční výroby s odběrem, u kogenerace také využití vznikajícího tepla. Vlastní výroba může snížit nákup ze sítě, aniž by se změnila spotřeba samotné technologie.
-
-U baterie rozlišujeme výkon v kW a kapacitu v kWh: výkon určuje, jak velký odběr pokryje, kapacita ovlivňuje dobu dodávky. Pro zálohování se používá také generátor a UPS. Generátor převezme vybrané odběry po spuštění, UPS s akumulátorem může překlenout výpadek například řídicích systémů. Běžná fotovoltaika připojená k síti sama nezaručuje napájení při jejím výpadku; záložní provoz vyžaduje odpovídající technické řešení.
-:::
-
-## Principy energetického managementu
-
-**Soustavné řízení energetické náročnosti**\
-Audit identifikuje stav a možnosti. Energetický management opatření zavádí, ověřuje jejich účinek a udržuje výsledky.
-
-- ISO 50001: systém odpovědností, postupů a zlepšování; samotný software ani certifikát nezaručuje úsporu.
-- Vymezit hranice a bilanci: palivo a teplo z něj nesčítat jako dva nezávislé vstupy.
-- Určit významná užití energie a měřit související výrobu, provozní dobu, teploty či tlaky.
-- Rozdíl hlavního a podružných měření není automaticky ztrátou.
-
-::: notes
-Energetický management je soustavná práce s měřením, cíli, odpovědností a ověřováním výsledků. Audit může odhalit příležitosti a navrhnout opatření; management zajišťuje jejich provedení a dlouhodobé udržení přínosu. ISO 50001 poskytuje rámec tohoto systému. Samotné pořízení softwaru úspory nezajistí.
-
-Nejprve stanovíme, jakou část podniku hodnotíme, a sestavíme energetickou bilanci. Pozor na dvojí započtení: nakoupený plyn a teplo vyrobené z tohoto plynu nejsou dva nezávislé energetické vstupy. Podružná měření pomohou rozlišit významné spotřeby. Rozdíl mezi hlavním měřením a součtem podružných měření ale nemusí být jen ztráta; mohou v něm být i neměřené odběry. Pro vysvětlení spotřeby potřebujeme také údaje o výrobě a provozních podmínkách.
-:::
-
-## EnPI a výchozí stav EnB
-
-**EnPI je ukazatel energetické náročnosti. Vztahuje spotřebu k tomu, co podnik skutečně dělá.**
-
-**EnPI = E / N** [kWh/kus]
-
-E: energie za stejné období; N: počet dobrých kusů.\
-Další příklady: kWh/m³ vzduchu při stejných podmínkách; EER chlazení.
-
-**EnB: výchozí stav pro porovnání**\
-Výsledek ovlivňuje objem a skladba výroby, počasí i stálá spotřeba. Normalizace přepočte výchozí spotřebu na srovnatelné podmínky; samotné kWh/kus nemusí stačit.
-
-::: notes
-EnPI (Energy Performance Indicator) je ukazatel energetické hospodárnosti. Může jít například o spotřebu elektřiny na vyrobený kus nebo na dodaný objem stlačeného vzduchu. Energie i množství produkce musí odpovídat stejnému období a stejné hodnocené části podniku. U vzduchu navíc potřebujeme srovnatelné referenční podmínky, tlak a kvalitu.
-
-EnB (Energy Baseline) je výchozí srovnávací základna. Umožňuje posoudit, zda se hospodárnost skutečně zlepšila. Samotný pokles fakturované energie nestačí: mohla klesnout výroba nebo být teplejší zima. Ani kWh na kus vždy nezohlední vše, protože stálé odběry se při menší výrobě rozpočítají na méně kusů. Normalizací tyto vlivy zohledníme. Ptáme se, kolik by původní systém spotřeboval za dnešních podmínek.
-:::
-
-## Je pokles spotřeby skutečnou úsporou?
-
-:::: {.columns}
-::: {.column}
-**Výchozí model: E = 20 000 + 4 · N**
-
-E v kWh; N je počet kusů za hodnocené období.
-
-**Porovnatelná úspora: 68 − 60 = 8 MWh.**
-
-Rozdíl 100 − 60 = 40 MWh zahrnuje také vliv nižší výroby.
-:::
-::: {.column}
-| Situace | Výroba | Spotřeba |
-|---|---|---|
-| Původní provoz | 20 000 kusů | 100 MWh |
-| Po změně | 12 000 kusů | 60 MWh |
-| Výchozí model při nové výrobě | 12 000 kusů | 68 MWh |
-:::
-::::
-
-::: notes
-Model rozděluje měsíční spotřebu na stálých 20 000 kWh a výrobní část 4 kWh na kus. Při 20 000 kusech proto původní spotřeba dosahovala 100 MWh.
-
-Po opatření podnik vyrobil jen 12 000 kusů a spotřeboval 60 MWh. Rozdíl faktur je sice 40 MWh, ale část poklesu způsobila menší výroba. Do původního modelu proto dosadíme nových 12 000 kusů: 20 000 + 4 × 12 000 = 68 000 kWh. Proti této srovnávací hodnotě je skutečná spotřeba nižší o 8 MWh. To je vyhodnocené zlepšení při zachování ostatních podmínek modelu.
-:::
-
-## PDCA – od vyhodnocení k opatřením a flexibilitě
-
-:::: {.columns}
-::: {.column}
-![](img/pdca.svg)
-:::
-::: {.column}
-**Plan:** cíle, opatření a odpovědnosti.\
-**Do:** provedení opatření.\
-**Check:** ověření výsledku.\
-**Act:** náprava a udržení zlepšení.
-
-Odstranit zbytečný provoz, optimalizovat zařízení, využít odpadní teplo. Rozlišovat úsporu energie, levnější nákup a omezení špiček.
-
-**Flexibilita mění čas odběru; nemusí šetřit energii.** Příklady: přesun nabíjení vozíků, předchlazení zásobníku, změna souběhu zařízení.
-:::
-::::
-
-::: notes
-Cyklus PDCA převádí zjištění do soustavného zlepšování. Nejprve naplánujeme opatření, odpovědnost a způsob ověření. Potom opatření provedeme, změříme výsledek vůči srovnatelnému výchozímu stavu a upravíme provozní postupy tak, aby se přínos udržel. Začít lze odstraněním zbytečné spotřeby a vhodným nastavením provozu, potom posuzovat využití odpadního tepla a investice.
-
-Propojení měření a řízení umožňuje také flexibilitu: například odložit nabíjení vozíků, předchladit zásobník nebo omezit souběh kompresorů a elektrických ohřevů. Musí přitom zůstat zachován potřebný tlak vzduchu, teplota procesu a termíny výroby. Úspora energie, levnější odběr a snížení výkonové špičky jsou různé výsledky. Přesun spotřeby může snížit náklady, aniž by snížil počet odebraných kWh.
+Diskuse: stačí jedna taková elektrárna na uložení poledního přebytku ze slunce? Kolik by jich bylo potřeba na celou noc?
 :::
 
 ## Co si zapamatovat
 
-- Energetika 4.0: decentralizovaná soustava a páteřní síť; Smart Grids × HDO.
-- Cena elektřiny a poptávka; prosumer, virtuální elektrárna, flexibilita spotřeby.
-- Teplo: požadavky na dodávku a volba teplonosného média.
-- Zemní plyn: přepočet spotřeby z m³ na MWh.
-- Chlazení: princip a ukazatel EER.
-- Stlačený vzduch: tlak, průtok (FAD), vlhkost, kvalita a úprava.
-- Elektřina: rezervovaný příkon a měsíční čtvrthodinové maximum.
-- Energetický management: PDCA, EnPI, EnB a vyhodnocování úspor.
-
-::: notes
-Podle záchytných bodů 9. cvičení (CE-cviceni-9-zachytne-body.docx).
-:::
+- **P = ρ · g · Q · H · η**; účinnost 80–90 %, protože nejde o tepelný stroj.
+- **Průtočná** – základní zatížení, výkon podle průtoku.
+- **Akumulační** – nádrž, pološpičkové a špičkové zatížení.
+- **Přečerpávací** – akumulace energie, účinnost cyklu asi 75 %.
+- **Turbíny:** Kaplan (malý spád), Francis (střední, i reverzní), Pelton (velký), Bánki (MVE).
+- **Vltavská kaskáda** – 9 přehrad, asi 750 MW; **Dlouhé stráně** – 650 MW, spád 510 m.
+- V ČR asi 3 % výroby elektřiny, ale velký význam pro regulaci sítě.
 
 ## Příště
 
-**Vodní energetika**
-
-10\. cvičení
-
-::: notes
-10. cvičení (podle revidovaného harmonogramu): vodní energetika.
-:::
+**Využívání sluneční energie**\
+11\. cvičení
 
 ## Děkuji za pozornost
 
-**What does the world's largest machine do? – Henry Richardson** (TED-Ed, YouTube)\
-<https://www.youtube.com/watch?v=YomAHwuuQEI>
+**World's Largest Batteries – Pumped Storage** (Practical Engineering, YouTube)\
+<https://youtu.be/66YRCjkxIcg>
 
-![](img/video.jpg)
+![](img/video.png)
 
 ::: notes
-Video o elektrizační soustavě jako jednom propojeném stroji: vyrovnávání výroby a spotřeby, obnovitelné zdroje, chytré řízení. Navazuje na úvodní část o Energetice 4.0 a chytrých sítích.
+Video v angličtině, 9 minut: proč síť potřebuje akumulaci a jak funguje přečerpávací elektrárna.
 :::

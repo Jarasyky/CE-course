@@ -7,372 +7,326 @@ output-file: 6cviceni-CE-Sýkora-2026
 ---
 
 <!--
-Převedeno z 6cviceni-CE-Sýkora-2026.pptx (ruční verze na NASu).
+Převedeno z 7cviceni-CE-Sýkora-2026.pptx (ruční verze na NASu).
 -->
 
-## Plán cvičení – R-C cyklus a turbína
+## Plán cvičení – jaderná elektrárna
 
 :::: {.columns}
 ::: {.column}
-- Opakování – voda a vodní pára
-- Rankin-Clausiův cyklus
-  - čtyři děje, T-s diagram, účinnost
-  - dělení podle parametrů páry, celá tepelná elektrárna
-- Virtuální exkurze – Elektrárna Ledvice
-- Turbína – ohlédnutí za exkurzí Doosan Škoda Power
-- Příklady 1–2
+- Opakování – Rankin-Clausiův cyklus
+- Tlakovodní jaderná elektrárna – tři okruhy
+  - primární, sekundární a terciální okruh
+- Virtuální exkurze – JE Temelín
+- Reaktor
+  - palivo, palivová kazeta, rychlokurz jaderné fyziky
+- Příklad 1
 :::
 ::: {.column}
 ![](img/mapa.svg)
 :::
 ::::
 
-## Opakování – voda a vodní pára
-
-**Kritický bod vody:** 22,1 MPa, ≈ 374 °C. **Mokrá pára:** var probíhá při stálé teplotě i tlaku – teplo jde na **latentní teplo**; izobary a izotermy jsou v T-s diagramu vodorovné.
-
-![](img/opakovani.png)
-
-::: notes
-Navázání na 4. cvičení: pVT plocha vody a T-s diagram. Klíčové pro dnešek: v oblasti mokré páry jsou izobary = izotermy (vodorovné).
-
-Vlevo pVT plocha vody, vpravo T-s diagram s oblastmi kapaliny, mokré a přehřáté páry.
-:::
-
-## Rankin-Clausiův cyklus
+## Opakování – Rankin-Clausiův cyklus
 
 :::: {.columns}
 ::: {.column}
-![](img/rc-schema-hodnoty.svg)
-:::
-::: {.column}
-Pracují na něm všechny parní elektrárny.
+**Dnes:** JE je také R-C cyklus – kotel nahrazuje reaktor a parogenerátor
 
-**1–2 Napájecí čerpadlo**\
-Izoentropická (adiabatická) komprese – zvýší tlak a nutí vodu proudit.
-
-**2–3 Kotel**\
-Izobarický ohřev – dodáváme teplo q~in~, voda se mění na páru.
-
-**3–4 Turbína**\
-Izoentropická expanze – pára koná práci, roztáčí rotor a generátor.
-
-**4–1 Kondenzátor**\
-Izobarická (izotermická) kondenzace – odvod nízkopotenciálního tepla q~out~.
-:::
-::::
-
-::: notes
-Na R-C cyklu pracují všechny parní elektrárny (uhelné i jaderné). Pracovní látka = voda/pára v uzavřeném okruhu. Hodnoty u bodů 1–4 patří k cyklu se sytou párou z T-s diagramu na dalších snímcích (kotel 5 MPa, kondenzátor 6 kPa).
-:::
-
-## R-C cyklus v číslech
-
-**P~síť~ = P~turbíny~ − P~čerpadla~**\
-Vakuum v kondenzátoru snižuje tlak za turbínou ⇒ pára může více expandovat ⇒ **vyšší účinnost** cyklu.
-
-| Číslo | Co znamená |
-|------------------|--------------------------------------------------------------|
-| **0,5–2 %** | výkonu turbíny spotřebuje napájecí čerpadlo – největší vlastní spotřeba elektrárny (tlak 50–200 bar) |
-| **1 000×** | naroste měrný objem páry při expanzi v turbíně (≈ 0,05 → 50 m^3^·kg^−1^) |
-| **50 → 0,001 m^3^·kg^−1^** | pára v kondenzátoru zkondenzuje na vodu ⇒ vzniká **podtlak (vakuum)** |
-
-::: notes
-Čerpadlo: 50–200 bar. Např. 1 MWe z výsledných 100 MWe jde na příkon čerpadla. Objem páry v turbíně roste z cca 0,05 na 50 m3/kg. V kondenzátoru se 50 m3/kg mění na 0,001 m3/kg vody -\> podtlak (vakuum) -\> větší expanze v turbíně -\> vyšší účinnost.
-:::
-
-## R-C cyklus v T-s diagramu
-
-![](img/rc-ts.svg)
-
-::: notes
-**1–2** čerpadlo W~pump~, **2–3** kotel Q~in~ (ohřev vody → var → přehřátí 3–3'), **3–4** turbína W~turbine~, **4–1** kondenzátor Q~out~. Plocha uvnitř cyklu = užitečná práce. **Přehřátí** páry (vpravo, 3 → 3') zvyšuje účinnost.
-
-Příklad v diagramu (ideální cyklus, parní tabulky): kotel 5 MPa, kondenzátor 6 kPa (36 °C). Se sytou párou η = 36 %, s přehřátím na 500 °C η = 39 %. Děj 1–2 není v obrázku v měřítku: čerpadlo ve skutečnosti ohřeje vodu jen asi o 0,1 °C a spotřebuje 5 kJ/kg, turbína dá 956, resp. 1 286 kJ/kg.
-
-p-V diagram je pro R-C cyklus v praxi nezajímavý; používá se T-s (případně h-s / i-s na přednáškách). Expanze 3-4 není v realitě úplně svislá kvůli ztrátám – pro naše účely nedůležité.
-:::
-
-## Účinnost a vliv kondenzace
-
-**η = W / Q~in~ = 1 − Q~out~ / Q~in~**\
-W = W~turbine~ − W~pump~; Q~in~ a Q~out~ jsou Q~1~ a |Q~2~| ze 3. cvičení
-
-**Stejně jako u Carnota (3. cv.): η~C~ = 1 − T~2~ / T~1~**\
-Účinnost roste s **vyšší teplotou přívodu** tepla a **nižší teplotou odvodu** tepla.
-
-**Proč mají tepelné elektrárny v zimě vyšší účinnost?**
-
-- Nižší tlak kondenzace ⇒ méně odvedeného nízkopotenciálního tepla Q~out~ ⇒ vyšší η.
-- V mokré páře je izobara = izoterma ⇒ tlak v kondenzátoru se řídí **teplotou chladicí vody**.
-- V zimě je chladicí voda studenější ⇒ hlubší vakuum ⇒ vyšší účinnost.
-
-::: notes
-Navázání na Carnotův cyklus ze 3. cvičení. Čím nižší tlak (teplota) kondenzace, tím méně nízkopotenciálního tepla odvedeme. V mokré páře je izobara = izoterma, proto tlak v kondenzátoru určuje teplota chladicí vody.
-:::
-
-## Dělení R-C cyklů – podkritický
-
-:::: {.columns}
-::: {.column}
-Podle parametrů **admisní páry** (vstup do turbíny, bod 3 / 3'):
-
-**Podkritický** – p < 22,1 MPa\
-klasické elektrárny; bez přehřátí (JE) i s přehřátím
-:::
-::: {.column}
-![](img/rc-podkriticky.svg)
-:::
-::::
-
-::: notes
-Dělení podle parametrů admisní páry (bod 3 nebo 3'). Podkritický bez přehřátí – parogenerátory jaderných elektráren (pára končí na křivce sytosti).
-
-Čárkovaná izobara prochází kritickým bodem K (22,1 MPa). Podkritický cyklus je pod ní, voda vře při stálé teplotě (vodorovná část). Všechny tři diagramy jsou ideální cykly bez ztrát s kondenzátorem 6 kPa a mají stejné osy; skutečné účinnosti jsou nižší. Děj 1–2 (komprese v čerpadle) není v měřítku.
-:::
-
-## Dělení R-C cyklů – nadkritický
-
-:::: {.columns}
-::: {.column}
-**Nadkritický** – p > 22,1 MPa\
-vyšší T a p ⇒ vyšší účinnost, η > 40 %
-:::
-::: {.column}
-![](img/rc-nadkriticky.svg)
-:::
-::::
-
-::: notes
-Cyklus jde nad kritickým bodem: voda se mění na páru plynule, bez varu. Po první části turbíny se pára vrací do kotle na přihřátí (5 MPa na 560 °C), jinak by na konci expanze byla příliš mokrá.
-:::
-
-## Dělení R-C cyklů – ultra-nadkritický
-
-:::: {.columns}
-::: {.column}
-**Ultra-nadkritický** – p > 30 MPa, t > 600 °C\
-nejvyšší účinnost, drahé materiály
-:::
-::: {.column}
-![](img/rc-ultranadkriticky.svg)
-:::
-::::
-
-::: notes
-Stejný princip jako nadkritický, ale s vyššími parametry. Přihřátí při 6 MPa na 620 °C.
-:::
-
-## Celá tepelná elektrárna
-
-:::: {.columns}
-::: {.column}
-![](img/elektrarna.png)
-:::
-::: {.column}
-**Navíc k R-C cyklu**
-
-- regenerace – ohřev napájecí vody odběrovou párou
-- kotel s přihřívákem
-- napájecí nádrž s odplyněním
-- kondenzátní a napájecí čerpadlo
-- chladicí okruh (věže / průtočné chlazení)
-- ucpávkový a olejový systém, regulace
-- odběry páry, kogenerace
-
-*Jen pro informaci.*
-:::
-::::
-
-::: notes
-Jen pro informaci. Ve schématu ukázat: napájecí nádrž, VT a ST/NT turbína, kondenzátní a napájecí čerpadlo, ST bypass, ucpávkový systém, generátor, kotel s přihřívákem, VT a NT regenerace, kondenzátor.
-:::
-
-## Virtuální exkurze – Elektrárna Ledvice
-
-:::: {.columns}
-::: {.column}
-**Virtuálně v elektrárně (ČEZ)**\
-Nový zdroj Elektrárny Ledvice – 660 MW, nadkritické parametry páry\
-[stránka Elektrárny Ledvice (cez.cz)](https://www.cez.cz/cs/o-cez/vyrobni-zdroje/uhelne-elektrarny-a-teplarny/uhelne-elektrarny-a-teplarny-cez-v-cr/elektrarna-ledvice-58177)
-
-**Najděte v prohlídce části R-C cyklu**
-
-- kotel (a kde se přehřívá pára)
-- turbínu – VT, ST a NT díl
-- kondenzátor a chladicí věž
-- napájecí čerpadlo a napájecí nádrž
-:::
-::: {.column}
 ![](img/rc-schema.svg)
 :::
+::: {.column}
+**η = 1 − Q~out~ / Q~in~**\
+Nižší teplota kondenzace ⇒ vyšší účinnost
+
+![](img/rc-ts-syta.svg)
+:::
 ::::
 
 ::: notes
-Virtuální prohlídka Nového zdroje Elektrárny Ledvice (ČEZ, projekt Virtuálně v elektrárně). Při prohlídce nechat studenty hledat jednotlivé části R-C cyklu.
+Navázání na 5. cvičení. R-C cyklus: 1–2 čerpadlo, 2–3 kotel, 3–4 turbína, 4–1 kondenzátor. Dnes: v jaderné elektrárně je sekundární okruh přesně tento R-C cyklus, jen kotel nahrazuje reaktor + parogenerátor.
+
+Vlevo schéma R-C cyklu, vpravo stejný cyklus se sytou párou v T-s diagramu (kotel 5 MPa, kondenzátor 6 kPa). I jaderná elektrárna pracuje se sytou párou.
 :::
 
-## Turbína – ohlédnutí za exkurzí v Doosanu
+## Tlakovodní jaderná elektrárna
 
 :::: {.columns}
 ::: {.column}
-![](img/turbina.jpg)
+![](img/tri-okruhy.svg)
 :::
 ::: {.column}
-- Parní turbína přeměňuje energii páry na **mechanickou energii**.
-- Podle tlaku páry: **VT, ST a NT** díl.
-- S poklesem tlaku roste objem páry ⇒ lopatky se prodlužují, proud se dělí do dvou směrů či do více NT dílů.
+**Tři oddělené okruhy**
 
-Delší lopatka ≠ větší výkon: **VT díl** dá ≈ 40–50 % výkonu, ST + NT díly zbylých 50–60 %.
+**Primární okruh (I. O.)**\
+Odvádí teplo z reaktoru, voda pod vysokým tlakem; předává teplo do II. O.
+
+**Sekundární okruh (II. O.)**\
+Teplem z I. O. vyrábí páru, která roztáčí turbínu – **R-C cyklus** (5. cv.).
+
+**Terciální okruh**\
+Odvádí teplo z kondenzátoru turbíny do chladicích věží.
 :::
 ::::
 
 ::: notes
-Exkurze do Doosan Škoda Power proběhla v 5. týdnu – zeptat se studentů, co viděli. VT díl vytvoří cca 40–50 % výkonu, ST a NT díly zbylých 50–60 %.
+V obrázku je primární okruh oranžový; sekundární má barvy jako R-C schéma ze 5. cvičení (pára červeně, voda tmavě modře) i stejné body 1–4; chladicí voda terciálního okruhu je světle modrá. V kompenzátoru objemu je dole primární voda a nad hladinou parní polštář, kterým se udržuje tlak v primárním okruhu. V parogenerátoru jsou trubky s primární vodou ponořené ve vodě sekundárního okruhu, nad hladinou se sbírá pára. Parogenerátor je ležatý, jak je u VVER obvyklé (západní tlakovodní reaktory ho mají stojatý).
+
+Tři okruhy. Primární: přenos tepla z aktivní zóny, voda pod vysokým tlakem nevře (Temelín 15,7 MPa, Dukovany 12,3 MPa). Sekundární: čistá demivoda, pára roztáčí turbínu. Terciální: odvádí teplo z kondenzátoru do chladicích věží. Okruhy jsou oddělené – voda z primáru (radioaktivní) se nikdy nedostane do turbíny.
 :::
 
-## Rotor a stator
+## Primární okruh
 
 :::: {.columns}
 ::: {.column}
-**Rotor** – hřídel s rotorovými lopatkami
+**15,7 MPa** – tlak v I. O. v Temelíně (Dukovany 12,3 MPa)
 
-![](img/rotor.jpg)
+**≈ 300 °C** – voda díky vysokému tlaku **nevře**
+
+**Odvádí teplo z reaktoru**
+
+- obsahuje reaktor, parogenerátor, čerpadla a kompenzátor objemu (+ barbotážní nádrž)
+- cirkuluje demivoda s kyselinou boritou (H~3~BO~3~) – bor pohlcuje neutrony a pomáhá řídit reakci
 :::
 ::: {.column}
-**Stator** – těleso se statorovými lopatkami
-
-![](img/stator.jpg)
+![](img/primar.png)
 :::
 ::::
 
 ::: notes
-Rotor = rotující část; stator = pevná část (těleso).
-
-Na rotoru je dál vyvažovací píst, příruba a ucpávky. Na statoru měření, odběry, kolíky, ucpávky, těsnění a svorníky.
+Primární okruh zajišťuje přenos tepla z aktivní zóny reaktoru. Voda je pod vysokým tlakem (Temelín 15,7 MPa, Dukovany 12,3 MPa), aby nevřela. V primárním okruhu cirkuluje demivoda s kyselinou boritou (H3BO3) pro řízení reakce – bor pohlcuje neutrony.
 :::
 
-## Stupeň turbíny a lopatky
+## Součásti primárního okruhu
 
-**Stupeň turbíny** – **statorové** lopatky páru usměrní a urychlí, **rotorové** mění její energii na kroutící moment.
+**Reaktor**\
+Srdce elektrárny – v aktivní zóně probíhá štěpná reakce, teplo přebírá voda I. O.
 
-**Lopatka** – nejmenší část: závěs (nožka), aerodynamická plocha, spojovací prvky, bandáž.
+**Parogenerátor (PG)**\
+Trubkový výměník (≈ 11 000 trubiček) – teplo z I. O. mění vodu II. O. na páru.
 
-![](img/lopatky.png)
+**Hlavní cirkulační čerpadla**\
+Udržují nepřetržitý oběh vody mezi reaktorem a parogenerátorem.
+
+**Kompenzátor objemu (KO) + barbotážní nádrž**\
+Udržuje tlak v I. O. a vyrovnává změny objemu vody s teplotou.
 
 ::: notes
-Rotorová lopatka: bandážová ucpávka, díry pro spojovací drát, aerodynamická plocha, závěs (stromečkový). Statorová lopatka: bandáž, aerodynamická plocha tvoří lopatkový kanál, závěs (T-nožka).
+Reaktor: srdce JE, štěpná reakce v aktivní zóně. Parogenerátor: jednoduchý trubkový výměník (cca 11 tisíc trubiček), voda z I. O. teče trubkami, na plášťové straně se vyrábí pára II. O. Hlavní cirkulační čerpadla: nepřetržitý oběh reaktor – PG. Kompenzátor objemu: udržuje tlak a vyrovnává objemové změny vody s teplotou (přidáním páry nebo vody). Barbotážní nádrž: pomocné řízení tlaku – sem se vypouští pára z kompenzátoru objemu.
 :::
 
-## Rotor zblízka a ucpávky
+## Sekundární a terciální okruh
 
 :::: {.columns}
 ::: {.column}
-![](img/rotor-ucpavky.png)
+**Sekundární okruh = R-C cyklus**
+
+- čistá demivoda → pára v parogenerátoru
+- pára roztáčí turbínu a generátor
+- kondenzuje v kondenzátoru, čerpadla ji vrací do PG
 :::
 ::: {.column}
-**Rotor obsahuje**
+**Terciální okruh**
 
-- uchycení lopatek, díry pro vyvažovací šrouby
-- přírubové spojky, ucpávkový systém…
+- vodní strana kondenzátoru, chladicí věže, čerpadla
+- ochlazená voda se vrací zpět, část se odpaří nebo vypustí
 
-**Hřídel**\
-Přenáší rotační pohyb z turbíny na **generátor**.
+**120 000 t/h** – průtok terciálním okruhem Temelína (≈ 33 t/s)
+
+**≈ 15 t/s** – vody proteče jednou chladicí věží
+
+**2/3** tepla z reaktoru odchází přes kondenzátor do věží (viz Příklad 1)
 :::
 ::::
 
 ::: notes
-Hřídel přenáší rotační pohyb na generátor. Rotační část je utěsněna ucpávkovým systémem (labyrintové ucpávky).
+Sekundární okruh přijímá teplo z primárního okruhu a ohřívá čistou demivodu, která se mění na páru a roztáčí turbínu napojenou na generátor. Terciální okruh odvádí teplo z kondenzátoru do chladicích věží. Temelín: průtok terciálním okruhem 120 000 t/h (\~30 t/s), jednou chladicí věží \~15 t/s.
+:::
+
+## Virtuální exkurze – JE Temelín
+
+:::: {.columns}
+::: {.column}
+**Virtuální prohlídka JE Temelín (ČEZ)**\
+2 bloky VVER 1000, tlakovodní reaktory
+
+**Najděte v prohlídce**
+
+- reaktor a kontejnment
+- parogenerátor a kompenzátor objemu
+- turbínu a generátor
+- chladicí věže
+:::
+::: {.column}
+![](img/tri-okruhy.svg)
+:::
+::::
+
+::: notes
+Virtuální prohlídka JE Temelín. Nechat studenty hledat jednotlivé části tří okruhů.
+:::
+
+## Reaktor
+
+:::: {.columns}
+::: {.column}
+**Aktivní zóna (AZ)**\
+Atomy ^235^U se štěpí zpomalenými (**moderovanými**) neutrony.
+
+**Palivo**\
+Obohacený uran: ^238^U + ≈ 4 % ^235^U (přírodní uran ≈ 0,7 % ^235^U).
+
+**Moderátor = chladivo**\
+U našich reaktorů (VVER) obojí zajišťuje **lehká voda** H~2~O.
+
+**Reaktor se skládá z**
+
+- tlakové nádoby a vnitřních komponent
+- řídicích a havarijních tyčí
+- palivových tyčí
+:::
+::: {.column}
+![](img/vver.jpg)
+:::
+::::
+
+::: notes
+V aktivní zóně se štěpí U235 zpomalenými (moderovanými) neutrony. Palivo: obohacený uran (U238 + \~4 % U235), přírodní uran má jen \~0,7 % U235. U VVER je moderátor i chladivo lehká voda. Části: tlaková nádoba, vnitřní komponenty, řídicí a havarijní tyče (bor, kadmium), palivové tyče.
+:::
+
+## Reaktor – řez
+
+![](img/reaktor-rez.png)
+
+::: notes
+Řez tlakovodním reaktorem: tlaková nádoba, aktivní zóna s palivovými a řídicími tyčemi, vstup studené (295 °C) a výstup teplé (320 °C) vody, víko se svorníky, blok ochranných trub se zapouzdřenými mechanismy řídicích tyčí a vývody měření.
+:::
+
+## Palivová kazeta a palivový proutek
+
+:::: {.columns}
+::: {.column}
+**163** palivových kazet tvoří aktivní zónu (+ 61 regulačních tyčí)
+
+**312** palivových proutků v kazetě (+ 18 vodicích trubek, 1 měřicí)
+
+**≈ 300** peletek UO~2~ v jednom proutku
+
+**Zr** – proutek je trubka ze slitiny zirkonia, plněná heliem
+:::
+::: {.column}
+![](img/kazeta.jpg)
+:::
+::::
+
+::: notes
+Aktivní zóna Temelína: 163 palivových kazet a 61 regulačních tyčí. Kazeta: 312 palivových proutků, 18 vodicích trubek pro regulační tyče, 1 centrální měřicí trubka (teplota, výkon – fluence neutronů). Proutek: trubka ze slitiny zirkonia (odolná, málo pohlcuje neutrony), \~300 peletek obohaceného uranu, vyplněno inertním plynem (helium).
+:::
+
+## Rychlokurz jaderné fyziky: kritický reaktor
+
+1 neutron ze štěpení ⇒ právě 1 další štěpení. Počet štěpení je konstantní ⇒ **stabilní výkon**.
+
+![](img/kriticky.png)
+
+::: notes
+Smyslem řízení reaktoru je udržet reakci kritickou: počet štěpení je konstantní a neroste exponenciálně (jako v jaderné bombě). Voda zpomaluje (moderuje) neutrony, regulační tyče z boru neutrony pohlcují.
+:::
+
+## Rychlokurz jaderné fyziky: podkritický reaktor
+
+1 neutron ⇒ méně než jedno další štěpení – regulační tyče pohltí neutrony, reakce utichá.
+
+Ale neutrony přímo ze štěpení ^235^U jsou jen **99,4 %** všech neutronů.
+
+![](img/podkriticky.png)
+
+::: notes
+Zasunutím regulačních tyčí se neutrony pohltí a reakce utichá. Neutrony uvolněné přímo při štěpení (okamžité) tvoří jen 99,4 % – zbytek jsou zpožděné neutrony (další snímek).
+:::
+
+## Rychlokurz jaderné fyziky: zpožděné neutrony
+
+**0,6 %** neutronů je zpožděných – vznikají z rozpadu štěpných produktů s poločasem až asi 55 s. Díky nim je reaktor řiditelný.
+
+**≈ 6 %** – zbytkový výkon hned po SCRAMu: teplo z rozpadu štěpných produktů, ne ze štěpení.
+
+![](img/zpozdene.png)
+
+::: notes
+Zbylých 0,6 % neutronů jsou zpožděné neutrony – vznikají z rozpadu štěpných produktů s poločasem až asi 55 s (brom-87; nejdelší skupina zpožděných neutronů). Díky nim je reaktor řiditelný. Při SCRAMu (Trip, rychlém odstavení) štěpení rychle ustane, ale zůstane zbytkový (reziduální) výkon cca 6 % z radioaktivního rozpadu štěpných produktů – to je jiný jev než zpožděné neutrony – proto se musí reaktor chladit i po odstavení.
 :::
 
 ## Co si zapamatovat
 
-**R-C cyklus**\
-Hlavní elektrárenský cyklus: čerpadlo → kotel → turbína → kondenzátor.
+**Primární okruh**\
+Reaktor, kompenzátor objemu (KO), parogenerátor (PG), čerpadla; vysoký tlak ⇒ voda nevře.
 
-**T-s diagram**\
-Q~in~ v kotli, Q~out~ v kondenzátoru; η = 1 − Q~out~/Q~in~. Nižší teplota kondenzace ⇒ vyšší η.
+**Sekundární okruh**\
+R-C cyklus: parogenerátor → turbína → kondenzátor → čerpadlo.
 
-**Turbína**\
-Rotor + stator, stupeň = statorové + rotorové lopatky; VT, ST a NT díl.
+**Terciální okruh**\
+Vodní strana kondenzátoru, chladicí věže, čerpadla.
+
+**Reaktor**\
+^235^U se štěpí moderovanými neutrony; voda = moderátor i chladivo; kritický reaktor ⇒ konstantní počet štěpení.
 
 ## Příklad 1
 
 :::: {.columns}
 ::: {.column}
-**Zadání:** Turbogenerátor parní elektrárny dává výkon 100 MW, napájecí čerpadlo odebírá 1,5 MW. Kotel dodává do páry tepelný výkon 260 MW. Ztráty zanedbejte. Určete:
+**Zadání:** Jeden blok JE Temelín má tepelný výkon reaktoru 3 120 MW a do sítě dodává elektrický výkon 1 080 MW. Teplo z kondenzátoru odvádí terciální okruh s průtokem chladicí vody 120 000 t/h. Ostatní ztráty zanedbejte. Určete:
 
-a) výkon dodávaný do sítě,
-b) tepelnou účinnost cyklu,
-c) tepelný výkon odváděný v kondenzátoru.
+a) účinnost bloku,
+b) tepelný výkon odváděný terciálním okruhem,
+c) o kolik °C se chladicí voda v kondenzátoru ohřeje (c = 4,18 kJ·kg^−1^·K^−1^).
 :::
 ::: {.column}
-![](img/rc-schema.svg)
+![](img/tri-okruhy.svg)
 :::
 ::::
 
 ::: notes
-Řešení: P\_síť = 100 − 1,5 = 98,5 MW; η = 98,5/260 = 37,9 %; Q\_out = 260 − 98,5 = 161,5 MW (ztráty zanedbány).
+Řešení: a) η = 1 080 / 3 120 = 0,346 = 34,6 %; b) Q\_out = 3 120 − 1 080 = 2 040 MW; c) ṁ = 120 000 000 kg / 3 600 s = 33 333 kg/s; Δt = Q\_out / (ṁ·c) = 2 040 000 kW / (33 333 · 4,18) ≈ 14,6 °C. Srovnání: uhelná elektrárna z 5. cvičení ≈ 38 % – JE má sytou páru s nižšími parametry, proto nižší účinnost.
 :::
 
 ## Příklad 1 – řešení
 
-**Zadání:** Turbogenerátor parní elektrárny dává výkon 100 MW, napájecí čerpadlo odebírá 1,5 MW. Kotel dodává do páry tepelný výkon 260 MW. Ztráty zanedbejte. Určete:
+**Zadání:** Jeden blok JE Temelín má tepelný výkon reaktoru 3 120 MW a do sítě dodává elektrický výkon 1 080 MW. Teplo z kondenzátoru odvádí terciální okruh s průtokem chladicí vody 120 000 t/h. Ostatní ztráty zanedbejte. Určete:
 
-a) výkon dodávaný do sítě,
-b) tepelnou účinnost cyklu,
-c) tepelný výkon odváděný v kondenzátoru.
+a) účinnost bloku,
+b) tepelný výkon odváděný terciálním okruhem,
+c) o kolik °C se chladicí voda v kondenzátoru ohřeje (c = 4,18 kJ·kg^−1^·K^−1^).
 
-**a)** P~síť~ = 100 − 1,5 = **98,5 MW**
+**a)** η = 1 080 / 3 120 ≈ **34,6 %**
 
-**b)** η = 98,5 / 260 ≈ **37,9 %**
+**b)** Q~out~ = 3 120 − 1 080 = **2 040 MW**
 
-**c)** Q~out~ = 260 − 98,5 = **161,5 MW**
-
-::: notes
-Řešení: P\_síť = 100 − 1,5 = 98,5 MW; η = 98,5/260 = 37,9 %; Q\_out = 260 − 98,5 = 161,5 MW (ztráty zanedbány).
-:::
-
-## Příklad 2
-
-:::: {.columns}
-::: {.column}
-**Zadání:** Pára vstupuje do turbíny o teplotě 540 °C. V létě kondenzuje při 25 °C, v zimě (studenější chladicí voda) při 15 °C. Pomocí Carnotovy účinnosti odhadněte, o kolik je cyklus v zimě účinnější.
-:::
-::: {.column}
-![](img/rc-leto-zima.svg)
-:::
-::::
+**c)** ṁ = 120 000 000 kg / 3 600 s ≈ 33 333 kg/s\
+Δt = Q~out~ / (ṁ · c) = 2 040 000 / (33 333 · 4,18) ≈ **14,6 °C**
 
 ::: notes
-V diagramu je cyklus s t~3~ = 540 °C (tlak v kotli není zadán, pro kreslení 10 MPa); body s čárkou (1', 2', 4') a čárkované čáry patří zimě, tmavší zelená plocha je práce navíc v zimě. Rozdíl mezi 15 a 25 °C je v obrázku zvětšený, jinak by obě čáry splynuly; zbytek je v měřítku (kromě dějů 1–2 a 1'–2').
-
-Řešení: η\_léto = 1 − 298,15/813,15 = 63,3 %; η\_zima = 1 − 288,15/813,15 = 64,6 %; rozdíl ≈ 1,2 procentního bodu. Skutečné účinnosti jsou kolem 40 %, trend je ale stejný.
-:::
-
-## Příklad 2 – řešení
-
-**Zadání:** Pára vstupuje do turbíny o teplotě 540 °C. V létě kondenzuje při 25 °C, v zimě (studenější chladicí voda) při 15 °C. Pomocí Carnotovy účinnosti odhadněte, o kolik je cyklus v zimě účinnější.
-
-**Léto:** η = 1 − 298,15 / 813,15 ≈ **63,3 %**
-
-**Zima:** η = 1 − 288,15 / 813,15 ≈ **64,6 %**
-
-⇒ v zimě o ≈ **1,2 p. b.** více (horní hranice – reálně η ≈ 40 %).
-
-::: notes
-Řešení: η\_léto = 1 − 298,15/813,15 = 63,3 %; η\_zima = 1 − 288,15/813,15 = 64,6 %; rozdíl ≈ 1,2 procentního bodu. Skutečné účinnosti jsou kolem 40 %, trend je ale stejný.
+Řešení: a) η = 1 080 / 3 120 = 0,346 = 34,6 %; b) Q\_out = 3 120 − 1 080 = 2 040 MW; c) ṁ = 120 000 000 kg / 3 600 s = 33 333 kg/s; Δt = Q\_out / (ṁ·c) = 2 040 000 kW / (33 333 · 4,18) ≈ 14,6 °C. Srovnání: uhelná elektrárna z 5. cvičení ≈ 38 % – JE má sytou páru s nižšími parametry, proto nižší účinnost.
 :::
 
 ## Příště
 
-Virtuální exkurze **Temelín**. **Jaderná elektrárna = také R-C cyklus:** teplo nedodává kotel, ale **parogenerátor** – pára je sytá (podkritický cyklus bez přehřátí).
+**Jaderná bezpečnost** – dohled, bezpečnostní systémy, nejvýznamnější havárie
 
 ![](img/priste.png)
 
 ## Děkuji za pozornost
 
-**How does a Steam Turbine Work?** (Lesics, YouTube)\
-<https://www.youtube.com/watch?v=SPg7hOxFItI>
+**World's Only GLASS Nuclear Reactor!** (Kyle Hill, YouTube)\
+Tlakovodní elektrárna, do které je vidět\
+<https://youtu.be/uIIcEDzYsA4>
 
 ![](img/video.png)
+
+::: notes
+Video v angličtině, 17 minut (2024). Skleněný výukový model tlakovodní elektrárny v německém Essenu v měřítku 1 : 10: reaktor, kompenzátor objemu, parogenerátor s U-trubkami a oba okruhy jsou vidět za provozu. Místo paliva hřejí elektricky vyhřívané tyče, děje v okruzích jsou ale stejné.
+
+Na modelu předvádějí i havárii Three Mile Island (zaseknutý ventil, var v reaktoru, zavádějící hladina v kompenzátoru) – na to navazuje 7. cvičení.
+
+Další část je o výcviku operátorů na simulátoru a o tom, že model po odstavení německých elektráren přišel o využití.
+:::

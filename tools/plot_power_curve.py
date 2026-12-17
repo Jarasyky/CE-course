@@ -1,7 +1,7 @@
 """Idealised power curve of a 2 MW, 80 m turbine (as at Janov) -> SVG on stdout.
 
 P = 1/2 rho Cp A v^3, capped at rated power, zero outside 4-25 m/s.
-    python3 tools/plot_power_curve.py | rsvg-convert -w 1600 -o decks/12/img/vykonova-krivka.png
+    python3 tools/plot_power_curve.py | rsvg-convert -w 1600 -o decks/11/img/vykonova-krivka.png
 """
 from math import pi
 

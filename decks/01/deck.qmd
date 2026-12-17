@@ -317,7 +317,7 @@ Práce = napětí × přenesený náboj: W = U · Q = U · I · t\
 
 **Střídavý proud**\
 Napětí a proud mohou být fázově posunuty:\
-**P = U · I · cos φ** (cos φ – účiník, 9. cv.)
+**P = U · I · cos φ** (cos φ – účiník, 8. cv.)
 
 ## Co si zapamatovat
 

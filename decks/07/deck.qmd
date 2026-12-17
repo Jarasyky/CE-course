@@ -7,155 +7,39 @@ output-file: 7cviceni-CE-Sýkora-2026
 ---
 
 <!--
-Převedeno z 7cviceni-CE-Sýkora-2026.pptx (ruční verze na NASu).
+Převedeno z 8cviceni-CE-Sýkora-2026.pptx (ruční verze na NASu).
 -->
 
-## Plán cvičení – jaderná elektrárna
+## Plán cvičení – jaderná bezpečnost
 
 :::: {.columns}
 ::: {.column}
-- Opakování – Rankin-Clausiův cyklus
-- Tlakovodní jaderná elektrárna – tři okruhy
-  - primární, sekundární a terciální okruh
-- Virtuální exkurze – JE Temelín
-- Reaktor
-  - palivo, palivová kazeta, rychlokurz jaderné fyziky
-- Příklad 1
+- Opakování – tlakovodní jaderná elektrárna
+- Bezpečnostní dohled a stupnice INES
+- Bezpečnost JE – před, při, po
+  - bezpečnostní analýzy, bezpečnostní systémy, havarijní plány
+- Nejvýznamnější jaderné havárie
+  - Jaslovské Bohunice, Three Mile Island, Fukušima, Černobyl
+- Rychlokurz jaderné fyziky II – xenon a jodová jáma
 :::
 ::: {.column}
 ![](img/mapa.svg)
 :::
 ::::
 
-## Opakování – Rankin-Clausiův cyklus
+## Opakování – tlakovodní JE
 
 :::: {.columns}
 ::: {.column}
-**Dnes:** JE je také R-C cyklus – kotel nahrazuje reaktor a parogenerátor
+**VVER** – chladivo i moderátor = lehká voda H~2~O
 
-![](img/rc-schema.svg)
-:::
-::: {.column}
-**η = 1 − Q~out~ / Q~in~**\
-Nižší teplota kondenzace ⇒ vyšší účinnost
+**≈ 6 %** – zbytkový výkon po SCRAMu, nutno dál chladit
 
-![](img/rc-ts-syta.svg)
-:::
-::::
-
-::: notes
-Navázání na 6. cvičení. R-C cyklus: 1–2 čerpadlo, 2–3 kotel, 3–4 turbína, 4–1 kondenzátor. Dnes: v jaderné elektrárně je sekundární okruh přesně tento R-C cyklus, jen kotel nahrazuje reaktor + parogenerátor.
-
-Vlevo schéma R-C cyklu, vpravo stejný cyklus se sytou párou v T-s diagramu (kotel 5 MPa, kondenzátor 6 kPa). I jaderná elektrárna pracuje se sytou párou.
-:::
-
-## Tlakovodní jaderná elektrárna
-
-:::: {.columns}
-::: {.column}
-![](img/tri-okruhy.svg)
-:::
-::: {.column}
 **Tři oddělené okruhy**
 
-**Primární okruh (I. O.)**\
-Odvádí teplo z reaktoru, voda pod vysokým tlakem; předává teplo do II. O.
-
-**Sekundární okruh (II. O.)**\
-Teplem z I. O. vyrábí páru, která roztáčí turbínu – **R-C cyklus** (6. cv.).
-
-**Terciální okruh**\
-Odvádí teplo z kondenzátoru turbíny do chladicích věží.
-:::
-::::
-
-::: notes
-V obrázku je primární okruh oranžový; sekundární má barvy jako R-C schéma ze 6. cvičení (pára červeně, voda tmavě modře) i stejné body 1–4; chladicí voda terciálního okruhu je světle modrá. V kompenzátoru objemu je dole primární voda a nad hladinou parní polštář, kterým se udržuje tlak v primárním okruhu. V parogenerátoru jsou trubky s primární vodou ponořené ve vodě sekundárního okruhu, nad hladinou se sbírá pára. Parogenerátor je ležatý, jak je u VVER obvyklé (západní tlakovodní reaktory ho mají stojatý).
-
-Tři okruhy. Primární: přenos tepla z aktivní zóny, voda pod vysokým tlakem nevře (Temelín 15,7 MPa, Dukovany 12,3 MPa). Sekundární: čistá demivoda, pára roztáčí turbínu. Terciální: odvádí teplo z kondenzátoru do chladicích věží. Okruhy jsou oddělené – voda z primáru (radioaktivní) se nikdy nedostane do turbíny.
-:::
-
-## Primární okruh
-
-:::: {.columns}
-::: {.column}
-**15,7 MPa** – tlak v I. O. v Temelíně (Dukovany 12,3 MPa)
-
-**≈ 300 °C** – voda díky vysokému tlaku **nevře**
-
-**Odvádí teplo z reaktoru**
-
-- obsahuje reaktor, parogenerátor, čerpadla a kompenzátor objemu (+ barbotážní nádrž)
-- cirkuluje demivoda s kyselinou boritou (H~3~BO~3~) – bor pohlcuje neutrony a pomáhá řídit reakci
-:::
-::: {.column}
-![](img/primar.png)
-:::
-::::
-
-::: notes
-Primární okruh zajišťuje přenos tepla z aktivní zóny reaktoru. Voda je pod vysokým tlakem (Temelín 15,7 MPa, Dukovany 12,3 MPa), aby nevřela. V primárním okruhu cirkuluje demivoda s kyselinou boritou (H3BO3) pro řízení reakce – bor pohlcuje neutrony.
-:::
-
-## Součásti primárního okruhu
-
-**Reaktor**\
-Srdce elektrárny – v aktivní zóně probíhá štěpná reakce, teplo přebírá voda I. O.
-
-**Parogenerátor (PG)**\
-Trubkový výměník (≈ 11 000 trubiček) – teplo z I. O. mění vodu II. O. na páru.
-
-**Hlavní cirkulační čerpadla**\
-Udržují nepřetržitý oběh vody mezi reaktorem a parogenerátorem.
-
-**Kompenzátor objemu (KO) + barbotážní nádrž**\
-Udržuje tlak v I. O. a vyrovnává změny objemu vody s teplotou.
-
-::: notes
-Reaktor: srdce JE, štěpná reakce v aktivní zóně. Parogenerátor: jednoduchý trubkový výměník (cca 11 tisíc trubiček), voda z I. O. teče trubkami, na plášťové straně se vyrábí pára II. O. Hlavní cirkulační čerpadla: nepřetržitý oběh reaktor – PG. Kompenzátor objemu: udržuje tlak a vyrovnává objemové změny vody s teplotou (přidáním páry nebo vody). Barbotážní nádrž: pomocné řízení tlaku – sem se vypouští pára z kompenzátoru objemu.
-:::
-
-## Sekundární a terciální okruh
-
-:::: {.columns}
-::: {.column}
-**Sekundární okruh = R-C cyklus**
-
-- čistá demivoda → pára v parogenerátoru
-- pára roztáčí turbínu a generátor
-- kondenzuje v kondenzátoru, čerpadla ji vrací do PG
-:::
-::: {.column}
-**Terciální okruh**
-
-- vodní strana kondenzátoru, chladicí věže, čerpadla
-- ochlazená voda se vrací zpět, část se odpaří nebo vypustí
-
-**120 000 t/h** – průtok terciálním okruhem Temelína (≈ 33 t/s)
-
-**≈ 15 t/s** – vody proteče jednou chladicí věží
-
-**2/3** tepla z reaktoru odchází přes kondenzátor do věží (viz Příklad 1)
-:::
-::::
-
-::: notes
-Sekundární okruh přijímá teplo z primárního okruhu a ohřívá čistou demivodu, která se mění na páru a roztáčí turbínu napojenou na generátor. Terciální okruh odvádí teplo z kondenzátoru do chladicích věží. Temelín: průtok terciálním okruhem 120 000 t/h (\~30 t/s), jednou chladicí věží \~15 t/s.
-:::
-
-## Virtuální exkurze – JE Temelín
-
-:::: {.columns}
-::: {.column}
-**Virtuální prohlídka JE Temelín (ČEZ)**\
-2 bloky VVER 1000, tlakovodní reaktory
-
-**Najděte v prohlídce**
-
-- reaktor a kontejnment
-- parogenerátor a kompenzátor objemu
-- turbínu a generátor
-- chladicí věže
+- **primární** – reaktor, parogenerátor, KO, čerpadla
+- **sekundární** – R-C cyklus: pára roztáčí turbínu
+- **terciální** – kondenzátor, chladicí věže
 :::
 ::: {.column}
 ![](img/tri-okruhy.svg)
@@ -163,170 +47,542 @@ Sekundární okruh přijímá teplo z primárního okruhu a ohřívá čistou de
 ::::
 
 ::: notes
-Virtuální prohlídka JE Temelín. Nechat studenty hledat jednotlivé části tří okruhů.
+Navázání na 6. cvičení. Naše reaktory VVER jsou tlakovodní – lehká voda je chladivo i moderátor. Tři oddělené okruhy: primární (reaktor, PG, KO, čerpadla), sekundární (R-C cyklus, turbína), terciální (kondenzátor, chladicí věže). Klíčové pro dnešek: i po odstavení (SCRAM) má reaktor zbytkový výkon cca 6 % – musí se chladit. Ztráta chlazení stojí za TMI i Fukušimou.
 :::
 
-## Reaktor
+## Bezpečnostní dohled
 
 :::: {.columns}
 ::: {.column}
-**Aktivní zóna (AZ)**\
-Atomy ^235^U se štěpí zpomalenými (**moderovanými**) neutrony.
+**Státní dozor – SÚJB**
 
-**Palivo**\
-Obohacený uran: ^238^U + ≈ 4 % ^235^U (přírodní uran ≈ 0,7 % ^235^U).
+- Státní úřad pro jadernou bezpečnost, atomový zákon č. 263/2016 Sb.
+- inspekce, povolení k umístění a provozu (licence)
+- monitorování radiační situace, havarijní připravenost
 
-**Moderátor = chladivo**\
-U našich reaktorů (VVER) obojí zajišťuje **lehká voda** H~2~O.
+**Mezinárodní dozor – MAAE (IAEA)**
 
-**Reaktor se skládá z**
-
-- tlakové nádoby a vnitřních komponent
-- řídicích a havarijních tyčí
-- palivových tyčí
+- založena 1957 z popudu OSN, sídlo ve Vídni
+- bezpečnostní standardy, inspekce, školení a technická pomoc
+- v roce 1991 prosadila stupnici INES
 :::
 ::: {.column}
-![](img/vver.jpg)
+![](img/dohled.jpg)
 :::
 ::::
 
 ::: notes
-V aktivní zóně se štěpí U235 zpomalenými (moderovanými) neutrony. Palivo: obohacený uran (U238 + \~4 % U235), přírodní uran má jen \~0,7 % U235. U VVER je moderátor i chladivo lehká voda. Části: tlaková nádoba, vnitřní komponenty, řídicí a havarijní tyče (bor, kadmium), palivové tyče.
+Státní dohled: dle atomového zákona č. 263/2016 Sb. dohlíží na bezpečný provoz JE v ČR Státní úřad pro jadernou bezpečnost (SÚJB). Dozor v oblasti radiační, jaderné, chemické a biologické ochrany; vydává povolení k umístění a provozu jaderných zařízení, schvaluje dokumentaci, sleduje ozáření obyvatelstva, eviduje jaderné materiály a zdroje ionizujícího záření. Na fotce Dana Drábová (SÚJB).
+
+Mezinárodní dohled: MAAE (IAEA) založena 1957 z popudu OSN, sídlo Vídeň. Mezinárodní zkušenosti + autorita kontrol snížily rizika na velmi nízkou míru. Aby byla veřejnost pravdivě informována (a nenaletěla na zkreslení médií), prosadila MAAE v roce 1991 stupnici INES.
 :::
 
-## Reaktor – řez
-
-![](img/reaktor-rez.png)
-
-::: notes
-Řez tlakovodním reaktorem: tlaková nádoba, aktivní zóna s palivovými a řídicími tyčemi, vstup studené (295 °C) a výstup teplé (320 °C) vody, víko se svorníky, blok ochranných trub se zapouzdřenými mechanismy řídicích tyčí a vývody měření.
-:::
-
-## Palivová kazeta a palivový proutek
+## Stupnice INES
 
 :::: {.columns}
 ::: {.column}
-**163** palivových kazet tvoří aktivní zónu (+ 61 regulačních tyčí)
+**0 – provozní odchylka**\
+bez významu pro bezpečnost
 
-**312** palivových proutků v kazetě (+ 18 vodicích trubek, 1 měřicí)
+**1–3 – nehody**\
+neohrožují okolí elektrárny
 
-**≈ 300** peletek UO~2~ v jednom proutku
-
-**Zr** – proutek je trubka ze slitiny zirkonia, plněná heliem
+**4–7 – havárie**\
+únik radioaktivity, havarijní plány (nad limit: 5–7)
 :::
 ::: {.column}
-![](img/kazeta.jpg)
+![](img/ines.png)
 :::
 ::::
 
 ::: notes
-Aktivní zóna Temelína: 163 palivových kazet a 61 regulačních tyčí. Kazeta: 312 palivových proutků, 18 vodicích trubek pro regulační tyče, 1 centrální měřicí trubka (teplota, výkon – fluence neutronů). Proutek: trubka ze slitiny zirkonia (odolná, málo pohlcuje neutrony), \~300 peletek obohaceného uranu, vyplněno inertním plynem (helium).
+INES (International Nuclear Event Scale) – 8 stupňů. Každá země musí v daném termínu hlásit událost MAAE, která ji ohodnotí podle nejhoršího dopadu.
+
+0 – událost bez významu pro bezpečnost; 1 – odchylka od normálního provozu; 2 – porucha; 3 – vážná porucha (ozáření personálu nad normu, zlomky limitu do okolí); 4 – havárie s účinky v jaderném zařízení (částečné poškození AZ); 5 – havárie s účinky na okolí (únik 100–1000 TBq, částečná evakuace); 6 – závažná havárie (velký únik, havarijní plány); 7 – velká havárie (únik na velké území, okamžité zdravotní následky).
 :::
 
-## Rychlokurz jaderné fyziky: kritický reaktor
+## Bezpečnost JE – před, při, po
 
-1 neutron ze štěpení ⇒ právě 1 další štěpení. Počet štěpení je konstantní ⇒ **stabilní výkon**.
+**Cíl:** pravděpodobnost vážné havárie pod 10^−6^ za reaktorový rok (některé projekty až 10^−7^–10^−8^)
+
+| Kdy | Co | Jak chrání |
+|----------|----------------------|----------------------------------------------------|
+| **Před** | bezpečnostní analýzy | vznikají už při projektu – deterministické a pravděpodobnostní (PSA) |
+| **Při** | bezpečnostní systémy | chrání za provozu i při poruše – pasivní a aktivní prvky |
+| **Po** | havarijní plány | když vše selže – evakuace, monitorování, informování veřejnosti |
+
+::: notes
+Bezpečnost je rozdělena do 3 hlavních částí: analýzy, které se vytváří při realizaci projektu; bezpečnostní systémy, které fungují za provozu; a havarijní plány pro případ, že vše ostatní selže.
+:::
+
+## Před – bezpečnostní analýzy
+
+:::: {.columns}
+::: {.column}
+**Deterministické analýzy**
+
+- předem definované nejhorší scénáře
+- maximální mechanické namáhání, statická bezpečnost
+- LOCA (únik chladiva), pád letadla, těžká porucha
+:::
+::: {.column}
+**Pravděpodobnostní analýzy (PSA)**
+
+- pravděpodobnost nehodových scénářů a jejich dopady
+- stromy poruch / událostí – např. výpadek čerpadla
+- cíl pod 10^−6^ (až 10^−7^–10^−8^) za reaktorový rok
+:::
+::::
+
+::: notes
+Deterministické analýzy: chování zařízení při předem stanovených nejhorších scénářích – maximální mechanické namáhání, statická bezpečnost; typicky LOCA (Loss of Coolant Accident – únik chladiva), pád letadla, těžká technická porucha. Klíčové bezpečnostní funkce musí zůstat zachovány.
+
+PSA: kvantifikují pravděpodobnost nehodových scénářů a jejich dopady pomocí stromů poruch a stromů událostí (např. výpadek čerpadla). Cíl pod 10\^-6, někdy až 10\^-7 až 10\^-8 reaktorových let. Na dalším snímku je příklad stromu poruch.
+:::
+
+## Strom poruch: co může událost způsobit?
+
+![](img/strom-poruch.svg)
+
+::: notes
+Jde se od nežádoucí události (vlevo) zpět k příčinám (vpravo). Příklad je chemický reaktor, ne jaderný; postup je stejný.
+
+„Nebo“: stačí jedna z příčin, pravděpodobnosti se (přibližně) sčítají. „A“: musí nastat obě najednou, pravděpodobnosti nezávislých příčin se násobí. Proto výbuch vyžaduje nárůst tlaku a zároveň nefunkční ochranu.
+:::
+
+## Při – bezpečnostní systémy
+
+:::: {.columns}
+::: {.column}
+**Pasivní prvky – fyzikální principy, bez energie a obsluhy**
+
+- kontejnment, biologický štít, tlaková nádoba
+- hydroakumulátory, odvod tepla atmosférou
+- závisí na projektu: geologie, tsunami, kvalita materiálů
+
+**Aktivní prvky – potřebují energii nebo člověka**
+
+- havarijní chlazení, záložní zdroje (diesel, baterie)
+- protipožární systémy, kontrola radiační situace
+- připravenost: ostraha, školení, bezletová zóna, cvičení
+:::
+::: {.column}
+![](img/systemy.jpg)
+:::
+::::
+
+::: notes
+Pasivní prvky spoléhají na fyzikální zákonitosti, nepotřebují energii ani zásah člověka: kontejnment, biologický štít, tlaková nádoba, hydroakumulátory, odvod tepla atmosférou. Závisí na kvalitě projektu – geologická stabilita lokality, odolnost proti tsunami, kvalita materiálů.
+
+Aktivní prvky potřebují energii nebo zásah člověka: havarijní chladicí okruhy a bazény, záložní zdroje (diesely, baterie), protipožární systémy, monitorování radiace. Patří sem i fyzická ostraha, školení, bezletová zóna, informování veřejnosti a bezpečnostní cvičení.
+:::
+
+## Po – havarijní plán Temelín
+
+:::: {.columns}
+::: {.column}
+**Když vše ostatní selže**
+
+- zóna havarijního plánování kolem elektrárny
+- evakuace, ukrytí, monitorování radiace
+- koordinace: elektrárna, IZS, státní správa
+- informování veřejnosti
+- pravidelná havarijní cvičení
+:::
+::: {.column}
+![](img/plan-temelin.jpg)
+:::
+::::
+
+::: notes
+Pokud vše výše selže (pravděpodobnost řádu 10\^-6 za reaktorový rok), nastupují havarijní plány – komplexní strategie s cílem minimalizovat dopady na zaměstnance, obyvatelstvo a životní prostředí. Koordinace personálu elektrárny, IZS, státních složek a veřejné správy. Evakuační postupy, monitorování radiace, záložní zdroje, kontrola úniku, informování veřejnosti. Pravidelná cvičení udržují plány aktuální. Na mapě zóna havarijního plánování JE Temelín, vpravo foto z havarijního cvičení.
+:::
+
+## Jaslovské Bohunice
+
+:::: {.columns}
+::: {.column}
+**2× INES 4** – havárie 1976 a 1977
+
+**2050** – plánovaný konec likvidace
+
+**Reaktor A-1 – první čs. jaderná elektrárna (1972)**
+
+- těžkovodní, chlazený CO~2~, výměna paliva za provozu
+- 1976 – vystřelený palivový soubor, 2 mrtví
+- 1977 – natavení paliva, tritium ve spodní vodě
+:::
+::: {.column}
+![](img/bohunice-mapa.png)
+:::
+::::
+
+::: notes
+ČSSR byla 7. státem světa s vlastní jadernou elektrárnou. Reaktor A-1 (sovětský projekt, vyroben v ČSSR, technologie Škoda Plzeň): těžkovodní, chlazený CO2, stačil přírodní uran, ale palivo se vyměňovalo za provozu. Komerční provoz od prosince 1972. Obě havárie při výměně paliva, obě INES 4.
+
+1976: palivový soubor nebyl správně zajištěn a tlak plynu ho vystřelil do reaktorového sálu; uniklý CO2 (těžší než vzduch) zaplavil spodní prostory a udusili se dva pracovníci. Dávka obyvatel do 25 km max. 0,01 µSv.
+
+1977: do kazety zapadly kuličky silikagelu, nedostatečný průtok chladiva → přehřátí a natavení paliva, kontaminace primáru, parogenerátorů i sekundáru, únik do okolí. Reaktor ukončen, likvidace do roku 2050, problémem je tritium ve spodní vodě.
+:::
+
+## Jaslovské Bohunice – reaktor A-1
+
+**12/1972** – komerční provoz; ČSSR 7. státem světa s JE
+
+**Přírodní uran** – nepotřeboval obohacené palivo
+
+**D~2~O + CO~2~** – těžká voda moderuje, oxid uhličitý chladí
+
+**Výměna paliva za chodu reaktoru**\
+Náročné na obsluhu – při ní došlo k oběma haváriím; experimentální typ, nikde jinde na světě nespuštěn.
+
+::: notes
+Československo bylo 7. státem světa, který postavil jadernou elektrárnu. Reaktor A-1 – těžkovodní reaktor chlazený oxidem uhličitým, komerční provoz od prosince 1972. Sovětská konstrukce, vyráběný pro Bohunice kompletně v ČSR (technologie Škoda Plzeň).
+
+Zařízení nepotřebovalo obohacený uran, stačil přírodní. Na druhou stranu bylo mnohem náročnější na obsluhu – mimo jiné se palivo vyměňovalo za chodu. A právě při výměně paliva se obě nehody odehrály.
+
+Stejný typ reaktoru nebyl nikde jinde na světě spuštěn – A-1 byla experimentální elektrárna, jejímž cílem bylo ověřit provozuschopnost tohoto typu.
+:::
+
+## Jaslovské Bohunice – dvě havárie
+
+:::: {.columns}
+::: {.column}
+**1976 – vystřelený palivový soubor**
+
+- těsnicí zátka kazety nebyla uzavřena
+- tlak plynu soubor vystřelil do sálu
+- CO~2~ (těžší než vzduch) zatopil spodní prostory
+- čerstvé palivo – dávka okolí max. 0,01 µSv
+:::
+::: {.column}
+**1977 – silikagel v kazetě**
+
+- kuličky zapadly mezi distanční mřížky
+- nedostatečný průtok chladiva → přehřátí a tavení paliva
+- kontaminace I. okruhu, PG i II. okruhu a okolí
+- tritium ve spodní vodě, likvidace do 2050
+:::
+::::
+
+::: notes
+1976 – při rutinní výměně paliva čerstvý palivový soubor nedosedl v aktivní zóně – těsnicí zátka kazety nebyla plnohodnotně uzavřena – a tlakem plynu byl vystřelen ven z reaktoru do reaktorového sálu. Do haly unikl CO2, který je těžší než vzduch, zatopil spodní prostory reaktorovny a udusili se tam dva pracovníci. Šlo o čerstvý článek – efektivní dávka obyvatel do 25 km max. 0,01 µSv (100 000× méně než rentgen končetiny).
+
+1977 – opět při výměně paliva. Zaměstnanci si všimli roztrženého sáčku se silikagelem (pohlcuje vlhkost z palivových tyčí při skladování), kuličky vysáli, ale několik zapadlo mezi distanční mřížky kazety. V reaktoru vlivem nedostatečného průtoku chladiva došlo k lokálnímu přehřátí a tavení paliva, natavilo se i ostatní palivo. Štěpné produkty do primárního okruhu, unikající těžkou vodou kontaminovány parogenerátory, netěsností PG i sekundární okruh a radionuklidy se dostaly do okolí. Provoz A-1 ukončen, likvidace naplánovaná do roku 2050 – problémem je tritium ve spodní vodě. Obě havárie INES 4.
+:::
+
+## Jaslovské Bohunice – dokumenty
+
+**Utajené jaderné havárie v J. Bohunicích** (Seznam Zprávy – doporučuji): [přehrát video](https://www.televizeseznam.cz/video/zahady/utajene-jaderne-havarie-v-jaslovskych-bohunicich-kousek-od-ceskych-hranic-64005941)
+
+**Jaslovské Bohunice: Utajený československý Černobyl** (YouTube): [přehrát video](https://www.youtube.com/watch?v=Cqfg4pzfMIc)
+
+![](img/bohunice-foto.jpg)
+
+::: notes
+Většina obyvatel ČSSR o elektrárně A-1 ani o haváriích nevěděla, skutečný rozsah nebyl nikdy zveřejněn. Na fotkách zavážecí stroj a pohled na A-1 před stavbou bloků VVER. V dokumentech vystupuje doc. Hezoučký z KKE (+ Drábová). Dokumenty se místy prolínají – doporučeno pustit spíše ten na Seznamu.
+:::
+
+## Three Mile Island
+
+:::: {.columns}
+::: {.column}
+**INES 5** – 1979, Pensylvánie (USA)
+
+**< 3 měsíce** – provozu TMI-2 před havárií
+
+**Největší jaderná havárie na západě**
+
+- 2 tlakovodní reaktory ~1000 MW, TMI-1 běžel dál
+- TMI-2 uspěchaně spuštěn kvůli daňové úlevě
+- [Den havárie TMI (Seznam)](https://www.televizeseznam.cz/video/slavnedny/den-havarie-jaderne-elektrarny-three-mile-island-28-brezen-152227)
+:::
+::: {.column}
+![](img/tmi.jpg)
+:::
+::::
+
+::: notes
+1979, USA (Pensylvánie) – největší jaderná havárie na západě, INES 5. Dva tlakovodní reaktory \~1000 MW. TMI-1 provozován od 1974. TMI-2 byl v provozu méně než 3 měsíce – provozovatel ho spustil 30. 12. 1978, aby ušetřil 100 mil. USD na daních.
+
+Bagatelizace jaderných havárií není jen doména „východu“ – viz dokument Seznamu (Den havárie TMI, 28. 3. 1979).
+:::
+
+## Three Mile Island – průběh havárie
+
+**Výpadek čerpadla** – čerpadlo II. O. selže, turbína se odpojí, SCRAM, otevře se pojistný ventil.\
+**Zaseknutý ventil** – zůstal otevřený, signalizace hlásí „zavřeno“, uniká chladivo.\
+**Omezené chlazení** – operátoři ručně omezí havarijní doplňování → tavení aktivní zóny.
+
+![](img/tmi-prubeh.png)
+
+::: notes
+Selhalo čerpadlo sekundárního okruhu → turbína se odpojila, primár se přestal chladit, rostl tlak a teplota. Otevřel se přetlakový ventil, reaktor odstaven (SCRAM).
+
+Ventil se ale zasekl v otevřené poloze, signalizace hlásila zavřeno – unikalo chladivo, nádrž se přeplnila a radioaktivní voda zaplavila prostor kolem reaktoru. Náhradní čerpadla byla odstavena kvůli údržbě. Reaktor měl stále zbytkový výkon \~6 %.
+
+Pára se dostala k ventilu, operátoři usoudili, že vody je příliš, a ručně vypnuli havarijní chlazení. Horní část AZ jen v páře → praskání a tavení paliva, únik radioaktivních plynů, filtry na komínech se ucpaly.
+:::
+
+## Three Mile Island – krok za krokem
+
+1. napájecí čerpadlo II. O. selže, turbína se odpojí – reaktor ještě několik sekund jede na plný výkon
+2. I. O. se nechladí: roste p a T → otevře se pojistný ventil, SCRAM
+3. ventil zůstane otevřený, signalizace hlásí „zavřeno“ – tlak klesá; havarijní napájení II. O. běží, ale jeho ventily zůstaly po údržbě zavřené (prvních 8 min)
+4. zbytkový výkon 6 % – naběhne havarijní chlazení
+5. var: kompenzátor objemu ukazuje plno – operátoři ručně omezí havarijní doplňování (HPI)
+6. AZ v páře → praskání a tavení paliva, únik plynů, ucpané filtry
+
+::: notes
+Havárie začala poměrně nevinně – službu vypovědělo čerpadlo sekundárního potrubí a turbína se automaticky odpojila. Reaktor dál pracoval na plný výkon. Zastavila se cirkulace v sekundárním okruhu, přestal se chladit primární okruh – rostl tlak a teplota. Otevřel se přetlakový pojistný ventil, to nestačilo, a tak se plně spustily havarijní tyče a reaktor se zastavil. Takové události nebyly neobvyklé.
+
+Pojistný ventil se ale zablokoval v otevřené poloze a tlak neustále klesal. Nádrž, do níž ventil ústil, se přeplnila a radioaktivní voda zaplavila prostor kolem reaktoru. Havarijní napájecí čerpadla sekundárního okruhu se rozběhla, ale ventily za nimi zůstaly po údržbě zavřené – parogenerátory byly prvních 8 minut bez vody. Signalizační světla hlásila, že ventil je uzavřen.
+
+Odstavený reaktor stále produkoval 6 % tepelného výkonu (zbytkový výkon). Zapojil se havarijní systém chlazení. Vlivem varu se kompenzátor objemu zaplnil vodou až k pojistnému ventilu – operátoři to interpretovali tak, že vody je v okruhu příliš, a ručně omezili vysokotlaké havarijní doplňování (HPI) asi 4,5 minuty po začátku havárie. Ventil uzavřeli až po 2 h 22 min. Zdroj: NRC, Backgrounder on the Three Mile Island Accident.
+
+Teplota stoupala, horní části reaktoru byly jen v páře, palivové tyče začaly praskat a tavit se. Radioaktivní plyny unikaly pod tlakem nad elektrárnu, filtry na větracích komínech se ucpaly a přestaly fungovat.
+:::
+
+## Fukušima
+
+:::: {.columns}
+::: {.column}
+**INES 7** – 2011, Japonsko
+
+**9,1** – magnitudo zemětřesení + tsunami
+
+**6 varných reaktorů (4 696 MW)**
+
+- SCRAM proběhl, tsunami zničila diesely i baterie
+- bez chlazení → tavení AZ, Zr + pára → vodík
+- výbuchy bloků 1, 3 a 4 – [video](https://www.youtube.com/watch?v=OO_w8tCn9gU), [mise MAAE](https://www.youtube.com/watch?v=QguilF9sokQ)
+:::
+::: {.column}
+![](img/fukusima.jpg)
+:::
+::::
+
+::: notes
+Fukušima Daiichi: 6 varných reaktorů, celkem 4 696 MW. Březen 2011 – zemětřesení 9,1 a tsunami. INES 7.
+
+Bloky 1–3 v provozu, 4–6 v odstávce. Po zemětřesení automatický SCRAM, vnější síť zničena → naběhly diesel generátory a chladily zbytkové teplo. Tsunami pak zničila diesely, čerpadla mořské vody, rozvody i baterie (bloky 1, 2, 4) → ztráta chlazení. Tavení AZ bloků 1–3. Nad 900 °C reaguje zirkonium povlaků s párou → vodík, který se hromadil pod střechou a vybuchl (bloky 1 a 3; blok 4 přes společnou ventilaci, i když v něm nebylo palivo).
+:::
+
+## Fukušima – krok za krokem
+
+1. zemětřesení: bloky 1–3 automaticky odstaveny (SCRAM), 4–6 v odstávce
+2. zničené rozvodné sítě → naběhnou diesel generátory, odvod zbytkového tepla funguje
+3. tsunami zničí diesely, čerpadla mořské vody, rozvody i baterie
+4. bez napájení: nefungují měřicí přístroje ani chlazení (jen blok 6 má diesel)
+5. zbytkové teplo → tavení AZ bloků 1, 2 a 3
+6. vodík → výbuchy bloků 1, 3 a 4
+
+::: notes
+V době zemětřesení byly bloky 1–3 v normálním provozu, bloky 4–6 v plánované odstávce. Při první seizmické aktivitě automatický SCRAM (ruská obdoba AZ-5) na všech blocích v provozu.
+
+Zemětřesení poškodilo rozvodné sítě – elektrárna bez vnějšího zdroje. Automaticky naběhly záložní diesel generátory a odvádělo se zbytkové teplo systémy pro odvod zbytkového tepla.
+
+Situace byla stabilní, dokud tsunami nezaplavila a nezničila diesel generátory, čerpadla mořské vody, elektrické vedení a zdroje stejnosměrného napájení (baterie bloků 1, 2 a 4). Kromě bloku 6 (vzduchem chlazený diesel přežil) byly všechny bloky bez střídavého napájení, bloky 1, 2 a 4 bez jakékoli elektřiny. Nefungovaly měřicí přístroje, bloková dozorna byla silně omezena.
+
+Postupně se ztrácely záložní systémy chlazení. Nejhorší situace na bloku 1 – protavení paliva. Tavení AZ i na blocích 2 a 3.
+:::
+
+## Fukušima – odkud se vzal vodík
+
+**Reakce zirkonia s párou nad 900 °C (exotermická)**\
+**Zr + 2 H~2~O → ZrO~2~ + 2 H~2~**
+
+| Blok | Co se stalo |
+|--------------|----------------------------------------------------------------|
+| 1 | vodík z tlakové nádoby se hromadí ve vrchním patře → výbuch |
+| 2 | výbuch bloku 1 porušil těsnost jeho střechy – vodík unikl, bez výbuchu |
+| 3 a 4 | blok 3 vybuchl; společnou ventilací vodík do bloku 4 – výbuch i bez paliva |
+
+::: notes
+Když povrchová teplota palivových proutků ze slitiny zirkonia překročí 900 °C, výrazně se zvyšuje množství exotermických reakcí zirkonia s vodní párou, při nichž vzniká oxid zirkoničitý a vodík.
+
+Vodík unikal z tlakové nádoby reaktoru a hromadil se ve vrchním patře budovy. Po dosažení výbušné koncentrace došlo k explozi a hoření – výbuch poničil vrchní patro a rozmetal trosky do okolí.
+
+Blok 2: výbuch bloku 1 porušil těsnost vrchního patra bloku 2, vodík se v něm nehromadil, a proto nevybuchl.
+
+Blok 3 vybuchl stejně jako blok 1. Měl ventilační systém propojený s blokem 4 – tam se dostal vodík a způsobil výbuch, přestože v bloku 4 nebylo palivo.
+:::
+
+## Černobyl
+
+**INES 7** – nejhorší jaderná havárie\
+**26. 4. 1986** – Ukrajina (tehdy SSSR)\
+**RBMK-1000** – grafitem moderovaný reaktor
+
+![](img/cernobyl.jpg)
+
+::: notes
+Černobyl (dnešní Ukrajina), reaktory RBMK-1000. Konec dubna 1986 – nejhorší jaderná havárie v dějinách, INES 7.
+
+Měla se provést zkouška dojezdu turbíny – zda setrvačností vyrobí elektřinu na \~45 s, než naběhnou nouzové generátory. Podmínky zkoušky spolu se sérií špatných rozhodnutí vedly k havárii (časová osa na dalších snímcích).
+:::
+
+## Černobyl – proč reaktor RBMK selhal
+
+:::: {.columns}
+::: {.column}
+**RBMK-1000 (Černobyl)**
+
+- moderátor **grafit**, voda vře přímo v kanálech
+- pára zvyšuje reaktivitu ⇒ **kladná** zpětná vazba
+- grafitové hroty tyčí reakci nejdřív urychlí
+- při nízkém výkonu nestabilní
+
+**Zacyklení:** voda → pára → vyšší reaktivita → vyšší výkon → vyšší teplota a tlak → víc páry
+:::
+::: {.column}
+**VVER (Temelín, Dukovany)**
+
+- moderátor i chladivo **voda** pod tlakem
+- pára moderuje méně ⇒ výkon klesá
+- **záporná** zpětná vazba – reakce se sama tlumí
+:::
+::::
+
+::: notes
+Fyzikální pozadí k časové ose z textu. Všechny reaktory v Černobylu byly typu RBMK-1000 – moderátor grafit, chladivo voda, která vře přímo v kanálech.
+
+Kladná zpětná vazba (z textu): voda se mění v páru – vzniká dutina, pára zvyšuje reaktivitu, ta zvyšuje tepelný výkon, roste teplota i tlak páry – zacyklení. Voda v RBMK hlavně pohlcuje neutrony, moderuje grafit – když voda zmizí, výkon roste.
+
+Chyba projektu (z textu): hroty regulačních tyčí byly opatřeny grafitem, který reakci urychluje – při zasouvání tyčí výkon nejdřív vzrostl.
+
+Nízký výkon: v oblasti malých tepelných výkonů je RBMK nestabilní, což se vědělo. Při 30 MW byl reaktor navíc otráven xenonem (viz Rychlokurz jaderné fyziky II).
+
+Srovnání s VVER: voda je moderátor i chladivo – když se změní v páru, přestane moderovat a výkon klesá (záporná zpětná vazba).
+:::
+
+## Černobyl – pátek 25. dubna
+
+| Čas | Událost |
+|------------|--------------------------------------------------------------------|
+| **13:05** | příprava zkoušky dojezdu turbíny (45 s do startu nouzových generátorů); snížen výkon, odpojeno nouzové chlazení |
+| **14:00** | dispečink žádá odklad o ~9 h – nouzové chlazení zůstává odpojené v rozporu s předpisy |
+| **16:00** | ranní směna seznámená se zkouškou odchází |
+| **23:10** | příprava znovu – unavený tým, noční směna na zkoušku nepřipravená |
+
+::: notes
+13:05 Začínají přípravy na zkoušku turbíny – smyslem bylo zjistit, zda turbína setrvačností vyrobí dost elektřiny ještě alespoň 45 s, než se spustí nouzové generátory. K tomu je nutno snížit výkon, jedna turbína je vypnuta. Zároveň je odpojen systém nouzového chlazení reaktoru, aby nezačal působit během testu.
+
+14:00 Dispečer žádá o odklad testu – blíží se svátky 1. máje, továrny potřebují dohnat plány. Test odložen o téměř 9 hodin. Systém nouzového chlazení zůstává odpojený, přestože je to v rozporu s předpisy.
+
+16:00 Ranní směna, seznámená s testem, odchází. Speciální tým elektroinženýrů zůstává.
+
+23:10 Příprava zkoušky opět začíná. Tým je unavený, střídá se odpolední a noční směna; v noční směně jsou méně zkušení operátoři, kteří se na zkoušku nepřipravovali.
+:::
+
+## Černobyl – sobota 26. dubna
+
+| Čas | Událost |
+|------------|--------------------------------------------------------------------|
+| **1:00** | výkon klesá pod 700 MW až na 30 MW – xenonová otrava; vypnuté ochrany, vytaženy téměř všechny tyče → jen 200 MW |
+| **1:23:04** | odpojena čerpadla, průtok klesá → voda se mění v páru → reaktivita a výkon rostou |
+| **1:23:40** | AZ-5: výkon 10× provozní, tyče se zasekávají, grafitové hroty reakci urychlí |
+| **1:24:00** | parní exploze zvedne ~1 000 t víko; hoří grafit, Zr + voda → vodík → 2. exploze |
+
+::: notes
+1:00 Operátoři mají problém udržet stabilní výkon, spouštějí regulační tyče, výkon klesá příliš rychle i pod zakázanou hranici 700 MW. Zapínají přídavné oběhové čerpadlo a vypínají nouzový systém řízení, aby se reaktor havarijně neodstavil. Silné ochlazování snižuje tlak a výkon klesne na 30 MW – reaktor je ve stavu xenonové otravy. V této oblasti výkonů je RBMK nestabilní. Automatické havarijní systémy byly úmyslně odpojeny. Pod tlakem vedení operátoři vytahují prakticky všechny regulační tyče – výkon se kvůli otravě xenonem podaří zvýšit jen na 200 MW, přesto se experiment zahajuje.
+
+1:23:04 Test začíná. Operátoři odpojují napájení oběhových čerpadel – poháněl je dobíhající turbogenerátor, průtok vody klesá. Absence tyčí i chladiva zvyšuje reaktivitu. Voda se mění v páru – vzniká dutina, pára zvyšuje reaktivitu, ta tepelný výkon, roste teplota i tlak – zacyklení.
+
+1:23:40 Stisknuto havarijní odstavení AZ-5. Výkon dosahuje 10násobku provozního. Tyče se zasekly kvůli deformacím palivových trubic vlivem vysokého tlaku. Hroty tyčí jsou opatřeny grafitem urychlujícím reakci – chyba projektu.
+
+1:24:00 Praskají palivové články, úlomky padají do chladicí vody, ta se mění v páru, trubky praskají. Výbuch páry zvedá tisícitunové ocelové víko – první exploze. Dovnitř vniká vzduch s kyslíkem, začíná hořet grafit. Horký kov palivových trubek reaguje s vodou – vzniká vodík, který vybuchuje – druhá exploze.
+:::
+
+## Rychlokurz jaderné fyziky II: kritický reaktor
+
+1 neutron ze štěpení ⇒ právě 1 další štěpení. Počet štěpení konstantní ⇒ **stabilní výkon**.
 
 ![](img/kriticky.png)
 
 ::: notes
-Smyslem řízení reaktoru je udržet reakci kritickou: počet štěpení je konstantní a neroste exponenciálně (jako v jaderné bombě). Voda zpomaluje (moderuje) neutrony, regulační tyče z boru neutrony pohlcují.
+Připomenutí ze 6. cvičení: kritický reaktor – jeden neutron ze štěpení vyvolá právě jedno další štěpení. Voda zpomaluje (moderuje) neutrony, regulační tyče z boru je pohlcují. Dnes přidáme xenon.
 :::
 
-## Rychlokurz jaderné fyziky: podkritický reaktor
-
-1 neutron ⇒ méně než jedno další štěpení – regulační tyče pohltí neutrony, reakce utichá.
-
-Ale neutrony přímo ze štěpení ^235^U jsou jen **99,4 %** všech neutronů.
-
-![](img/podkriticky.png)
-
-::: notes
-Zasunutím regulačních tyčí se neutrony pohltí a reakce utichá. Neutrony uvolněné přímo při štěpení (okamžité) tvoří jen 99,4 % – zbytek jsou zpožděné neutrony (další snímek).
-:::
-
-## Rychlokurz jaderné fyziky: zpožděné neutrony
-
-**0,6 %** neutronů je zpožděných – vznikají z rozpadu štěpných produktů s poločasem až asi 55 s. Díky nim je reaktor řiditelný.
-
-**≈ 6 %** – zbytkový výkon hned po SCRAMu: teplo z rozpadu štěpných produktů, ne ze štěpení.
-
-![](img/zpozdene.png)
-
-::: notes
-Zbylých 0,6 % neutronů jsou zpožděné neutrony – vznikají z rozpadu štěpných produktů s poločasem až asi 55 s (brom-87; nejdelší skupina zpožděných neutronů). Díky nim je reaktor řiditelný. Při SCRAMu (Trip, rychlém odstavení) štěpení rychle ustane, ale zůstane zbytkový (reziduální) výkon cca 6 % z radioaktivního rozpadu štěpných produktů – to je jiný jev než zpožděné neutrony – proto se musí reaktor chladit i po odstavení.
-:::
-
-## Co si zapamatovat
-
-**Primární okruh**\
-Reaktor, kompenzátor objemu (KO), parogenerátor (PG), čerpadla; vysoký tlak ⇒ voda nevře.
-
-**Sekundární okruh**\
-R-C cyklus: parogenerátor → turbína → kondenzátor → čerpadlo.
-
-**Terciální okruh**\
-Vodní strana kondenzátoru, chladicí věže, čerpadla.
-
-**Reaktor**\
-^235^U se štěpí moderovanými neutrony; voda = moderátor i chladivo; kritický reaktor ⇒ konstantní počet štěpení.
-
-## Příklad 1
+## Xenon
 
 :::: {.columns}
 ::: {.column}
-**Zadání:** Jeden blok JE Temelín má tepelný výkon reaktoru 3 120 MW a do sítě dodává elektrický výkon 1 080 MW. Teplo z kondenzátoru odvádí terciální okruh s průtokem chladicí vody 120 000 t/h. Ostatní ztráty zanedbejte. Určete:
-
-a) účinnost bloku,
-b) tepelný výkon odváděný terciálním okruhem,
-c) o kolik °C se chladicí voda v kondenzátoru ohřeje (c = 4,18 kJ·kg^−1^·K^−1^).
+![](img/xenon.png)
 :::
 ::: {.column}
-![](img/tri-okruhy.svg)
+**Štěpné produkty – „velbloudí“ křivka**\
+štěpení ^235^U dává dva vrcholy – lehčí a těžší úlomek
+
+**Nejzajímavější je řetězec končící ^135^Xe**\
+^135^Xe velmi silně pohlcuje neutrony
 :::
 ::::
 
 ::: notes
-Řešení: a) η = 1 080 / 3 120 = 0,346 = 34,6 %; b) Q\_out = 3 120 − 1 080 = 2 040 MW; c) ṁ = 120 000 000 kg / 3 600 s = 33 333 kg/s; Δt = Q\_out / (ṁ·c) = 2 040 000 kW / (33 333 · 4,18) ≈ 14,6 °C. Srovnání: uhelná elektrárna z 6. cvičení ≈ 38 % – JE má sytou páru s nižšími parametry, proto nižší účinnost.
+Štěpné produkty se řídí „velbloudí“ křivkou – dva vrcholy výtěžku (hmotnostní čísla kolem 95 a 140). Nejzajímavější je řetězec končící Xe135: Te135 → I135 → Xe135 → Cs135. Xe135 je velmi silný pohlcovač neutronů.
 :::
 
-## Příklad 1 – řešení
+## Rychlokurz jaderné fyziky II: xenon v reaktoru
 
-**Zadání:** Jeden blok JE Temelín má tepelný výkon reaktoru 3 120 MW a do sítě dodává elektrický výkon 1 080 MW. Teplo z kondenzátoru odvádí terciální okruh s průtokem chladicí vody 120 000 t/h. Ostatní ztráty zanedbejte. Určete:
+**Xenon** pohlcuje neutrony jako regulační tyč ⇒ snižuje reaktivitu.
 
-a) účinnost bloku,
-b) tepelný výkon odváděný terciálním okruhem,
-c) o kolik °C se chladicí voda v kondenzátoru ohřeje (c = 4,18 kJ·kg^−1^·K^−1^).
-
-**a)** η = 1 080 / 3 120 ≈ **34,6 %**
-
-**b)** Q~out~ = 3 120 − 1 080 = **2 040 MW**
-
-**c)** ṁ = 120 000 000 kg / 3 600 s ≈ 33 333 kg/s\
-Δt = Q~out~ / (ṁ · c) = 2 040 000 / (33 333 · 4,18) ≈ **14,6 °C**
+![](img/xenon-reaktor.png)
 
 ::: notes
-Řešení: a) η = 1 080 / 3 120 = 0,346 = 34,6 %; b) Q\_out = 3 120 − 1 080 = 2 040 MW; c) ṁ = 120 000 000 kg / 3 600 s = 33 333 kg/s; Δt = Q\_out / (ṁ·c) = 2 040 000 kW / (33 333 · 4,18) ≈ 14,6 °C. Srovnání: uhelná elektrárna z 6. cvičení ≈ 38 % – JE má sytou páru s nižšími parametry, proto nižší účinnost.
+Xenon v aktivní zóně funguje podobně jako regulační tyč – pohlcuje neutrony, a tím snižuje reaktivitu. Při ustáleném provozu je jeho koncentrace v rovnováze (vzniká z jódu a zároveň vyhořívá pohlcováním neutronů).
 :::
+
+## Jodová jáma / otrava xenonem
+
+:::: {.columns}
+::: {.column}
+![](img/jodova-jama.png)
+:::
+::: {.column}
+**Po snížení výkonu**
+
+- ^135^Xe dál vzniká z ^135^I
+- neutrony ho už „nespalují“
+- koncentrace roste ⇒ reaktor nejde znovu najet
+
+**Černobyl**\
+otrava při 30 MW ⇒ obsluha vytáhla téměř všechny tyče
+:::
+::::
+
+::: notes
+Po snížení výkonu nebo odstavení vzniká Xe135 dál z rozpadu I135, ale už neubývá pohlcováním neutronů → koncentrace xenonu roste (maximum zhruba po 10 hodinách) a reaktor nelze krátkodobě znovu najet – jodová jáma.
+
+Souvislost s Černobylem: po poklesu na 30 MW byl reaktor otráven xenonem. Aby obsluha výkon zvedla, vytáhla téměř všechny regulační tyče – reaktor tak ztratil rezervu pro bezpečné odstavení.
+:::
+
+## Co si zapamatovat
+
+**Dohled**\
+SÚJB (ČR) a MAAE (svět); stupnice INES 0–7, havárie od stupně 4.
+
+**Před – při – po**\
+Analýzy, pasivní a aktivní bezpečnostní prvky, havarijní plány.
+
+**Havárie**\
+Bohunice INES 4, TMI 5, Fukušima 7, Černobyl 7.
+
+**Společný jmenovatel**\
+Zbytkové teplo je nutné odvádět i po odstavení; havárie = řetězec selhání techniky i lidí.
 
 ## Příště
 
-**Jaderná bezpečnost** – dohled, bezpečnostní systémy, nejvýznamnější havárie
+**Podniková energetika a Energetika 4.0**\
+průmysl 4.0, smart grids, energetické hospodářství podniků, energetický management
 
-![](img/priste.png)
+::: notes
+8. cvičení (podle revidovaného harmonogramu): podniková energetika a Energetika 4.0.
+:::
 
 ## Děkuji za pozornost
 
-**World's Only GLASS Nuclear Reactor!** (Kyle Hill, YouTube)\
-Tlakovodní elektrárna, do které je vidět\
-<https://youtu.be/uIIcEDzYsA4>
+**Why Chernobyl Exploded – The Real Physics Behind The Reactor** (Scott Manley, YouTube)\
+<https://www.youtube.com/watch?v=q3d3rzFTrLg>
 
 ![](img/video.png)
-
-::: notes
-Video v angličtině, 17 minut (2024). Skleněný výukový model tlakovodní elektrárny v německém Essenu v měřítku 1 : 10: reaktor, kompenzátor objemu, parogenerátor s U-trubkami a oba okruhy jsou vidět za provozu. Místo paliva hřejí elektricky vyhřívané tyče, děje v okruzích jsou ale stejné.
-
-Na modelu předvádějí i havárii Three Mile Island (zaseknutý ventil, var v reaktoru, zavádějící hladina v kompenzátoru) – na to navazuje 8. cvičení.
-
-Další část je o výcviku operátorů na simulátoru a o tom, že model po odstavení německých elektráren přišel o využití.
-:::

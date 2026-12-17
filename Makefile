@@ -1,9 +1,9 @@
 # Usage:
-#   make N=9            render deck 9 to pptx + pdf in _output/decks/09/
-#   make publish N=9    copy deck 9's pptx + pdf to the NAS lesson folder
+#   make N=8            render deck 8 to pptx + pdf in _output/decks/08/
+#   make publish N=8    copy deck 8's pptx + pdf to the NAS folder of week 9
 #                       (refuses to overwrite files already there; FORCE=1 to overwrite)
 #   make figures N=2    redraw deck 2's generated figures (figures/cv02.py -> decks/02/img/*.svg)
-#   make update         once a year: new data for the figures, suggestions for cv9, rebuild deck 10
+#   make update         once a year: new data for the figures, suggestions for cv8, rebuild deck 9
 #   make template       rebuild templates/zcu-reference.pptx (ZČU/FST style)
 
 NAS      := $(HOME)/nas/02_Projects/12_PhD/Teaching/CE
@@ -11,6 +11,8 @@ TEMPLATE := templates/zcu-reference.pptx
 
 N  ?=
 NN := $(shell printf '%02d' $(N) 2>/dev/null)
+# NAS folders follow the schedule weeks; week 5 is the excursion, so deck 5 goes to week 6
+WEEK := $(shell [ -n "$(N)" ] && [ $(N) -ge 5 ] && echo $$(($(N) + 1)) || echo $(N))
 OUT := _output/decks/$(NN)
 
 .PHONY: deck figures update publish template clean check-n
@@ -29,16 +31,16 @@ update:
 publish: check-n
 	@mountpoint -q $(HOME)/nas || { echo "NAS not mounted: run 'mount ~/nas'"; exit 1; }
 	@for f in $(OUT)/*.pptx $(OUT)/*.pdf; do \
-	  t="$(NAS)/$(N)/$$(basename "$$f")"; \
+	  t="$(NAS)/$(WEEK)/$$(basename "$$f")"; \
 	  if [ -e "$$t" ] && [ "$(FORCE)" != 1 ]; then echo "exists: $$t (FORCE=1 to overwrite)"; exit 1; fi; \
 	done
-	cp $(OUT)/*.pptx $(OUT)/*.pdf $(NAS)/$(N)/
+	cp $(OUT)/*.pptx $(OUT)/*.pdf $(NAS)/$(WEEK)/
 
 $(TEMPLATE) template:
 	python3 -I tools/make_reference.py $(TEMPLATE)
 
 check-n:
-	@test -n "$(N)" || { echo "set N, e.g. make N=9"; exit 1; }
+	@test -n "$(N)" || { echo "set N, e.g. make N=8"; exit 1; }
 
 clean:
 	rm -rf _output .quarto

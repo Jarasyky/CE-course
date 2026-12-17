@@ -2,10 +2,10 @@
 # requires-python = "==3.12.*"
 # dependencies = ["matplotlib==3.10.*", "numpy==2.*"]
 # ///
-"""Course map for the plan slide of every deck: the twelve lessons in a column, today's highlighted,
-arrows from the lessons it builds on, each labelled with what it takes from them. cv12 also gets the whole map.
+"""Course map for the plan slide of every deck: the eleven lessons in a column, today's highlighted,
+arrows from the lessons it builds on, each labelled with what it takes from them. cv1 and cv11 also get the whole map.
 
-    uv run figures/mapa.py        -> decks/NN/img/mapa.svg (and decks/12/img/mapa-cela.svg)
+    uv run figures/mapa.py        -> decks/NN/img/mapa.svg (and decks/01 and 11/img/mapa-cela.svg)
 """
 import numpy as np
 
@@ -13,23 +13,23 @@ import scheme as sch
 from style import COLD, GREY, INK, save
 
 LESSONS = {1: "Jednotky a veličiny", 2: "Ideální plyn, 1. věta", 3: "Tepelné stroje, 2. věta", 4: "Mechanika tekutin",
-           5: "Exkurze Doosan", 6: "R-C cyklus a turbína", 7: "Jaderná elektrárna", 8: "Jaderná bezpečnost",
-           9: "Podniková energetika", 10: "Vodní elektrárny", 11: "Sluneční energie", 12: "Větrné elektrárny"}
-DECKS = [1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12]
+           5: "R-C cyklus a turbína", 6: "Jaderná elektrárna", 7: "Jaderná bezpečnost",
+           8: "Podniková energetika", 9: "Vodní elektrárny", 10: "Sluneční energie", 11: "Větrné elektrárny"}
+DECKS = list(LESSONS)               # the excursion to Doosan (week 5) has no number
 
 # what a lesson takes from the earlier ones; the same words stand on the slides as "(N. cv.)"
 LINKS = {2: {1: "tlak, teplo, práce"},
          3: {2: "1. věta, izoděje"},
          4: {1: "tlak p = F / S", 2: "ideální plyn"},
-         6: {3: "Carnot, T-s diagram", 4: "voda a pára", 5: "turbína"},
-         7: {6: "R-C cyklus"},
-         8: {7: "reaktor, tři okruhy"},
-         9: {1: "Q = m · c · Δt", 4: "sytá pára"},
-         10: {4: "kontinuita", 6: "stupeň turbíny", 7: "blok Temelína", 9: "akumulace"},
-         11: {3: "Carnotova účinnost", 6: "R-C cyklus (CSP)", 7: "blok Temelína", 9: "teplovodní soustava"},
-         12: {4: "kontinuita, Bernoulli", 7: "blok Temelína", 11: "hodiny na plný výkon"}}
+         5: {3: "Carnot, T-s diagram", 4: "voda a pára"},
+         6: {5: "R-C cyklus"},
+         7: {6: "reaktor, tři okruhy"},
+         8: {1: "Q = m · c · Δt", 4: "sytá pára"},
+         9: {4: "kontinuita", 5: "stupeň turbíny", 6: "blok Temelína", 8: "akumulace"},
+         10: {3: "Carnotova účinnost", 5: "R-C cyklus (CSP)", 6: "blok Temelína", 8: "teplovodní soustava"},
+         11: {4: "kontinuita, Bernoulli", 6: "blok Temelína", 10: "hodiny na plný výkon"}}
 
-ROW, TOP, X0, W = .385, 4.78, .82, 2.45
+ROW, TOP, X0, W = .385, 4.59, .82, 2.45
 SIZE = (5.3, 4.95)          # row pitch, first row, left edge and width of a box [in]
 
 
@@ -59,17 +59,17 @@ def draw(today, links, name):
     target = today if today else max(links, default=0)
     for i, n in enumerate(sorted(links, reverse=True)):            # brackets on the left, the nearest lesson innermost
         bracket(a, n, target, .2 + .17 * i, i * .05)
-    save(fig, today if today else 12, name)
+    save(fig, today if today else 11, name)
 
 
 def whole(deck):
     """The whole course for the last lesson: every lesson with the one it mainly builds on."""
     fig, a = sch.canvas(*SIZE)
-    main = {2: 1, 3: 2, 4: 2, 6: 3, 7: 6, 8: 7, 9: 4, 10: 4, 11: 9, 12: 4}
-    why = {2: "tlak, teplo, práce", 3: "1. věta", 4: "ideální plyn", 6: "Carnot a T-s diagram", 7: "R-C cyklus", 8: "reaktor",
-           9: "sytá pára", 10: "kontinuita", 11: "teplovodní soustava", 12: "kontinuita, Bernoulli"}
+    main = {2: 1, 3: 2, 4: 2, 5: 3, 6: 5, 7: 6, 8: 4, 9: 4, 10: 8, 11: 4}
+    why = {2: "tlak, teplo, práce", 3: "1. věta", 4: "ideální plyn", 5: "Carnot a T-s diagram", 6: "R-C cyklus", 7: "reaktor",
+           8: "sytá pára", 9: "kontinuita", 10: "teplovodní soustava", 11: "kontinuita, Bernoulli"}
     for n, title in LESSONS.items():
-        sch.box(a, X0, y(n) - .15, W, .3, .08, fc="#E3F1F9" if n != 5 else "white", ec=COLD if n != 5 else "#C8C8C8", lw=1.4)
+        sch.box(a, X0, y(n) - .15, W, .3, .08, fc="#E3F1F9", ec=COLD, lw=1.4)
         sch.label(a, X0 + .12, y(n), f"{n}", 12, ha="left", weight="bold"); sch.label(a, X0 + .42, y(n), title, 12, ha="left")
         if n in why:
             sch.label(a, X0 + W + .1, y(n), f"← {main[n]}: {why[n]}", 11, ha="left", color=COLD)
@@ -78,4 +78,4 @@ def whole(deck):
 
 for d in DECKS:
     draw(d, LINKS.get(d, {}), "mapa")
-whole(1); whole(12)
+whole(1); whole(11)

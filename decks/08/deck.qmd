@@ -3,586 +3,944 @@ title: "KKE/CE – Člověk a Energie"
 subtitle: |
   ZS 2026/2027\
   8. cvičení
+date: 2026-11-24
 output-file: 8cviceni-CE-Sýkora-2026
 ---
 
 <!--
-Převedeno z 8cviceni-CE-Sýkora-2026.pptx (ruční verze na NASu).
+Obsah převzat z ce_cv9_prezentace.pptx a ce_cv9_podklady.docx (Lukáš Richter),
+přeneseno do šablony ZČU. Obrázky sNN-* = snímek NN původní prezentace.
 -->
 
-## Plán cvičení – jaderná bezpečnost
+## Plán cvičení – podniková energetika
 
 :::: {.columns}
 ::: {.column}
-- Opakování – tlakovodní jaderná elektrárna
-- Bezpečnostní dohled a stupnice INES
-- Bezpečnost JE – před, při, po
-  - bezpečnostní analýzy, bezpečnostní systémy, havarijní plány
-- Nejvýznamnější jaderné havárie
-  - Jaslovské Bohunice, Three Mile Island, Fukušima, Černobyl
-- Rychlokurz jaderné fyziky II – xenon a jodová jáma
+- Opakování – jaderná bezpečnost
+- Průmysl 4.0 a Energetika 4.0
+  - chytré sítě, prosumer, virtuální elektrárna, HDO
+- Energetické hospodářství podniku
+  - teplo, zemní plyn, chlazení, stlačený vzduch, elektřina
+- Energetický management
+  - EnPI, EnB, PDCA
 :::
 ::: {.column}
 ![](img/mapa.svg)
 :::
 ::::
 
-## Opakování – tlakovodní JE
+## Opakování – jaderná bezpečnost
+
+**Dohled** – SÚJB (ČR) a MAAE (svět); stupnice INES 0–7, havárie od stupně 4.
+
+**Před – při – po** – analýzy, pasivní a aktivní bezpečnostní prvky, havarijní plány.
+
+**Havárie** – Bohunice INES 4, TMI 5, Fukušima 7, Černobyl 7.
+
+**Společný jmenovatel** – zbytkové teplo je nutné odvádět i po odstavení; havárie = řetězec selhání techniky i lidí.
+
+::: notes
+Navázání na 7. cvičení.
+:::
+
+## Průmysl 4.0
+
+- 4\. průmyslová revoluce: digitalizace a automatizace výroby; kyberneticko-fyzikální systémy.
+- Propojení strojů, měření a řízení; změna pracovních činností a kvalifikace.
+
+![](img/prumyslove-revoluce.svg)
+
+::: notes
+Obrázek ukazuje přechod od mechanizace přes hromadnou výrobu a automatizaci k digitálně propojené výrobě. Průmysl 4.0 spojuje fyzická zařízení s měřením, výpočetními systémy a řízením. Takové propojení označujeme jako kyberneticko-fyzikální systém: senzory zjišťují stav zařízení a řídicí systém podle těchto informací ovlivňuje jeho činnost.
+
+Jednotlivé celky, například výrobní linka nebo kompresorovna, mohou ve vymezeném rozsahu rozhodovat samostatně a spolupracovat s ostatními. Digitalizace umožňuje také automatickou diagnostiku nebo hlášení problémů. Mění přitom nároky na pracovníky: některé opakované činnosti přebírají stroje, současně vznikají úkoly vyžadující jinou nebo vyšší kvalifikaci.
+:::
+
+## Prostředky, přínosy a rizika
+
+**Přínosy:** úspora času a zdrojů, vyšší flexibilita firem; možnost omezit negativní vlivy.
+
+**Rizika a nevýhody:** kybernetické útoky, zneužití dat; potřeba kvalitní sítě a hardwaru.
+
+| Prostředek | Využití |
+|---|---|
+| Internet věcí | Zařízení, senzory a řídicí jednotky si vyměňují data. |
+| Internet služeb | Vzdálená diagnostika, analýza dat a cloudové služby. |
+| Digitální ekonomika | Přesun vybraných činností do digitálního prostředí. |
+
+::: notes
+Internet věcí propojuje samotná zařízení. Senzory a řídicí jednotky si předávají informace a umožňují sledování i ovládání na dálku. Internet služeb na těchto datech staví služby, například vzdálenou diagnostiku nebo analýzu provozu. Mohou využívat cloud, tedy vzdálené výpočetní prostředky a úložiště. Digitální ekonomika je širší pojem pro přesun činností a služeb do digitálního prostředí.
+
+Přínosem může být úspora času, nákladů a zdrojů i pružnější výroba. Výsledek ale závisí na kvalitě dat, spolehlivosti komunikace a vhodném řízení. Propojení zařízení současně vytváří požadavky na ochranu dat a zabezpečení proti kybernetickým útokům.
+:::
+
+## Energetika 4.0
+
+**Myšlenka Průmyslu 4.0 přenesená do energetiky**\
+Digitalizace, měření, komunikace a řízení propojují výrobu, sítě, akumulaci a spotřebu do jednoho koordinovaného systému.
+
+- Od centralizované k decentralizované výrobě: mnoho menších, často obnovitelných zdrojů blízko spotřeby.
+- Odběratel se z pasivního spotřebitele mění v aktivního účastníka – prosumer, akumulace, flexibilita.
+- Páteřní síť propojuje oblasti; chytré sítě koordinují zdroje a spotřebu.
+
+::: notes
+Energetika 4.0 přenáší principy Průmyslu 4.0 – propojení, měření a automatizované řízení – do výroby, přenosu a spotřeby energie. Soustava už není jen jednosměrný tok od velkých elektráren k odběratelům: přibývá menších zdrojů, akumulace a odběratelů, kteří sami vyrábějí nebo přizpůsobují spotřebu. Aby taková soustava fungovala spolehlivě, potřebuje informace o stavu výroby, spotřeby a sítě a možnost je koordinovaně řídit.
+:::
+
+## Energetika 4.0 a chytré sítě
 
 :::: {.columns}
 ::: {.column}
-**VVER** – chladivo i moderátor = lehká voda H~2~O
-
-**≈ 6 %** – zbytkový výkon po SCRAMu, nutno dál chladit
-
-**Tři oddělené okruhy**
-
-- **primární** – reaktor, parogenerátor, KO, čerpadla
-- **sekundární** – R-C cyklus: pára roztáčí turbínu
-- **terciální** – kondenzátor, chladicí věže
+![](img/s04-1.png)
 :::
 ::: {.column}
-![](img/tri-okruhy.svg)
+**Páteřní síť**\
+Přenosová vedení, rozvodny a transformátory propojují velké zdroje, jednotlivé oblasti a distribuční sítě. Umožňuje přenos velkých výkonů a spolupráci oblastí při nedostatku i přebytku výroby.
+
+**Smart Grids – chytré sítě**\
+Pomocí měření, komunikace a řízení koordinují zdroje, spotřebiče a akumulaci. Propojují fyzickou energetickou síť s informační sítí a umožňují reagovat na změny výroby a spotřeby.
+
+**Páteřní a lokální chytré sítě se doplňují; podle vize Energetiky 4.0 postupně klesá podíl centrální výroby.**
 :::
 ::::
 
 ::: notes
-Navázání na 7. cvičení. Naše reaktory VVER jsou tlakovodní – lehká voda je chladivo i moderátor. Tři oddělené okruhy: primární (reaktor, PG, KO, čerpadla), sekundární (R-C cyklus, turbína), terciální (kondenzátor, chladicí věže). Klíčové pro dnešek: i po odstavení (SCRAM) má reaktor zbytkový výkon cca 6 % – musí se chladit. Ztráta chlazení stojí za TMI i Fukušimou.
+Páteřní síť propojuje velké zdroje a jednotlivé oblasti. Umožňuje například přenést elektřinu z oblasti s přebytkem výroby tam, kde právě chybí. Tvoří ji fyzická zařízení – vedení, rozvodny a transformátory.
+
+Smart Grids využívají informace o výrobě, spotřebě a stavu zařízení k jejich koordinovanému řízení. Fyzickou síť tak doplňuje měření, komunikace a řízení. Páteřní síť a chytré sítě proto nejsou dvě oddělené alternativy: chytré řízení se uplatňuje v přenosové i distribuční soustavě.
+
+Podle uvedené vize Energetiky 4.0 postupně roste podíl decentralizované výroby. Páteřní síť však nadále umožňuje spolupráci oblastí a vyrovnávání jejich přebytků a nedostatků.
 :::
 
-## Bezpečnostní dohled
+## Centralizovaná a decentralizovaná výroba
 
 :::: {.columns}
 ::: {.column}
-**Státní dozor – SÚJB**
-
-- Státní úřad pro jadernou bezpečnost, atomový zákon č. 263/2016 Sb.
-- inspekce, povolení k umístění a provozu (licence)
-- monitorování radiační situace, havarijní připravenost
-
-**Mezinárodní dozor – MAAE (IAEA)**
-
-- založena 1957 z popudu OSN, sídlo ve Vídni
-- bezpečnostní standardy, inspekce, školení a technická pomoc
-- v roce 1991 prosadila stupnici INES
+![](img/s05-1.png)
 :::
 ::: {.column}
-![](img/dohled.jpg)
+**Centralizovaná výroba**\
+Výroba je soustředěna do menšího počtu velkých elektráren. Elektřina proudí přes přenosovou a distribuční síť k odběratelům.
+
+**Decentralizovaná výroba**\
+Výroba je rozložena mezi mnoho menších, ideálně obnovitelných zdrojů, často blízko spotřeby – například podnikové fotovoltaiky nebo kogenerační jednotky. Lokální celky mohou podle okamžité bilance elektřinu ze sítě odebírat nebo do ní dodávat.
+
+**Prosumer elektřinu spotřebovává i vyrábí. Consumer = spotřebitel; prosumer = spotřebitel i výrobce.**
 :::
 ::::
 
 ::: notes
-Státní dohled: dle atomového zákona č. 263/2016 Sb. dohlíží na bezpečný provoz JE v ČR Státní úřad pro jadernou bezpečnost (SÚJB). Dozor v oblasti radiační, jaderné, chemické a biologické ochrany; vydává povolení k umístění a provozu jaderných zařízení, schvaluje dokumentaci, sleduje ozáření obyvatelstva, eviduje jaderné materiály a zdroje ionizujícího záření. Na fotce Dana Drábová (SÚJB).
+Vlevo na obrázku je výroba soustředěna do menšího počtu velkých elektráren. Elektřina od nich putuje přes sítě k odběratelům. Vpravo je výroba rozložena mezi mnoho menších zdrojů, často přímo u spotřeby. Patří sem například podniková fotovoltaika nebo kogenerační jednotka. Decentralizovaný zdroj ale přitom nutně nemusí být obnovitelný.
 
-Mezinárodní dohled: MAAE (IAEA) založena 1957 z popudu OSN, sídlo Vídeň. Mezinárodní zkušenosti + autorita kontrol snížily rizika na velmi nízkou míru. Aby byla veřejnost pravdivě informována (a nenaletěla na zkreslení médií), prosadila MAAE v roce 1991 stupnici INES.
+Podnik s vlastní výrobou může být prosumerem, tedy výrobcem i spotřebitelem. Vyrobenou elektřinu využívá pro své stroje; při nedostatku odebírá ze sítě a případné přebytky může dodávat do sítě.
+
+Centralizovaná a decentralizovaná výroba v soustavě spolupracují. S větším počtem aktivních odběratelů se mění velikost i směr toků elektřiny, což zvyšuje požadavky na měření a koordinované řízení.
 :::
 
-## Stupnice INES
+## Role maloodběratele ve Smart Grids
+
+- **Aktivní spotřebitel** – díky průběhovému měření vidí svou spotřebu a může ji využívat účinněji.
+- **Výrobce (prosumer)** – vlastní fotovoltaika nebo jiný zdroj; přebytky dodává do sítě.
+- **Akumulace** – domácí baterie, elektromobil nebo zásobník tepla uchovají energii na později.
+- **Flexibilita** – přesouvá spotřebu podle ceny a potřeb sítě, např. ohřev vody nebo nabíjení auta.
+- **Součást virtuální elektrárny** – jeho řiditelná zařízení mohou být řízena společně s dalšími.
+
+::: notes
+Maloodběratel, tedy domácnost nebo malá firma, už nemusí být jen pasivním spotřebitelem. S průběhovým měřením a vhodnou smlouvou může reagovat na ceny, s vlastním zdrojem se stává prosumerem a s baterií nebo zásobníkem tepla může energii uchovat. Řiditelná zařízení mnoha maloodběratelů lze sdružit a řídit společně – navenek pak vystupují jako jeden celek, virtuální elektrárna.
+:::
+
+## Chytré sítě v ČR – implementace
+
+**NAP SG: 2015 → 2019–2030 → aktualizace 2025–2030**
+
+**Integrace nových prvků**\
+Decentralizované zdroje, akumulace a elektromobilita.
+
+**Aktivní zákazník**\
+Dostupné informace, účinnější spotřeba a zapojení do trhu.
+
+**Spolehlivost a bezpečnost**\
+Kvalita dodávky, obnova po výpadku a odolnost sítě včetně kybernetické bezpečnosti.
+
+::: notes
+Rozvoj chytrých sítí v ČR zastřešuje Národní akční plán pro chytré sítě, zkráceně NAP SG. První plán byl schválen v roce 2015, následovala aktualizace pro období 2019–2030 a poté aktualizace pro roky 2025–2030.
+
+Jeho cíle lze shrnout do tří oblastí. První je začlenění decentralizovaných zdrojů, akumulace a elektromobility do řízení soustavy. Druhou je dostupnost informací, aby zákazníci mohli účinněji využívat energii a aktivně se zapojovat do trhu. Třetí je spolehlivost, kvalita a bezpečnost dodávek: omezení výpadků, schopnost obnovy zásobování i odolnost vůči nepříznivému počasí a kybernetickým útokům.
+:::
+
+## Proměnlivá výroba z větru a slunce
+
+- Výroba závisí na počasí; předpověď je zatížena nejistotou.
+- Proměnlivý výkon je nutné sladit se spotřebou a možnostmi soustavy.
+
+![](img/vitr-fv.svg)
+
+::: notes
+Skutečná data za celou Českou republiku, 3.–5. dubna 2026 po 15 minutách. Vítr se za tři dny změnil z 25 na 268 MW. Fotovoltaika měla v sobotu maximum 983 MW, v neděli 2 948 MW. Jedna farma nebo elektrárna kolísá ještě víc, v součtu za celou zemi se rychlé výkyvy vyrovnávají.
+
+Data: energy-charts.info (Fraunhofer ISE), licence CC BY 4.0, staženo 13. 12. 2026.
+
+Grafy ukazují, že výkon větrných a slunečních zdrojů se v čase mění. U fotovoltaiky je patrný denní průběh, který dále ovlivňuje oblačnost. U větru se výroba mění podle větrných podmínek.
+
+Výrobu lze předpovídat, předpověď však obsahuje nejistotu. Proměnlivost sama o sobě není totéž co nepředvídatelnost. Pro soustavu je podstatné průběžně vyrovnávat výrobu se spotřebou, která má vlastní časový průběh a nemusí se s výrobou z OZE shodovat.
+:::
+
+## Jak vyrovnávat výrobu a spotřebu?
+
+**Další zdroje + řízení spotřeby + akumulace + přeshraniční výměna elektřiny**
+
+**Tepelné elektrárny**\
+Částečné zatížení může snížit účinnost. Změny výkonu a spouštění zvyšují náklady a opotřebení.
+
+- Na 1 MWh mohou růst spotřeba paliva a emise CO₂; nízká teplota spalin může zhoršit funkci některých technologií čištění.
+- Jaderné elektrárny mohou regulovat výkon, ale kvůli vysokým investičním nákladům je zpravidla výhodnější stabilní provoz blízko jmenovitého výkonu.
+
+**Posuzujeme dopady provozu celé soustavy.**
+
+::: notes
+Bilanci lze vyrovnávat změnou výkonu dalších zdrojů, řízením spotřeby, akumulací a přeshraniční výměnou. Možnosti jednotlivých elektráren se liší podle technologie a provozních podmínek; jaderné elektrárny mohou podle svého provedení regulovat výkon. Vzhledem k vysokým investičním a fixním nákladům je však zpravidla výhodný stabilní provoz blízko jmenovitého výkonu. Dlouhodobé omezování výroby zvyšuje náklady na vyrobenou MWh a může prodlužovat návratnost investice.
+
+U spalovacích elektráren může nižší zatížení snížit účinnost, a zvýšit tak spotřebu paliva a emise CO₂ na vyrobenou MWh. Časté změny výkonu a spouštění zvyšují náklady a opotřebení. Pokles teploty spalin může navíc zhoršit funkci některých technologií čištění, například katalytického odstraňování oxidů dusíku. Dopady proto hodnotíme za celou soustavu: vyšší emise na MWh jedné elektrárny nemusí znamenat vyšší celkové emise, pokud současně klesá výroba z fosilních paliv.
+:::
+
+## Přebytky a záporné ceny elektřiny
 
 :::: {.columns}
 ::: {.column}
-**0 – provozní odchylka**\
-bez významu pro bezpečnost
-
-**1–3 – nehody**\
-neohrožují okolí elektrárny
-
-**4–7 – havárie**\
-únik radioaktivity, havarijní plány (nad limit: 5–7)
+![](img/prebytek.svg)
 :::
 ::: {.column}
-![](img/ines.png)
+Vysoká výroba a nízká spotřeba, omezená akumulace a flexibilita mohou vést k záporné ceně.
+
+Některým zdrojům se krátkodobě vyplatí zaplatit za odběr místo odstavení.
+
+Nižší cena může motivovat odběratele ke zvýšení nebo přesunu spotřeby do levnějšího období, pokud to provoz umožňuje.
 :::
 ::::
 
 ::: notes
-INES (International Nuclear Event Scale) – 8 stupňů. Každá země musí v daném termínu hlásit událost MAAE, která ji ohodnotí podle nejhoršího dopadu.
+Skutečný den: Německo, svátek 1. května 2026. V poledne byla výroba až o 15 GW vyšší než spotřeba (ve 13.45: 54 GW proti 39 GW). Přebytek odešel do zahraničí a do přečerpávacích elektráren. Cena na denním trhu klesla na −500 €/MWh a záporná byla celkem 8 hodin. Večer a v noci bylo naopak výroby méně než spotřeby, rozdíl pokryl dovoz.
 
-0 – událost bez významu pro bezpečnost; 1 – odchylka od normálního provozu; 2 – porucha; 3 – vážná porucha (ozáření personálu nad normu, zlomky limitu do okolí); 4 – havárie s účinky v jaderném zařízení (částečné poškození AZ); 5 – havárie s účinky na okolí (únik 100–1000 TBq, částečná evakuace); 6 – závažná havárie (velký únik, havarijní plány); 7 – velká havárie (únik na velké území, okamžité zdravotní následky).
+Česká cena klesla ve stejnou dobu také na −500 €/MWh, i když v Česku samotném velký přebytek nebyl: trhy jsou propojené.
+
+Data: energy-charts.info (Fraunhofer ISE), ceny Bundesnetzagentur | SMARD.de, licence CC BY 4.0, staženo 13. 12. 2026.
+
+Při vysoké výrobě z OZE a nízké spotřebě může cena elektřiny výrazně klesnout, někdy až pod nulu. Přispívají k tomu omezené možnosti akumulace a přizpůsobení výroby či odběru. Některým velkým zdrojům se krátkodobě vyplatí za odběr zaplatit, protože odstavení a opětovné spuštění by bylo nákladnější.
 :::
 
-## Bezpečnost JE – před, při, po
+## Přebytky a záporné ceny elektřiny
 
-**Cíl:** pravděpodobnost vážné havárie pod 10^−6^ za reaktorový rok (některé projekty až 10^−7^–10^−8^)
-
-| Kdy | Co | Jak chrání |
-|----------|----------------------|----------------------------------------------------|
-| **Před** | bezpečnostní analýzy | vznikají už při projektu – deterministické a pravděpodobnostní (PSA) |
-| **Při** | bezpečnostní systémy | chrání za provozu i při poruše – pasivní a aktivní prvky |
-| **Po** | havarijní plány | když vše selže – evakuace, monitorování, informování veřejnosti |
+- Protože mají větrné a fotovoltaické zdroje nízké náklady na výrobu další jednotky elektřiny, uplatňují se na trhu zpravidla před dražšími zdroji a snižují potřebu výroby z klasických elektráren.
+- Odběratel využije cenový signál, má-li průběhové měření a smlouvu promítající tržní cenu. U pevné ceny se okamžité změny trhu přímo neprojeví.
+- Záporná burzovní cena neznamená zápornou celkovou platbu: připočítává se distribuce a další položky.
 
 ::: notes
-Bezpečnost je rozdělena do 3 hlavních částí: analýzy, které se vytváří při realizaci projektu; bezpečnostní systémy, které fungují za provozu; a havarijní plány pro případ, že vše ostatní selže.
+Záporná cena je signálem, že má ekonomický smysl omezit výrobu nebo zvýšit využitelný odběr. Zákazník ji ale pocítí pouze tehdy, pokud má průběhové měření a smlouvu promítající tržní ceny do plateb. U pevné ceny se okamžitě neprojeví. Ani záporná burzovní cena automaticky neznamená záporný účet: zákazník hradí také distribuci a další platby. Měření a řízení spotřeby umožňují na cenové signály reagovat.
 :::
 
-## Před – bezpečnostní analýzy
+## Co s přebytkem energie?
+
+- **Uložit** – baterie, přečerpávací elektrárna, ohřev vody nebo zásobník tepla.
+- **Spotřebovat** – zvýšit nebo přesunout spotřebu do období přebytku: nabíjení, ohřev, chlazení do zásoby.
+- **Dodat jinam** – do sítě, do sousedních oblastí nebo do zahraničí, pokud je poptávka a přenosová kapacita.
+- **Omezit výrobu** – snížit výkon nebo odpojit část zdrojů, pokud přebytek nelze jinak využít.
+
+::: notes
+Chytré sítě umožňují o přebytku vědět včas a reagovat na něj. Nejvýhodnější je energii uložit nebo využít tam, kde vznikla – nabít baterie či elektromobily, ohřát vodu, předchladit zásobníky. Dodávka do sítě nebo vývoz jsou možné jen tehdy, když o elektřinu někdo stojí a sítě ji dokážou přenést. Až poslední možností je omezit výrobu, tedy energii nevyužít.
+:::
+
+## Virtuální elektrárna
+
+**Společně řízený soubor**\
+Různorodé zdroje, akumulace a řiditelné zátěže navenek vystupují jako jeden celek.
+
+- Zařízení fyzicky existují, mohou však být na různých místech.
+- Koordinace zlepšuje výsledný profil výroby a možnosti regulace.
+- Smart Grids umožňují řízení spotřeby podle cen; export přebytků vyžaduje poptávku a dostatečnou přenosovou kapacitu.
+
+**Možnosti řízení podniku určují jeho skutečná zařízení.**
+
+::: notes
+Virtuální elektrárnu tvoří skutečná zařízení, která mohou být rozmístěna na různých místech. Mohou mezi nimi být výrobní zdroje, baterie i řiditelné spotřebiče. Společné řízení je koordinuje tak, aby navenek vystupovaly jako jeden celek s vhodnějším průběhem výroby a spotřeby a určitou schopností regulace.
+
+Součástí takového řízení může být reakce na cenu elektřiny. Přebytky lze také ukládat nebo vyvážet, ale vývoz vyžaduje dostatečnou přenosovou kapacitu a možnost elektřinu uplatnit v zahraničí. Včasná předpověď pomáhá tyto možnosti plánovat. Zapojení podniku do podobného řízení vždy závisí na tom, které jeho zdroje a odběry lze skutečně ovládat.
+:::
+
+## HDO a dvoutarifní sazba
+
+**Hromadné dálkové ovládání**\
+Kódované povely šířené elektrickou sítí přepínají tarifní registr a podle zapojení umožňují či blokují vybrané spotřebiče.
+
+- Příklady: elektrické vytápění a ohřev vody v bojleru. Odběrné místo musí splnit podmínky dané sazby.
+- V nízkém tarifu se nižší cena za distribuci odebrané elektřiny vztahuje na celé odběrné místo.
+- Cena samotné silové elektřiny závisí na smlouvě s dodavatelem.
+
+**HDO samo spotřebu elektřiny neměří.**
+
+::: notes
+HDO znamená hromadné dálkové ovládání. Distributor vysílá po elektrické síti povely, které přijímače využívají k přepínání tarifního registru elektroměru a k povolení nebo blokování vybraných spotřebičů. Typickým příkladem je elektrický bojler nebo elektrické vytápění.
+
+Odběrné místo musí splnit podmínky příslušné dvoutarifní distribuční sazby. V době nízkého tarifu se nižší cena za distribuci odebrané elektřiny vztahuje na celé odběrné místo, tedy i na ostatní právě používané spotřebiče. Cenu samotné silové elektřiny určuje smlouva s dodavatelem. HDO přenáší řídicí povel; vlastní spotřebu měří elektroměr. Tyto dvě funkce je potřeba rozlišovat.
+:::
+
+## Smart Grids × HDO
+
+| Smart Grids | HDO |
+|---|---|
+| Obousměrná komunikace: povely i údaje o stavu a spotřebě. | Převážně jednosměrné povely; bez zpětných údajů o spotřebě. |
+| Individuální řízení spotřeby, výroby a akumulace podle uživatele, cen i sítě. | Skupinové řízení vybraných spotřebičů a tarifů distributorem. |
+| Aktivní zapojení odběratelů, vlastní výroby, akumulace a flexibility. | Tarifní řízení spotřeby; použitelné i na liberalizovaném trhu. |
+| Průběhové měření odběrného místa; samo nerozliší každý spotřebič. | HDO neměří. Běžný dvoutarifní elektroměr sčítá spotřebu ve VT a NT. |
+| Vyžaduje kybernetické zabezpečení a ochranu dat. | Také vyžaduje ochranu; nelze obecně tvrdit nulové zabezpečení. |
+
+::: notes
+Hlavní rozdíl je v rozsahu informací a řízení. HDO předává převážně jednosměrné povely skupinám přijímačů a nemá zpětnou informaci o skutečné spotřebě jednotlivých zařízení. Chytré sítě využívají měření a obousměrnou komunikaci k širší koordinaci zdrojů, spotřeby a akumulace, včetně reakce zákazníka na ceny.
+
+Ani chytrý elektroměr sám o sobě neznamená znalost spotřeby každého stroje: obvykle měří celé odběrné místo, jednotlivé spotřebiče vyžadují další měření. HDO může fungovat i na liberalizovaném trhu. U obou systémů je nutné řešit zabezpečení; nelze jednoduše tvrdit, že HDO nemá žádnou ochranu nebo že chytrá síť je nenapadnutelná.
+:::
+
+## Jak ušetřit energii se Smart Grids
+
+- **Měření a přehled** – průběhové měření ukáže, kde a kdy se energie spotřebovává, a odhalí zbytečný provoz.
+- **Automatické řízení** – vypínání zařízení mimo provoz, regulace topení, chlazení a osvětlení podle skutečné potřeby.
+- **Vlastní výroba blízko spotřeby** – elektřina putuje kratší cestou, ztráty v sítích jsou menší.
+- **Řízení sítě** – sledování toků a napětí pomáhá snížit ztráty v rozvodu.
+
+**Pozor: přesun spotřeby do levnějších hodin šetří náklady, energii ušetřit nemusí.**
+
+::: notes
+Smart Grids samy energii nešetří, poskytují ale informace a možnosti řízení, díky nimž lze úspor dosáhnout. Měření odhalí, kde energie odchází zbytečně; automatické řízení zajistí, že zařízení běží jen tehdy a s takovým výkonem, jak je třeba. Výroba blízko spotřeby a lepší řízení toků v síti snižují ztráty při přenosu. Odlišujme to od flexibility: přesun spotřeby do levnějších hodin sníží náklady nebo pomůže síti, celková spotřeba energie se ale nemusí změnit.
+:::
+
+## Energetické hospodářství podniku
+
+**Přívod / výroba → úprava → rozvod → využití**
+
+Akumulace vyrovnává časový nesoulad mezi dodávkou a spotřebou – například akumulační nádrž, vzdušník nebo baterie. **Centrální a místní zdroje lze v areálu kombinovat.**
+
+| Systém | Příklad zdroje / přívodu | Příklad konečného využití |
+|---|---|---|
+| Teplo | Kotel, výměníková stanice | Vytápění, lázeň, pec |
+| Zemní plyn | Přípojka a regulace | Kotel, pec, zářič |
+| Stlačený vzduch | Kompresor a úprava | Pneumatika, tryskání |
+| Elektřina | Síť a vlastní zdroje | Pohony, ohřev, světlo |
+| Chlazení | Chladič, chladicí stroj | Stroje a technologie |
+
+::: notes
+Energetické hospodářství podniku zahrnuje cestu energie od nákupu nebo vlastní výroby přes úpravu a rozvody až ke konečnému použití. V jednom závodě tak vedle sebe najdeme elektrickou síť, zásobování teplem a plynem, stlačený vzduch i chlazení.
+
+Například elektřina pohání kompresor, vzduch se upravuje, rozvádí potrubím a u stroje vykonává potřebnou práci. Součástí může být také akumulace, která vyrovnává časový nesoulad mezi dodávkou a spotřebou. U stlačeného vzduchu tuto funkci plní vzdušník, u tepla akumulační nádrž a u elektřiny baterie.
+
+Každá část má vlastní požadavky a ztráty. Zdroje mohou být centrální pro celý areál nebo místní u spotřebičů; obě řešení se často kombinují. Při analýze proto sledujeme nejen celkovou spotřebu, ale také to, kde se energie získává, přeměňuje, ukládá a využívá.
+:::
+
+## Pro volbu zdroje nestačí roční spotřeba
+
+**Rozhodují teplota, výkon a časový průběh**
+
+Stejné množství tepla neznamená stejný zdroj. Rozběh může vyžadovat vyšší výkon než průměr.
+
+| Parametr | Mycí lázeň | Kalicí pec |
+|---|---|---|
+| Teplota procesu | 60 °C | 850 °C |
+| Dodané teplo za rok | 100 MWh | 100 MWh |
+| Doba odběru | 4 000 h/rok | 1 000 h/rok |
+| Průměrný výkon při odběru | 25 kW | 100 kW |
+
+::: notes
+Mycí lázeň a kalicí pec mají v příkladu stejnou roční spotřebu 100 MWh, ale jejich požadavky jsou zásadně odlišné. Lázeň potřebuje přibližně 60 °C, zatímco pec 850 °C. Zdroj vhodný pro lázeň proto nemusí být použitelný pro pec; voda o teplotě 80 °C nemůže zajistit ohřev na 850 °C.
+
+Liší se také doba provozu. Podělením energie provozními hodinami získáme u lázně průměrný výkon 25 kW a u pece 100 kW. To jsou průměry, nikoli nutně potřebné maximální výkony: při rozběhu může být požadavek vyšší. Pro volbu zdroje tedy vedle množství tepla potřebujeme teplotní úroveň, výkon a časový průběh odběru.
+:::
+
+## Možné zdroje tepla
+
+**Koncepce zásobování musí odpovídat potřebám procesu.**
+
+| Varianta | Co je podstatné |
+|---|---|
+| Nakupované teplo | Předávací stanice a požadované parametry. |
+| Kotelna | Spalování paliva; teplá voda, horká voda nebo pára. |
+| Kogenerace | Současná výroba elektřiny a tepla; využití tepla. |
+| Tepelné čerpadlo | Zvýšení teplotní úrovně za pomoci hnací energie. |
+| Elektrický ohřev | Elektrokotel, odporový nebo indukční ohřev. |
+| Odpadní teplo | Vhodná teplota a dostupnost v době odběru. |
+
+::: notes
+Zdroje tepla volíme podle požadavků spotřebičů a podmínek podniku. Nakupované teplo přichází do předávací stanice, vlastní kotel vyrábí teplo spalováním paliva. Kogenerační jednotka dodává elektřinu i teplo; pro její využití je důležité, zda podnik potřebuje obě formy energie ve vhodném čase.
+
+Tepelné čerpadlo využívá nízkoteplotní zdroj, ale pro zvýšení teploty potřebuje pohonnou energii. Elektrický ohřev může dodávat teplo přímo u technologie, například odporově nebo indukčně. Odpadní teplo má smysl využít tehdy, když odpovídá požadované teplotě a je dostupné v době potřeby. V podniku se proto často uplatní kombinace několika zdrojů.
+:::
+
+## Teplovodní soustava
 
 :::: {.columns}
 ::: {.column}
-**Deterministické analýzy**
-
-- předem definované nejhorší scénáře
-- maximální mechanické namáhání, statická bezpečnost
-- LOCA (únik chladiva), pád letadla, těžká porucha
+![](img/teplovodni-soustava.svg)
 :::
 ::: {.column}
-**Pravděpodobnostní analýzy (PSA)**
+V teplárenském členění do 110 °C.\
+70/50 °C = přívod / zpátečka.\
+Voda předává teplo ochlazením a vrací se ke zdroji.
 
-- pravděpodobnost nehodových scénářů a jejich dopady
-- stromy poruch / událostí – např. výpadek čerpadla
-- cíl pod 10^−6^ (až 10^−7^–10^−8^) za reaktorový rok
+**Q̇ = ṁ · c · (t₁ − t₂)** – kalorimetrická rovnice (1. cv.)
+
+Čerpadlo zajišťuje oběh.\
+Expanzní nádoba vyrovnává změny objemu vody.\
+Akumulační nádrž uchovává teplo.\
+Topná a užitková voda nejsou totéž.
 :::
 ::::
 
 ::: notes
-Deterministické analýzy: chování zařízení při předem stanovených nejhorších scénářích – maximální mechanické namáhání, statická bezpečnost; typicky LOCA (Loss of Coolant Accident – únik chladiva), pád letadla, těžká technická porucha. Klíčové bezpečnostní funkce musí zůstat zachovány.
+V teplovodní soustavě voda přenáší teplo a u spotřebičů se ochlazuje. Označení 70/50 °C udává teplotu přívodu a zpátečky v určitém provozním stavu. Voda se vrací ke zdroji a znovu ohřívá. V teplárenském členění se teplovodní síť vymezuje výpočtovou teplotou do 110 °C.
 
-PSA: kvantifikují pravděpodobnost nehodových scénářů a jejich dopady pomocí stromů poruch a stromů událostí (např. výpadek čerpadla). Cíl pod 10\^-6, někdy až 10\^-7 až 10\^-8 reaktorových let. Na dalším snímku je příklad stromu poruch.
+Přenášený výkon závisí na hmotnostním průtoku, měrné tepelné kapacitě vody a rozdílu teplot. Oběhové čerpadlo překonává odpory potrubí a zařízení, regulační prvky přizpůsobují dodávku potřebě. Ve schématu rozlišme kotel, čerpadlo, otopná tělesa a expanzní nádobu. Expanzní nádoba vyrovnává změny objemu vody při zahřívání; akumulační nádrž naopak uchovává teplo. Provoz vyžaduje vhodnou kvalitu vody a odvzdušnění. Otopná voda je oddělena od užitkové vody.
 :::
 
-## Strom poruch: co může událost způsobit?
+## Horkovodní soustava a potrubí
 
-![](img/strom-poruch.svg)
+**Vyšší teplota vyžaduje odpovídající tlak**\
+Nad 110 °C; např. 130/70 °C. Při 150 °C je tlak sytosti asi 4,76 bar absolutně. Provozní tlak musí být s rezervou vyšší.
+
+- Udržování tlaku brání varu; řeší se dilatace, těsnění a izolace. Výměník může oddělit horkovodní a teplovodní okruh.
+- Teplovodní rozvody: ocel, měď, nerez; vhodné plastové a vícevrstvé trubky podle teploty, tlaku a pokynů výrobce.
+- U vyšších parametrů horkovodních rozvodů se obvykle používá ocel.
+
+**Materiál potrubí se volí podle provozních podmínek.**
 
 ::: notes
-Jde se od nežádoucí události (vlevo) zpět k příčinám (vpravo). Příklad je chemický reaktor, ne jaderný; postup je stejný.
+Horkovodní soustavy pracují s výpočtovou teplotou nad 110 °C, například se spádem 130/70 °C. Voda zůstává kapalná díky dostatečnému tlaku. Při 150 °C je tlak sytosti přibližně 4,76 bar absolutně, tedy asi 3,75 bar přetlaku; provozní tlak musí mít potřebnou rezervu, aby voda místně nezačala vřít.
 
-„Nebo“: stačí jedna z příčin, pravděpodobnosti se (přibližně) sčítají. „A“: musí nastat obě najednou, pravděpodobnosti nezávislých příčin se násobí. Proto výbuch vyžaduje nárůst tlaku a zároveň nefunkční ochranu.
+Vyšší teplota klade nároky na tlakové provedení, těsnění, izolaci a vyrovnání roztažnosti potrubí. U běžného vytápění lze podle podmínek použít ocel, měď, nerez nebo vhodné plastové a vícevrstvé trubky. Pro horkou vodu se obvykle používá ocel. Výměník může oddělit horkovodní síť od teplovodního okruhu budovy; obě vody se nemísí a mohou mít odlišné tlaky i kvalitu.
 :::
 
-## Při – bezpečnostní systémy
+## Tepelné ztráty rozvodu
 
 :::: {.columns}
 ::: {.column}
-**Pasivní prvky – fyzikální principy, bez energie a obsluhy**
+**Q̇z ≈ Uₗ · L · (tᵥ − tₒ)**
 
-- kontejnment, biologický štít, tlaková nádoba
-- hydroakumulátory, odvod tepla atmosférou
-- závisí na projektu: geologie, tsunami, kvalita materiálů
+Uₗ [W/(m·K)] zahrnuje vedení, proudění i sálání. L je délka rozvodu; tᵥ a tₒ jsou teploty vody a vzduchu.
 
-**Aktivní prvky – potřebují energii nebo člověka**
+**Q̇sál = ε · σ · A · (Tₚ⁴ − Tₒₖ⁴)**
 
-- havarijní chlazení, záložní zdroje (diesel, baterie)
-- protipožární systémy, kontrola radiační situace
-- připravenost: ostraha, školení, bezletová zóna, cvičení
+Teploty povrchu a okolních ploch dosazujeme v kelvinech. Jde o rozdíl čtvrtých mocnin, nikoli o čtvrtou mocninu rozdílu.
+
+**S vyšší teplotou může růst i lineární součinitel Uₗ.**
 :::
 ::: {.column}
-![](img/systemy.jpg)
+| Povrch / okolí | 40 / 20 °C | 80 / 20 °C |
+|---|---|---|
+| Sálání z 1 m²; ε = 0,9 | 114 W | 417 W |
 :::
 ::::
 
 ::: notes
-Pasivní prvky spoléhají na fyzikální zákonitosti, nepotřebují energii ani zásah člověka: kontejnment, biologický štít, tlaková nádoba, hydroakumulátory, odvod tepla atmosférou. Závisí na kvalitě projektu – geologická stabilita lokality, odolnost proti tsunami, kvalita materiálů.
+První vztah odhaduje tepelnou ztrátu z délky potrubí, rozdílu teplot vody a okolí a délkového součinitele Uₗ. Tento součinitel zahrnuje vliv potrubí, izolace i přestupu tepla do okolí a nemusí být při různých teplotách stejný.
 
-Aktivní prvky potřebují energii nebo zásah člověka: havarijní chladicí okruhy a bazény, záložní zdroje (diesely, baterie), protipožární systémy, monitorování radiace. Patří sem i fyzická ostraha, školení, bezletová zóna, informování veřejnosti a bezpečnostní cvičení.
+Druhý vztah vysvětluje sálání. Dosazují se absolutní teploty v kelvinech a odečítají se jejich čtvrté mocniny. Pro uvedený povrch 1 m² vzroste při zvýšení jeho teploty ze 40 na 80 °C sálavá ztráta ze 114 na 417 W, zatímco okolí zůstává na 20 °C. Sálání tak roste rychleji než teplotní rozdíl. Rozhoduje teplota vnějšího povrchu; izolace ji snižuje a omezuje ztráty.
 :::
 
-## Po – havarijní plán Temelín
+## Pára a kondenzát
 
 :::: {.columns}
 ::: {.column}
-**Když vše ostatní selže**
-
-- zóna havarijního plánování kolem elektrárny
-- evakuace, ukrytí, monitorování radiace
-- koordinace: elektrárna, IZS, státní správa
-- informování veřejnosti
-- pravidelná havarijní cvičení
+![](img/s19-1.png)
 :::
 ::: {.column}
-![](img/plan-temelin.jpg)
+- Sytá pára předává teplo kondenzací; její teplota souvisí s tlakem.
+- Odvaděč odvádí kondenzát a omezuje únik páry. Návrat čistého teplého kondenzátu šetří palivo i úpravu vody.
+- Nahromaděná voda zhoršuje ohřev a může způsobit vodní ráz.
 :::
 ::::
 
 ::: notes
-Pokud vše výše selže (pravděpodobnost řádu 10\^-6 za reaktorový rok), nastupují havarijní plány – komplexní strategie s cílem minimalizovat dopady na zaměstnance, obyvatelstvo a životní prostředí. Koordinace personálu elektrárny, IZS, státních složek a veřejné správy. Evakuační postupy, monitorování radiace, záložní zdroje, kontrola úniku, informování veřejnosti. Pravidelná cvičení udržují plány aktuální. Na mapě zóna havarijního plánování JE Temelín, vpravo foto z havarijního cvičení.
+Pára proudí ke spotřebičům díky rozdílu tlaků. U nepřímého ohřevu předává podstatnou část tepla kondenzací. Při přibližně stálém tlaku sytá pára kondenzuje při přibližně stálé teplotě, což umožňuje rovnoměrný ohřev.
+
+Ve schématu sledujme zvlášť parní přívod a návrat kondenzátu. Odvaděč odvádí vzniklou vodu a omezuje únik nezkondenzované páry. Vhodný kondenzát se vrací, protože obsahuje teplo a již upravenou vodu; snižuje tak potřebu ohřevu i úpravy nové vody. Znečištěný kondenzát nelze vracet bez posouzení. Hromadění vody zhoršuje ohřev. Proud páry může navíc rozběhnout vodní zátku, jejíž náraz například do armatury vyvolá vodní ráz a poškodí zařízení.
 :::
 
-## Jaslovské Bohunice
+## Kolik tepla předá 1 kg vody a páry?
 
 :::: {.columns}
 ::: {.column}
-**2× INES 4** – havárie 1976 a 1977
+**Voda: ochlazení o 20 °C**\
+Q = m · c · Δt\
+Q = 1 · 4,18 · 20 ≈ 84 kJ
 
-**2050** – plánovaný konec likvidace
+**Sytá pára: kondenzace při 100 °C, p = 0,10142 MPa absolutně**\
+Q = m · lᵥ\
+lᵥ = h″ − h′ = 2 675,6 − 419,10\
+lᵥ = 2 256,5 kJ/kg
 
-**Reaktor A-1 – první čs. jaderná elektrárna (1972)**
+**Q = 1 · 2 256,5 ≈ 2,26 MJ**
 
-- těžkovodní, chlazený CO~2~, výměna paliva za provozu
-- 1976 – vystřelený palivový soubor, 2 mrtví
-- 1977 – natavení paliva, tritium ve spodní vodě
+**h′ a h″ odečteme z parních tabulek (voda a pára, 4. cv.).** Porovnáváme teplo, nikoli účinnost soustav.
 :::
 ::: {.column}
-![](img/bohunice-mapa.png)
+| 100 °C | Hodnota |
+|---|---|
+| p [MPa abs.] | 0,10142 |
+| h′ [kJ/kg] | 419,10 |
+| h″ [kJ/kg] | 2 675,6 |
 :::
 ::::
 
 ::: notes
-ČSSR byla 7. státem světa s vlastní jadernou elektrárnou. Reaktor A-1 (sovětský projekt, vyroben v ČSSR, technologie Škoda Plzeň): těžkovodní, chlazený CO2, stačil přírodní uran, ale palivo se vyměňovalo za provozu. Komerční provoz od prosince 1972. Obě havárie při výměně paliva, obě INES 4.
+U vody použijeme kalorimetrickou rovnici. Jeden kilogram při ochlazení o 20 °C předá přibližně 1 × 4,18 × 20, tedy 84 kJ. U kondenzující páry potřebujeme rozdíl měrných entalpií páry a vzniklé kapaliny.
 
-1976: palivový soubor nebyl správně zajištěn a tlak plynu ho vystřelil do reaktorového sálu; uniklý CO2 (těžší než vzduch) zaplavil spodní prostory a udusili se dva pracovníci. Dávka obyvatel do 25 km max. 0,01 µSv.
-
-1977: do kazety zapadly kuličky silikagelu, nedostatečný průtok chladiva → přehřátí a natavení paliva, kontaminace primáru, parogenerátorů i sekundáru, únik do okolí. Reaktor ukončen, likvidace do roku 2050, problémem je tritium ve spodní vodě.
+V parních tabulkách vyhledáme řádek pro 100 °C. Odpovídá mu tlak přibližně 0,10142 MPa absolutně. Hodnota h′ patří syté kapalině a h″ suché syté páře. Jejich rozdíl 2 675,6 − 419,1 dává skupenské teplo 2 256,5 kJ/kg. Kondenzací jednoho kilogramu páry tak získáme asi 2,26 MJ, i bez dalšího ochlazení kondenzátu. Porovnáváme množství předaného tepla na kilogram média; samo o sobě to není porovnání účinnosti celých soustav.
 :::
 
-## Jaslovské Bohunice – reaktor A-1
+## Teplonosný olej
 
-**12/1972** – komerční provoz; ČSSR 7. státem světa s JE
+**Vyšší teploty při nižším tlaku než u vody**\
+Často přibližně 200–300 °C podle zvolené kapaliny. Olej předává teplo ochlazením; nemusí jít o beztlakou soustavu.
 
-**Přírodní uran** – nepotřeboval obohacené palivo
+- Použití: ohřev lisů, válců, sušicích zařízení a například polymeračních reaktorů.
+- Důležité jsou přípustná teplota oleje a teplosměnné plochy, dostatečný průtok a ochrana proti oxidaci.
+- Přehřátí zhoršuje vlastnosti oleje; řeší se hořlavost, těsnost a vyšší viskozita při studeném startu.
 
-**D~2~O + CO~2~** – těžká voda moderuje, oxid uhličitý chladí
-
-**Výměna paliva za chodu reaktoru**\
-Náročné na obsluhu – při ní došlo k oběma haváriím; experimentální typ, nikde jinde na světě nespuštěn.
+**Výběr média určuje zdroj, potrubí i spotřebič.**
 
 ::: notes
-Československo bylo 7. státem světa, který postavil jadernou elektrárnu. Reaktor A-1 – těžkovodní reaktor chlazený oxidem uhličitým, komerční provoz od prosince 1972. Sovětská konstrukce, vyráběný pro Bohunice kompletně v ČSR (technologie Škoda Plzeň).
+Teplonosný olej se používá tam, kde potřebujeme vyšší teplotu při nižším tlaku než u vody. Podle zvolené kapaliny může jít například o provoz kolem 200 až 300 °C. Čerpadlo jej dopravuje k lisům, válcům, sušárnám nebo reakčním nádobám například pro výrobu polymerů; ochlazený olej se vrací ke zdroji.
 
-Zařízení nepotřebovalo obohacený uran, stačil přírodní. Na druhou stranu bylo mnohem náročnější na obsluhu – mimo jiné se palivo vyměňovalo za chodu. A právě při výměně paliva se obě nehody odehrály.
-
-Stejný typ reaktoru nebyl nikde jinde na světě spuštěn – A-1 byla experimentální elektrárna, jejímž cílem bylo ověřit provozuschopnost tohoto typu.
+Ani olejová soustava však není bez omezení. Je nutné dodržet přípustnou teplotu kapaliny i teplotu u ohřívané stěny a zajistit dostatečný průtok, aby se olej místně nepřehříval. Důležité jsou také jeho stárnutí a oxidace, těsnost a požární vlastnosti. Za studena vyšší viskozita ztěžuje čerpání. Volba konkrétní kapaliny proto ovlivňuje celé technické řešení.
 :::
 
-## Jaslovské Bohunice – dvě havárie
+## Ohřátý vzduch a rekuperace
 
 :::: {.columns}
 ::: {.column}
-**1976 – vystřelený palivový soubor**
-
-- těsnicí zátka kazety nebyla uzavřena
-- tlak plynu soubor vystřelil do sálu
-- CO~2~ (těžší než vzduch) zatopil spodní prostory
-- čerstvé palivo – dávka okolí max. 0,01 µSv
+![](img/s22-1.png)
 :::
 ::: {.column}
-**1977 – silikagel v kazetě**
+- Vzduch předává teplo ochlazením; při sušení také odnáší vlhkost.
+- Malá tepelná kapacita na jednotku objemu → velké průtoky, vzduchovody a ventilátory.
 
-- kuličky zapadly mezi distanční mřížky
-- nedostatečný průtok chladiva → přehřátí a tavení paliva
-- kontaminace I. okruhu, PG i II. okruhu a okolí
-- tritium ve spodní vodě, likvidace do 2050
+**Recirkulace** – část stejného vzduchu se vrací do oběhu.
+
+**Rekuperace** – odváděný vzduch předává teplo přiváděnému přes výměník; proudy se nemísí.
+
+Rozsah určuje vlhkost, čistota a požadavky procesu.
 :::
 ::::
 
 ::: notes
-1976 – při rutinní výměně paliva čerstvý palivový soubor nedosedl v aktivní zóně – těsnicí zátka kazety nebyla plnohodnotně uzavřena – a tlakem plynu byl vystřelen ven z reaktoru do reaktorového sálu. Do haly unikl CO2, který je těžší než vzduch, zatopil spodní prostory reaktorovny a udusili se tam dva pracovníci. Šlo o čerstvý článek – efektivní dávka obyvatel do 25 km max. 0,01 µSv (100 000× méně než rentgen končetiny).
+Ohřátý vzduch předává teplo ochlazením. Při sušení zároveň odnáší vlhkost, takže nestačí řídit jen jeho teplotu. Ve srovnání s vodou přenese stejný objem vzduchu výrazně méně tepla; potřebujeme proto větší objemové průtoky, vzduchovody a ventilátory. Vzduch lze ohřívat výměníkem, elektricky nebo přímo spalováním, pokud to proces dovoluje.
 
-1977 – opět při výměně paliva. Zaměstnanci si všimli roztrženého sáčku se silikagelem (pohlcuje vlhkost z palivových tyčí při skladování), kuličky vysáli, ale několik zapadlo mezi distanční mřížky kazety. V reaktoru vlivem nedostatečného průtoku chladiva došlo k lokálnímu přehřátí a tavení paliva, natavilo se i ostatní palivo. Štěpné produkty do primárního okruhu, unikající těžkou vodou kontaminovány parogenerátory, netěsností PG i sekundární okruh a radionuklidy se dostaly do okolí. Provoz A-1 ukončen, likvidace naplánovaná do roku 2050 – problémem je tritium ve spodní vodě. Obě havárie INES 4.
+Rozlišujme recirkulaci a rekuperaci. Při recirkulaci se část použitého vzduchu vrací do procesu. Její rozsah omezují vlhkost a nečistoty. Při rekuperaci předává odváděný teplý vzduch ve výměníku teplo přiváděnému chladnějšímu vzduchu. Na obrázku sledujme dva oddělené proudy: teplo přechází přes stěny výměníku, vzduch se běžně nemísí.
 :::
 
-## Jaslovské Bohunice – dokumenty
+## Zásobování zemním plynem
 
-**Utajené jaderné havárie v J. Bohunicích** (Seznam Zprávy – doporučuji): [přehrát video](https://www.televizeseznam.cz/video/zahady/utajene-jaderne-havarie-v-jaslovskych-bohunicich-kousek-od-ceskych-hranic-64005941)
+**Přípojka → HUP → měření / regulace → spotřebiče**
 
-**Jaslovské Bohunice: Utajený československý Černobyl** (YouTube): [přehrát video](https://www.youtube.com/watch?v=Cqfg4pzfMIc)
+- HUP umožňuje uzavřít přívod; plynoměr měří objem. Regulace upravuje tlak pro navazující rozvod a hořáky.
+- Kapacita přípojky a potrubí musí pokrýt současný odběr při potřebném tlaku. Samotná roční spotřeba nestačí.
 
-![](img/bohunice-foto.jpg)
+**Centrální zdroj** – plyn do kotelny; po areálu se rozvádí voda nebo pára.
+
+**Místní spotřebiče** – plyn k peci, sušárně, zářiči nebo teplovzdušné jednotce.
 
 ::: notes
-Většina obyvatel ČSSR o elektrárně A-1 ani o haváriích nevěděla, skutečný rozsah nebyl nikdy zveřejněn. Na fotkách zavážecí stroj a pohled na A-1 před stavbou bloků VVER. V dokumentech vystupuje doc. Hezoučký z KKE (+ Drábová). Dokumenty se místy prolínají – doporučeno pustit spíše ten na Seznamu.
+Zemní plyn přivádíme tam, kde jeho chemickou energii využijeme spalováním. Přípojka propojuje podnik s distribučním plynovodem, hlavní uzávěr umožňuje přívod uzavřít, plynoměr měří odběr a regulátor upravuje tlak. Skutečné pořadí měření a regulace závisí na konkrétním zapojení.
+
+V centrálním řešení plyn spálíme v kotelně a po areálu rozvádíme vodu nebo páru. Při místním řešení vedeme plyn přímo k pecím, zářičům nebo teplovzdušným jednotkám. Obě koncepce lze kombinovat. Vedle roční spotřeby potřebujeme znát největší současný odběr a tlak dostupný u spotřebičů. Kapacita přípojky a regulace musí tomuto odběru odpovídat; každé spalovací zařízení také potřebuje vhodně řešený přívod vzduchu a odvod spalin.
 :::
 
-## Three Mile Island
+## Zemní plyn: z m³ na MWh
 
 :::: {.columns}
 ::: {.column}
-**INES 5** – 1979, Pensylvánie (USA)
+**Plynoměr měří objem, faktura uvádí energii v plynu.**
 
-**< 3 měsíce** – provozu TMI-2 před havárií
+**E = V · k · Hₛ = 10 812 kWh = 10,812 MWh**
 
-**Největší jaderná havárie na západě**
+k zohledňuje podmínky měření; Hₛ závisí na složení plynu.
 
-- 2 tlakovodní reaktory ~1000 MW, TMI-1 běžel dál
-- TMI-2 uspěchaně spuštěn kvůli daňové úlevě
-- [Den havárie TMI (Seznam)](https://www.televizeseznam.cz/video/slavnedny/den-havarie-jaderne-elektrarny-three-mile-island-28-brezen-152227)
+100 MWh v palivu při účinnosti 90 % → 90 MWh užitečného tepla.
 :::
 ::: {.column}
-![](img/tmi.jpg)
+| Údaj | Hodnota |
+|---|---|
+| Naměřený objem V | 1 000 m³ |
+| Přepočtový koeficient k | 1,02 |
+| Spalné teplo Hₛ | 10,6 kWh/m³ |
 :::
 ::::
 
 ::: notes
-1979, USA (Pensylvánie) – největší jaderná havárie na západě, INES 5. Dva tlakovodní reaktory \~1000 MW. TMI-1 provozován od 1974. TMI-2 byl v provozu méně než 3 měsíce – provozovatel ho spustil 30. 12. 1978, aby ušetřil 100 mil. USD na daních.
+Plynoměr ukazuje objem, ale faktura účtuje energii. Nejprve naměřený objem převedeme na vztažné podmínky, protože se objem plynu mění s tlakem a teplotou. Potom jej vynásobíme spalným teplem, které vyjadřuje energii obsaženou v jednotce objemu.
 
-Bagatelizace jaderných havárií není jen doména „východu“ – viz dokument Seznamu (Den havárie TMI, 28. 3. 1979).
+V příkladu je výpočet 1 000 × 1,02 × 10,6 = 10 812 kWh, tedy 10,812 MWh. Koeficient určuje distributor podle podmínek měření; spalné teplo vychází z měřeného složení plynu. Pro skutečný odběr použijeme údaje z vyúčtování.
+
+Výsledek vyjadřuje energii paliva. Užitečného tepla získáme méně podle účinnosti zařízení: ze 100 MWh paliva při účinnosti 90 % přibližně 90 MWh. Účinnost přitom musí být vztažena ke stejné energetické základně, zde ke spalnému teplu.
 :::
 
-## Three Mile Island – průběh havárie
+## Přímý a nepřímý plynový ohřev
 
-**Výpadek čerpadla** – čerpadlo II. O. selže, turbína se odpojí, SCRAM, otevře se pojistný ventil.\
-**Zaseknutý ventil** – zůstal otevřený, signalizace hlásí „zavřeno“, uniká chladivo.\
-**Omezené chlazení** – operátoři ručně omezí havarijní doplňování → tavení aktivní zóny.
+**Při přípravě teplé vody** – přímý: vlastní hořák (karma, plynový zásobník); nepřímý: otopná voda z kotle předává teplo vodě v zásobníku.
 
-![](img/tmi-prubeh.png)
+**V průmyslové peci nebo sušárně** – přímý (vlevo): spaliny jsou ve styku s materiálem, např. kovací pec; nepřímý (vpravo): spaliny odděluje stěna výměníku či sálavé trubky.
+
+![](img/primy-neprimy-ohrev.svg)
 
 ::: notes
-Selhalo čerpadlo sekundárního okruhu → turbína se odpojila, primár se přestal chladit, rostl tlak a teplota. Otevřel se přetlakový ventil, reaktor odstaven (SCRAM).
+Pojmy přímý a nepřímý ohřev mají dvě odlišné souvislosti. U přípravy teplé vody má přímotopný ohřívač vlastní zdroj tepla, například plynový hořák. Patří sem průtokový ohřívač „karma“ nebo plynový zásobníkový ohřívač. U nepřímotopného zásobníku nejprve kotel ohřeje otopnou vodu, která potom přes výměník ohřívá užitkovou vodu. Tyto vody se nemísí.
 
-Ventil se ale zasekl v otevřené poloze, signalizace hlásila zavřeno – unikalo chladivo, nádrž se přeplnila a radioaktivní voda zaplavila prostor kolem reaktoru. Náhradní čerpadla byla odstavena kvůli údržbě. Reaktor měl stále zbytkový výkon \~6 %.
-
-Pára se dostala k ventilu, operátoři usoudili, že vody je příliš, a ručně vypnuli havarijní chlazení. Horní část AZ jen v páře → praskání a tavení paliva, únik radioaktivních plynů, filtry na komínech se ucpaly.
+U průmyslových pecí a sušáren naopak rozlišujeme kontakt se spalinami. Při přímém ohřevu spaliny obtékají materiál, například ocel před kováním. Nemusí jej přímo zasahovat plamen. Při nepřímém ohřevu odděluje spaliny stěna výměníku nebo sálavé trubky. Tak pracuje například teplovzdušný ohřívač haly s výměníkem; spaliny odcházejí samostatně ven.
 :::
 
-## Three Mile Island – krok za krokem
+## Odvod tepla do okolí
 
-1. napájecí čerpadlo II. O. selže, turbína se odpojí – reaktor ještě několik sekund jede na plný výkon
-2. I. O. se nechladí: roste p a T → otevře se pojistný ventil, SCRAM
-3. ventil zůstane otevřený, signalizace hlásí „zavřeno“ – tlak klesá; havarijní napájení II. O. běží, ale jeho ventily zůstaly po údržbě zavřené (prvních 8 min)
-4. zbytkový výkon 6 % – naběhne havarijní chlazení
-5. var: kompenzátor objemu ukazuje plno – operátoři ručně omezí havarijní doplňování (HPI)
-6. AZ v páře → praskání a tavení paliva, únik plynů, ucpané filtry
+**Chlazení určují požadovaná teplota, výkon a průběh zatížení.**
+
+**Suchý chladič**\
+Teplo předává venkovnímu vzduchu přes výměník s ventilátory. Bez odparu nechladí pod teplotu tohoto vzduchu.
+
+**Mokrá chladicí věž**\
+Využívá odpar části vody; může dosáhnout nižší teploty. Záleží na vlhkosti vzduchu; potřebuje doplňování a úpravu vody.
+
+Vodní nebo nemrznoucí okruh odvádí teplo od technologie. Nemrznoucí směs mění tepelnou kapacitu i nároky čerpadla.
 
 ::: notes
-Havárie začala poměrně nevinně – službu vypovědělo čerpadlo sekundárního potrubí a turbína se automaticky odpojila. Reaktor dál pracoval na plný výkon. Zastavila se cirkulace v sekundárním okruhu, přestal se chladit primární okruh – rostl tlak a teplota. Otevřel se přetlakový pojistný ventil, to nestačilo, a tak se plně spustily havarijní tyče a reaktor se zastavil. Takové události nebyly neobvyklé.
+Chlazení odvádí teplo z procesu nebo zařízení. Volba způsobu závisí hlavně na požadované teplotě, výkonu a průběhu zatížení. Suchý chladič předává teplo z kapaliny venkovnímu vzduchu přes výměník s ventilátory. Bez odparu nemůže kapalinu ochladit pod teplotu tohoto vzduchu.
 
-Pojistný ventil se ale zablokoval v otevřené poloze a tlak neustále klesal. Nádrž, do níž ventil ústil, se přeplnila a radioaktivní voda zaplavila prostor kolem reaktoru. Havarijní napájecí čerpadla sekundárního okruhu se rozběhla, ale ventily za nimi zůstaly po údržbě zavřené – parogenerátory byly prvních 8 minut bez vody. Signalizační světla hlásila, že ventil je uzavřen.
-
-Odstavený reaktor stále produkoval 6 % tepelného výkonu (zbytkový výkon). Zapojil se havarijní systém chlazení. Vlivem varu se kompenzátor objemu zaplnil vodou až k pojistnému ventilu – operátoři to interpretovali tak, že vody je v okruhu příliš, a ručně omezili vysokotlaké havarijní doplňování (HPI) asi 4,5 minuty po začátku havárie. Ventil uzavřeli až po 2 h 22 min. Zdroj: NRC, Backgrounder on the Three Mile Island Accident.
-
-Teplota stoupala, horní části reaktoru byly jen v páře, palivové tyče začaly praskat a tavit se. Radioaktivní plyny unikaly pod tlakem nad elektrárnu, filtry na větracích komínech se ucpaly a přestaly fungovat.
+Mokrá chladicí věž využívá odpar části vody. Proto může dosáhnout nižší teploty, než je teplota okolního vzduchu, ale záleží také na jeho vlhkosti. Potřebuje doplňování a úpravu vody. V okruzích vystavených mrazu lze použít nemrznoucí směs; její vlastnosti však ovlivní přenos tepla i potřebný příkon čerpadla. Pokud okolí požadovanou teplotu nezajistí, přichází v úvahu chladicí stroj.
 :::
 
-## Fukušima
+## Kompresorové chlazení a EER
 
 :::: {.columns}
 ::: {.column}
-**INES 7** – 2011, Japonsko
+**EER = chladicí výkon / elektrický příkon**
 
-**9,1** – magnitudo zemětřesení + tsunami
+100 kW chlazení / 25 kW příkonu → EER = 4.\
+Do okolí se odvádí přibližně 125 kW: teplo z procesu i příkon.
 
-**6 varných reaktorů (4 696 MW)**
+Vyšší přípustná teplota chlazené vody zpravidla snižuje nároky kompresoru.
 
-- SCRAM proběhl, tsunami zničila diesely i baterie
-- bez chlazení → tavení AZ, Zr + pára → vodík
-- výbuchy bloků 1, 3 a 4 – [video](https://www.youtube.com/watch?v=OO_w8tCn9gU), [mise MAAE](https://www.youtube.com/watch?v=QguilF9sokQ)
+Ve výparníku chladivo odebírá teplo, kompresor zvyšuje jeho tlak a teplotu, kondenzátor předává teplo okolí a škrticí ventil tlak opět snižuje.
 :::
 ::: {.column}
-![](img/fukusima.jpg)
+![](img/chladici-okruh.svg)
 :::
 ::::
 
 ::: notes
-Fukušima Daiichi: 6 varných reaktorů, celkem 4 696 MW. Březen 2011 – zemětřesení 9,1 a tsunami. INES 7.
+Ve výparníku chladivo přijímá teplo z chlazeného prostředí. Kompresor zvýší jeho tlak a teplotu, v kondenzátoru se teplo předá do okolí a po snížení tlaku v expanzním prvku se chladivo vrací do výparníku. Chladivový okruh je přitom oddělen od okruhu chlazené vody.
 
-Bloky 1–3 v provozu, 4–6 v odstávce. Po zemětřesení automatický SCRAM, vnější síť zničena → naběhly diesel generátory a chladily zbytkové teplo. Tsunami pak zničila diesely, čerpadla mořské vody, rozvody i baterie (bloky 1, 2, 4) → ztráta chlazení. Tavení AZ bloků 1–3. Nad 900 °C reaguje zirkonium povlaků s párou → vodík, který se hromadil pod střechou a vybuchl (bloky 1 a 3; blok 4 přes společnou ventilaci, i když v něm nebylo palivo).
+Body ve schématu: 1 pára před kompresorem, 2 stlačená horká pára, 3 kapalina za kondenzátorem, 4 směs za škrticím ventilem.
+
+EER porovnává chladicí výkon s elektrickým příkonem. Odvádíme-li z procesu 100 kW při příkonu 25 kW, EER je 4. Do okolí však odchází přibližně 125 kW: teplo odebrané procesu i dodaná elektrická energie. Stroj teplo přesouvá, proto může být EER vyšší než jedna. Vyšší přípustná teplota chlazené vody obvykle snižuje nároky kompresoru. Pomáhají čisté výměníky a vhodné průtoky; izolace studeného potrubí potřebuje parotěsnou vrstvu proti kondenzaci.
 :::
 
-## Fukušima – krok za krokem
-
-1. zemětřesení: bloky 1–3 automaticky odstaveny (SCRAM), 4–6 v odstávce
-2. zničené rozvodné sítě → naběhnou diesel generátory, odvod zbytkového tepla funguje
-3. tsunami zničí diesely, čerpadla mořské vody, rozvody i baterie
-4. bez napájení: nefungují měřicí přístroje ani chlazení (jen blok 6 má diesel)
-5. zbytkové teplo → tavení AZ bloků 1, 2 a 3
-6. vodík → výbuchy bloků 1, 3 a 4
-
-::: notes
-V době zemětřesení byly bloky 1–3 v normálním provozu, bloky 4–6 v plánované odstávce. Při první seizmické aktivitě automatický SCRAM (ruská obdoba AZ-5) na všech blocích v provozu.
-
-Zemětřesení poškodilo rozvodné sítě – elektrárna bez vnějšího zdroje. Automaticky naběhly záložní diesel generátory a odvádělo se zbytkové teplo systémy pro odvod zbytkového tepla.
-
-Situace byla stabilní, dokud tsunami nezaplavila a nezničila diesel generátory, čerpadla mořské vody, elektrické vedení a zdroje stejnosměrného napájení (baterie bloků 1, 2 a 4). Kromě bloku 6 (vzduchem chlazený diesel přežil) byly všechny bloky bez střídavého napájení, bloky 1, 2 a 4 bez jakékoli elektřiny. Nefungovaly měřicí přístroje, bloková dozorna byla silně omezena.
-
-Postupně se ztrácely záložní systémy chlazení. Nejhorší situace na bloku 1 – protavení paliva. Tavení AZ i na blocích 2 a 3.
-:::
-
-## Fukušima – odkud se vzal vodík
-
-**Reakce zirkonia s párou nad 900 °C (exotermická)**\
-**Zr + 2 H~2~O → ZrO~2~ + 2 H~2~**
-
-| Blok | Co se stalo |
-|--------------|----------------------------------------------------------------|
-| 1 | vodík z tlakové nádoby se hromadí ve vrchním patře → výbuch |
-| 2 | výbuch bloku 1 porušil těsnost jeho střechy – vodík unikl, bez výbuchu |
-| 3 a 4 | blok 3 vybuchl; společnou ventilací vodík do bloku 4 – výbuch i bez paliva |
-
-::: notes
-Když povrchová teplota palivových proutků ze slitiny zirkonia překročí 900 °C, výrazně se zvyšuje množství exotermických reakcí zirkonia s vodní párou, při nichž vzniká oxid zirkoničitý a vodík.
-
-Vodík unikal z tlakové nádoby reaktoru a hromadil se ve vrchním patře budovy. Po dosažení výbušné koncentrace došlo k explozi a hoření – výbuch poničil vrchní patro a rozmetal trosky do okolí.
-
-Blok 2: výbuch bloku 1 porušil těsnost vrchního patra bloku 2, vodík se v něm nehromadil, a proto nevybuchl.
-
-Blok 3 vybuchl stejně jako blok 1. Měl ventilační systém propojený s blokem 4 – tam se dostal vodík a způsobil výbuch, přestože v bloku 4 nebylo palivo.
-:::
-
-## Černobyl
-
-**INES 7** – nejhorší jaderná havárie\
-**26. 4. 1986** – Ukrajina (tehdy SSSR)\
-**RBMK-1000** – grafitem moderovaný reaktor
-
-![](img/cernobyl.jpg)
-
-::: notes
-Černobyl (dnešní Ukrajina), reaktory RBMK-1000. Konec dubna 1986 – nejhorší jaderná havárie v dějinách, INES 7.
-
-Měla se provést zkouška dojezdu turbíny – zda setrvačností vyrobí elektřinu na \~45 s, než naběhnou nouzové generátory. Podmínky zkoušky spolu se sérií špatných rozhodnutí vedly k havárii (časová osa na dalších snímcích).
-:::
-
-## Černobyl – proč reaktor RBMK selhal
+## Stlačený vzduch: výroba a využití
 
 :::: {.columns}
 ::: {.column}
-**RBMK-1000 (Černobyl)**
-
-- moderátor **grafit**, voda vře přímo v kanálech
-- pára zvyšuje reaktivitu ⇒ **kladná** zpětná vazba
-- grafitové hroty tyčí reakci nejdřív urychlí
-- při nízkém výkonu nestabilní
-
-**Zacyklení:** voda → pára → vyšší reaktivita → vyšší výkon → vyšší teplota a tlak → víc páry
+![](img/s28-1.png)
 :::
 ::: {.column}
-**VVER (Temelín, Dukovany)**
+Pneumatické pohony, upínání, nářadí, ovládání armatur, tryskání, lakování a ofukování.
 
-- moderátor i chladivo **voda** pod tlakem
-- pára moderuje méně ⇒ výkon klesá
-- **záporná** zpětná vazba – reakce se sama tlumí
+**Pístový:** menší či přerušované odběry, vyšší tlaky.\
+**Šroubový:** běžný průmyslový provoz.\
+**Turbokompresor:** velké průtoky.
+
+**Požadavek na vzduch vytváří také odběr elektřiny.**
 :::
 ::::
 
 ::: notes
-Fyzikální pozadí k časové ose z textu. Všechny reaktory v Černobylu byly typu RBMK-1000 – moderátor grafit, chladivo voda, která vře přímo v kanálech.
+Stlačený vzduch zajišťuje pohyb pneumatických válců, upínání dílců, pohon nářadí nebo ovládání armatur. Používá se také při otryskávání, lakování a ofukování. Vyrábí jej kompresor, obvykle poháněný elektromotorem, takže spotřeba vzduchu vytváří odběr elektřiny.
 
-Kladná zpětná vazba (z textu): voda se mění v páru – vzniká dutina, pára zvyšuje reaktivitu, ta zvyšuje tepelný výkon, roste teplota i tlak páry – zacyklení. Voda v RBMK hlavně pohlcuje neutrony, moderuje grafit – když voda zmizí, výkon roste.
-
-Chyba projektu (z textu): hroty regulačních tyčí byly opatřeny grafitem, který reakci urychluje – při zasouvání tyčí výkon nejdřív vzrostl.
-
-Nízký výkon: v oblasti malých tepelných výkonů je RBMK nestabilní, což se vědělo. Při 30 MW byl reaktor navíc otráven xenonem (viz Rychlokurz jaderné fyziky II).
-
-Srovnání s VVER: voda je moderátor i chladivo – když se změní v páru, přestane moderovat a výkon klesá (záporná zpětná vazba).
+Na obrázku sledujme cestu od kompresoru přes vzdušník a úpravu vzduchu do rozvodu. Vzdušník vytváří zásobu, sušička a filtry zajišťují požadovanou kvalitu; zachycený kondenzát je potřeba odvést a podle složení zpracovat. Ve strojírenství jsou běžné šroubové kompresory. Pístové se uplatňují například u menších či přerušovaných odběrů a vyšších tlaků, turbokompresory u velkých průtoků. Konkrétní provedení volíme podle průběhu odběru a požadovaných parametrů.
 :::
 
-## Černobyl – pátek 25. dubna
+## Tlak a výkonnost kompresoru
 
-| Čas | Událost |
-|------------|--------------------------------------------------------------------|
-| **13:05** | příprava zkoušky dojezdu turbíny (45 s do startu nouzových generátorů); snížen výkon, odpojeno nouzové chlazení |
-| **14:00** | dispečink žádá odklad o ~9 h – nouzové chlazení zůstává odpojené v rozporu s předpisy |
-| **16:00** | ranní směna seznámená se zkouškou odchází |
-| **23:10** | příprava znovu – unavený tým, noční směna na zkoušku nepřipravená |
+**Rozhoduje tlak přímo u spotřebiče**\
+Na filtrech, sušičce, potrubí a armaturách vznikají tlakové ztráty; s odběrem mohou růst. Tlak se zpravidla uvádí jako přetlak.
+
+**Objemový průtok potřebuje referenční podmínky**\
+Výkonnost FAD (Free Air Delivery) vyjadřuje skutečnou dodávku přepočtenou na podmínky sání. Není to objem stlačeného vzduchu v potrubí ani automaticky normální m³.
+
+- Srovnávat lze údaje při srovnatelném tlaku a teplotě.
+- Úniky, zbytečně vysoký tlak a chod naprázdno zvyšují spotřebu elektřiny.
 
 ::: notes
-13:05 Začínají přípravy na zkoušku turbíny – smyslem bylo zjistit, zda turbína setrvačností vyrobí dost elektřiny ještě alespoň 45 s, než se spustí nouzové generátory. K tomu je nutno snížit výkon, jedna turbína je vypnuta. Zároveň je odpojen systém nouzového chlazení reaktoru, aby nezačal působit během testu.
+Pro spotřebič je rozhodující tlak přímo v místě odběru. Na filtrech, sušičce, potrubí a armaturách vznikají tlakové ztráty, které při vyšším průtoku zpravidla rostou. Dostatečný tlak u kompresoru proto nezaručuje dostatečný tlak u vzdáleného stroje. Než zvýšíme tlak v celé soustavě, ověříme například zanesený filtr nebo nedostatečnou kapacitu konkrétní větve.
 
-14:00 Dispečer žádá o odklad testu – blíží se svátky 1. máje, továrny potřebují dohnat plány. Test odložen o téměř 9 hodin. Systém nouzového chlazení zůstává odpojený, přestože je to v rozporu s předpisy.
-
-16:00 Ranní směna, seznámená s testem, odchází. Speciální tým elektroinženýrů zůstává.
-
-23:10 Příprava zkoušky opět začíná. Tým je unavený, střídá se odpolední a noční směna; v noční směně jsou méně zkušení operátoři, kteří se na zkoušku nepřipravovali.
+Tlak se běžně udává jako přetlak vůči atmosféře. U průtoku musíme znát referenční tlak a teplotu. Výkonnost FAD vyjadřuje skutečnou dodávku kompresoru přepočtenou na podmínky sání. Není to objem stlačeného vzduchu ve výtlačném potrubí ani automaticky údaj v normálních metrech krychlových. Dodávku kompresoru a spotřebu zařízení proto porovnáváme na stejné referenční bázi. Úniky, zbytečně vysoký tlak a chod naprázdno zvyšují náklady na výrobu vzduchu.
 :::
 
-## Černobyl – sobota 26. dubna
+## Vlhkost a kondenzát ve stlačeném vzduchu
 
-| Čas | Událost |
-|------------|--------------------------------------------------------------------|
-| **1:00** | výkon klesá pod 700 MW až na 30 MW – xenonová otrava; vypnuté ochrany, vytaženy téměř všechny tyče → jen 200 MW |
-| **1:23:04** | odpojena čerpadla, průtok klesá → voda se mění v páru → reaktivita a výkon rostou |
-| **1:23:40** | AZ-5: výkon 10× provozní, tyče se zasekávají, grafitové hroty reakci urychlí |
-| **1:24:00** | parní exploze zvedne ~1 000 t víko; hoří grafit, Zr + voda → vodík → 2. exploze |
+**Stlačení samo neznamená 100% relativní vlhkost**\
+Při stlačování se vzduch zahřívá. Při následném ochlazování relativní vlhkost roste až k nasycení.
+
+Při stejné teplotě: vzduch s 50% relativní vlhkostí po zmenšení objemu na polovinu dosáhne přibližně nasycení.
+
+- Při dalším chlazení část vodní páry kondenzuje. Chladič a odlučovač odstraní teplo a kapalnou vodu.
+- Odloučení kapek neodstraní všechnu vodní páru. Další ochlazení potrubí může vytvořit nový kondenzát.
+- Důsledky: koroze, poruchy pneumatických prvků, vady výroby a při mrazu zamrzání.
 
 ::: notes
-1:00 Operátoři mají problém udržet stabilní výkon, spouštějí regulační tyče, výkon klesá příliš rychle i pod zakázanou hranici 700 MW. Zapínají přídavné oběhové čerpadlo a vypínají nouzový systém řízení, aby se reaktor havarijně neodstavil. Silné ochlazování snižuje tlak a výkon klesne na 30 MW – reaktor je ve stavu xenonové otravy. V této oblasti výkonů je RBMK nestabilní. Automatické havarijní systémy byly úmyslně odpojeny. Pod tlakem vedení operátoři vytahují prakticky všechny regulační tyče – výkon se kvůli otravě xenonem podaří zvýšit jen na 200 MW, přesto se experiment zahajuje.
+Nasávaný vzduch obsahuje vodní páru. Při stlačování roste její koncentrace, současně se však vzduch zahřívá. Bezprostředně po stlačení proto nemusí mít relativní vlhkost 100 %. Nasycení obvykle nastává až při následném ochlazování.
 
-1:23:04 Test začíná. Operátoři odpojují napájení oběhových čerpadel – poháněl je dobíhající turbogenerátor, průtok vody klesá. Absence tyčí i chladiva zvyšuje reaktivitu. Voda se mění v páru – vzniká dutina, pára zvyšuje reaktivitu, ta tepelný výkon, roste teplota i tlak – zacyklení.
-
-1:23:40 Stisknuto havarijní odstavení AZ-5. Výkon dosahuje 10násobku provozního. Tyče se zasekly kvůli deformacím palivových trubic vlivem vysokého tlaku. Hroty tyčí jsou opatřeny grafitem urychlujícím reakci – chyba projektu.
-
-1:24:00 Praskají palivové články, úlomky padají do chladicí vody, ta se mění v páru, trubky praskají. Výbuch páry zvedá tisícitunové ocelové víko – první exploze. Dovnitř vniká vzduch s kyslíkem, začíná hořet grafit. Horký kov palivových trubek reaguje s vodou – vzniká vodík, který vybuchuje – druhá exploze.
+Představme si pro zjednodušení vzduch s relativní vlhkostí 50 %: při stejné teplotě a zmenšení objemu na polovinu se přiblíží nasycení. Jakmile pak nasycený vzduch dále chladíme, část páry zkondenzuje. Chladič a odlučovač odstraní vzniklou kapalnou vodu, ale vzduch stále obsahuje vodní páru. V chladnějším potrubí proto může vzniknout další kondenzát. Ten podporuje korozi, poruchy pneumatických prvků a vady procesu; v mrazu může také zamrznout.
 :::
 
-## Rychlokurz jaderné fyziky II: kritický reaktor
+## Úprava vzduchu a vzdušník
 
-1 neutron ze štěpení ⇒ právě 1 další štěpení. Počet štěpení konstantní ⇒ **stabilní výkon**.
-
-![](img/kriticky.png)
+| Prvek / parametr | Úloha |
+|---|---|
+| Kondenzační sušička | Ochladí vzduch, oddělí vodu; může jej znovu přihřát. |
+| Adsorpční sušička | Váže páru na silikagel, aktivovaný oxid hlinitý či molekulární síto; náplň se regeneruje. |
+| Tlakový rosný bod | Teplota začátku kondenzace při daném tlaku. Pod +3 °C může u vzduchu s TRB +3 °C vznikat voda. |
+| Filtry | Odstraňují částice a aerosoly; aktivní uhlí také olejové páry. |
+| Vzdušník | Vyrovnává krátkodobé rozdíly výroby a odběru; dlouhodobý nedostatek dodávky nepokryje. |
 
 ::: notes
-Připomenutí ze 7. cvičení: kritický reaktor – jeden neutron ze štěpení vyvolá právě jedno další štěpení. Voda zpomaluje (moderuje) neutrony, regulační tyče z boru je pohlcují. Dnes přidáme xenon.
+Sušička snižuje množství vodní páry. Kondenzační sušička vzduch ochladí a vzniklou vodu oddělí. Adsorpční zachycuje páru na porézním materiálu, například silikagelu, aktivovaném oxidu hlinitém nebo molekulárním sítu, a umožňuje nižší rosný bod. Materiál je nutné regenerovat suchým vzduchem nebo teplem.
+
+Tlakový rosný bod říká, při jaké teplotě začne za daného tlaku kondenzace. Při rosném bodu +3 °C tedy další ochlazení pod tuto teplotu může vyvolat vznik vody. Filtry odstraňují částice a aerosoly, například jemné kapky oleje. Olejové páry zachycuje aktivní uhlí. Ani bezolejový kompresor neodstraňuje nečistoty přicházející se vzduchem.
+
+Vzdušník vyrovnává krátké špičky odběru, ale nenahradí dlouhodobě chybějící výkon kompresoru. Za sušičkou poskytuje zásobu již upraveného vzduchu. Kvalitu i velikost zásoby volíme podle potřeb spotřebičů.
 :::
 
-## Xenon
+## Zásobování elektřinou a náklady
+
+**Energie a výkon nejsou totéž:** dva stroje 100 kW, každý 1 hodinu: vždy 200 kWh. Současně potřebují 200 kW; postupně pouze 100 kW.
+
+| Připojení | Technické a ekonomické důsledky |
+|---|---|
+| NN: 400 / 230 V | Zpravidla bez vlastní trafostanice; stálá distribuční platba podle hlavního jističe. |
+| VN: např. 22 kV | Vlastní transformace; k ceně distribuce přičíst pořízení, provoz, údržbu a ztráty trafostanice. |
+| VVN: např. 110 kV | Pro velké odběry; posuzuje se připojení a náklady vlastních elektrických zařízení. |
+
+::: notes
+Menší podnik bývá připojen na nízké napětí 400/230 V a zpravidla nepotřebuje vlastní transformátor. Větší podnik může odebírat na 22 kV a elektřinu si transformovat ve vlastní trafostanici. Velké areály mohou být připojeny i na 110 kV. Některé velké pohony využívají vysoké napětí přímo.
+
+Vyšší napěťová hladina může nabídnout výhodnější distribuci, ale přináší náklady na pořízení, údržbu a ztráty vlastních zařízení. Porovnáváme proto celkové náklady. Cenu silové elektřiny sjednává dodavatel, distribuční ceny stanovuje ERÚ.
+
+Vedle energie záleží na souběhu odběrů. Dva stroje o příkonu 100 kW pracující každý hodinu spotřebují celkem 200 kWh. Při současném chodu požadují 200 kW, při postupném jen 100 kW. Spotřeba energie je stejná, zatížení přípojky jiné.
+:::
+
+## Rezervovaný příkon a maximum
+
+**Příklad: rezervovaný příkon 800 kW, nejvyšší čtvrthodinový odběr v měsíci 550 kW** – platí se za příkon 800 kW a za naměřené maximum 550 kW. Snížit maximum řízením souběhu strojů se vyplatí každý měsíc. *Zdroj: ERÚ, tarifní struktura VN a VVN od 2027.*
+
+| Rezervovaný příkon | Maximální odebraný výkon – VN / VVN od 2027 |
+|---|---|
+| Dlouhodobě smluvně zajištěný rozsah odběru ve smlouvě o připojení. | Nejvyšší čtvrthodinový průměr v měsíci, naměřený a placený. |
+| NN: hlavní jistič, např. 3 × 63 A. VN / VVN: např. 800 kW. | Nic se předem nesjednává; nahradil rezervovanou kapacitu. |
+
+::: notes
+Rezervovaný příkon stanovuje dlouhodobě smluvně zajištěný rozsah odběru. Na NN jej vyjadřuje hlavní jistič, například 3 × 63 A; na VN a VVN jde o hodnotu v kW nebo MW. Podle jističe a sazby se na NN odvíjí stálá měsíční distribuční platba.
+
+Do konce roku 2026 se na VN a VVN navíc sjednávala rezervovaná kapacita (roční nebo měsíční) a platilo se za její překročení. Od 1. 1. 2027 ERÚ kapacitu zrušil: platí se cena za rezervovaný příkon a cena za maximální odebraný výkon, tedy nejvyšší čtvrthodinový průměr v měsíci. Platbu za příkon nově hradí i výrobci, kteří byli dosud osvobozeni. NN se změna netýká.
+
+Příliš vysoký rezervovaný příkon se platí zbytečně – ERÚ vyzýval podniky, aby ho do konce 2026 upravily podle skutečné potřeby.
+:::
+
+## Maximální čtvrthodinový průměr
 
 :::: {.columns}
 ::: {.column}
-![](img/xenon.png)
+**P₁₅ = E₁₅ / 0,25 h**
+
+**P₁₅ = 100 kWh / 0,25 h = 400 kW**
+
+Měsíční maximum je nejvyšší z těchto průměrů. Krátká okamžitá špička není totéž co čtvrthodinové maximum.
+
+**Na VN a VVN se od 2027 platí za toto měsíční maximum (předchozí snímek).**
 :::
 ::: {.column}
-**Štěpné produkty – „velbloudí“ křivka**\
-štěpení ^235^U dává dva vrcholy – lehčí a těžší úlomek
-
-**Nejzajímavější je řetězec končící ^135^Xe**\
-^135^Xe velmi silně pohlcuje neutrony
+| Průběh během čtvrthodiny | Odebraná energie |
+|---|---|
+| 600 kW po dobu 5 minut | 50 kWh |
+| 300 kW po dobu 10 minut | 50 kWh |
 :::
 ::::
 
 ::: notes
-Štěpné produkty se řídí „velbloudí“ křivkou – dva vrcholy výtěžku (hmotnostní čísla kolem 95 a 140). Nejzajímavější je řetězec končící Xe135: Te135 → I135 → Xe135 → Cs135. Xe135 je velmi silný pohlcovač neutronů.
+Čtvrthodinový průměr vypočítáme z energie odebrané za daných 15 minut, kterou vydělíme čtvrt hodinou. Nejde tedy o nejvyšší okamžitý údaj příkonu.
+
+V příkladu podnik odebírá pět minut 600 kW a dalších deset minut 300 kW. První část představuje 50 kWh a druhá také 50 kWh. Celkových 100 kWh vydělíme 0,25 hodiny a dostaneme průměr 400 kW. Maximem za měsíc je nejvyšší z takto stanovených čtvrthodinových průměrů.
+
+Řízením souběhu strojů lze toto maximum omezit, i když se celková energie nezmění. Od 1. ledna 2027 se na VN a VVN za toto maximum přímo platí, místo dřívější rezervované kapacity.
 :::
 
-## Rychlokurz jaderné fyziky II: xenon v reaktoru
-
-**Xenon** pohlcuje neutrony jako regulační tyč ⇒ snižuje reaktivitu.
-
-![](img/xenon-reaktor.png)
-
-::: notes
-Xenon v aktivní zóně funguje podobně jako regulační tyč – pohlcuje neutrony, a tím snižuje reaktivitu. Při ustáleném provozu je jeho koncentrace v rovnováze (vzniká z jódu a zároveň vyhořívá pohlcováním neutronů).
-:::
-
-## Jodová jáma / otrava xenonem
+## Účiník a kompenzace
 
 :::: {.columns}
 ::: {.column}
-![](img/jodova-jama.png)
+Činný výkon P koná práci. Jalový výkon Q souvisí s ukládáním a vracením energie v elektrických a magnetických polích.
+
+**cos φ = P / S** (pro sinusový průběh)
+
+- Kondenzátorová kompenzace omezuje odběr jalového výkonu: menší proud a ztráty, uvolnění kapacity vedení a transformátorů.
+- VN/VVN 2026: při induktivním cos φ pod 0,95 další platba; zpoplatněna může být i dodávka jalové energie při překompenzování.
+
+**Kompenzace sama přímo nemění rezervovaný příkon ani kapacitu v kW.**
 :::
 ::: {.column}
-**Po snížení výkonu**
-
-- ^135^Xe dál vzniká z ^135^I
-- neutrony ho už „nespalují“
-- koncentrace roste ⇒ reaktor nejde znovu najet
-
-**Černobyl**\
-otrava při 30 MW ⇒ obsluha vytáhla téměř všechny tyče
+| P = 100 kW; stejné napětí | cos φ = 0,80 | cos φ = 0,95 |
+|---|---|---|
+| Zdánlivý výkon S | 125 kVA | 105 kVA |
+| Proud | 180 A | 152 A |
 :::
 ::::
 
 ::: notes
-Po snížení výkonu nebo odstavení vzniká Xe135 dál z rozpadu I135, ale už neubývá pohlcováním neutronů → koncentrace xenonu roste (maximum zhruba po 10 hodinách) a reaktor nelze krátkodobě znovu najet – jodová jáma.
+Činný výkon P se využívá k práci, teplu nebo světlu. Motory a transformátory současně potřebují magnetické pole, v němž se při střídavém proudu energie ukládá a vrací do obvodu. Tato výměna souvisí s jalovým výkonem a zvyšuje proudové zatížení.
 
-Souvislost s Černobylem: po poklesu na 30 MW byl reaktor otráven xenonem. Aby obsluha výkon zvedla, vytáhla téměř všechny regulační tyče – reaktor tak ztratil rezervu pro bezpečné odstavení.
+Pro sinusový průběh vyjadřuje účiník cos φ poměr činného a zdánlivého výkonu. Při stejném činném výkonu znamená nižší účiník vyšší proud. V příkladu zvýšení cos φ z 0,8 na 0,95 sníží proud přibližně ze 180 na 152 A. Klesnou ztráty v přívodu a odlehčí se transformátoru; potřebná výrobní práce zůstává stejná. Horší účiník mívají málo zatížené asynchronní motory a motory běžící naprázdno.
+
+Kondenzátorová baterie zajišťuje část výměny jalové energie místně. Regulátor její stupně připojuje i odpojuje. Na VN/VVN v roce 2026 při induktivním cos φ pod 0,95 vzniká přirážka. Příliš mnoho připojených kondenzátorů může naopak způsobit zpoplatněnou dodávku jalové energie do sítě. Kompenzace přímo nesnižuje rezervovaný příkon ani kapacitu v kW; na NN pomáhá lépe využít proudový limit jističe.
+:::
+
+## Vlastní zdroje, akumulace a záloha
+
+- Menší nákup ze sítě nemusí znamenat menší spotřebu zařízení.
+- Běžná FVE při výpadku automaticky nezálohuje; záložní provoz vyžaduje odpovídající zapojení.
+
+| Zařízení | Co rozhoduje |
+|---|---|
+| Fotovoltaika | Sluneční záření, střídač a souběh výroby se spotřebou. |
+| Kogenerace | Současná výroba elektřiny a využitelného tepla. |
+| Baterie | Výkon v kW a uložená energie v kWh. |
+| Generátor | Po spuštění může převzít vybrané odběry. |
+| UPS | Elektronický zdroj se zásobou energie, obvykle baterií; překlene výpadek např. pro řízení. |
+
+::: notes
+Vlastní zdroj posuzujeme podle průběhu výroby a potřeby podniku. U fotovoltaiky je důležitý souběh sluneční výroby s odběrem, u kogenerace také využití vznikajícího tepla. Vlastní výroba může snížit nákup ze sítě, aniž by se změnila spotřeba samotné technologie.
+
+U baterie rozlišujeme výkon v kW a kapacitu v kWh: výkon určuje, jak velký odběr pokryje, kapacita ovlivňuje dobu dodávky. Pro zálohování se používá také generátor a UPS. Generátor převezme vybrané odběry po spuštění, UPS s akumulátorem může překlenout výpadek například řídicích systémů. Běžná fotovoltaika připojená k síti sama nezaručuje napájení při jejím výpadku; záložní provoz vyžaduje odpovídající technické řešení.
+:::
+
+## Principy energetického managementu
+
+**Soustavné řízení energetické náročnosti**\
+Audit identifikuje stav a možnosti. Energetický management opatření zavádí, ověřuje jejich účinek a udržuje výsledky.
+
+- ISO 50001: systém odpovědností, postupů a zlepšování; samotný software ani certifikát nezaručuje úsporu.
+- Vymezit hranice a bilanci: palivo a teplo z něj nesčítat jako dva nezávislé vstupy.
+- Určit významná užití energie a měřit související výrobu, provozní dobu, teploty či tlaky.
+- Rozdíl hlavního a podružných měření není automaticky ztrátou.
+
+::: notes
+Energetický management je soustavná práce s měřením, cíli, odpovědností a ověřováním výsledků. Audit může odhalit příležitosti a navrhnout opatření; management zajišťuje jejich provedení a dlouhodobé udržení přínosu. ISO 50001 poskytuje rámec tohoto systému. Samotné pořízení softwaru úspory nezajistí.
+
+Nejprve stanovíme, jakou část podniku hodnotíme, a sestavíme energetickou bilanci. Pozor na dvojí započtení: nakoupený plyn a teplo vyrobené z tohoto plynu nejsou dva nezávislé energetické vstupy. Podružná měření pomohou rozlišit významné spotřeby. Rozdíl mezi hlavním měřením a součtem podružných měření ale nemusí být jen ztráta; mohou v něm být i neměřené odběry. Pro vysvětlení spotřeby potřebujeme také údaje o výrobě a provozních podmínkách.
+:::
+
+## EnPI a výchozí stav EnB
+
+**EnPI je ukazatel energetické náročnosti. Vztahuje spotřebu k tomu, co podnik skutečně dělá.**
+
+**EnPI = E / N** [kWh/kus]
+
+E: energie za stejné období; N: počet dobrých kusů.\
+Další příklady: kWh/m³ vzduchu při stejných podmínkách; EER chlazení.
+
+**EnB: výchozí stav pro porovnání**\
+Výsledek ovlivňuje objem a skladba výroby, počasí i stálá spotřeba. Normalizace přepočte výchozí spotřebu na srovnatelné podmínky; samotné kWh/kus nemusí stačit.
+
+::: notes
+EnPI (Energy Performance Indicator) je ukazatel energetické hospodárnosti. Může jít například o spotřebu elektřiny na vyrobený kus nebo na dodaný objem stlačeného vzduchu. Energie i množství produkce musí odpovídat stejnému období a stejné hodnocené části podniku. U vzduchu navíc potřebujeme srovnatelné referenční podmínky, tlak a kvalitu.
+
+EnB (Energy Baseline) je výchozí srovnávací základna. Umožňuje posoudit, zda se hospodárnost skutečně zlepšila. Samotný pokles fakturované energie nestačí: mohla klesnout výroba nebo být teplejší zima. Ani kWh na kus vždy nezohlední vše, protože stálé odběry se při menší výrobě rozpočítají na méně kusů. Normalizací tyto vlivy zohledníme. Ptáme se, kolik by původní systém spotřeboval za dnešních podmínek.
+:::
+
+## Je pokles spotřeby skutečnou úsporou?
+
+:::: {.columns}
+::: {.column}
+**Výchozí model: E = 20 000 + 4 · N**
+
+E v kWh; N je počet kusů za hodnocené období.
+
+**Porovnatelná úspora: 68 − 60 = 8 MWh.**
+
+Rozdíl 100 − 60 = 40 MWh zahrnuje také vliv nižší výroby.
+:::
+::: {.column}
+| Situace | Výroba | Spotřeba |
+|---|---|---|
+| Původní provoz | 20 000 kusů | 100 MWh |
+| Po změně | 12 000 kusů | 60 MWh |
+| Výchozí model při nové výrobě | 12 000 kusů | 68 MWh |
+:::
+::::
+
+::: notes
+Model rozděluje měsíční spotřebu na stálých 20 000 kWh a výrobní část 4 kWh na kus. Při 20 000 kusech proto původní spotřeba dosahovala 100 MWh.
+
+Po opatření podnik vyrobil jen 12 000 kusů a spotřeboval 60 MWh. Rozdíl faktur je sice 40 MWh, ale část poklesu způsobila menší výroba. Do původního modelu proto dosadíme nových 12 000 kusů: 20 000 + 4 × 12 000 = 68 000 kWh. Proti této srovnávací hodnotě je skutečná spotřeba nižší o 8 MWh. To je vyhodnocené zlepšení při zachování ostatních podmínek modelu.
+:::
+
+## PDCA – od vyhodnocení k opatřením a flexibilitě
+
+:::: {.columns}
+::: {.column}
+![](img/pdca.svg)
+:::
+::: {.column}
+**Plan:** cíle, opatření a odpovědnosti.\
+**Do:** provedení opatření.\
+**Check:** ověření výsledku.\
+**Act:** náprava a udržení zlepšení.
+
+Odstranit zbytečný provoz, optimalizovat zařízení, využít odpadní teplo. Rozlišovat úsporu energie, levnější nákup a omezení špiček.
+
+**Flexibilita mění čas odběru; nemusí šetřit energii.** Příklady: přesun nabíjení vozíků, předchlazení zásobníku, změna souběhu zařízení.
+:::
+::::
+
+::: notes
+Cyklus PDCA převádí zjištění do soustavného zlepšování. Nejprve naplánujeme opatření, odpovědnost a způsob ověření. Potom opatření provedeme, změříme výsledek vůči srovnatelnému výchozímu stavu a upravíme provozní postupy tak, aby se přínos udržel. Začít lze odstraněním zbytečné spotřeby a vhodným nastavením provozu, potom posuzovat využití odpadního tepla a investice.
+
+Propojení měření a řízení umožňuje také flexibilitu: například odložit nabíjení vozíků, předchladit zásobník nebo omezit souběh kompresorů a elektrických ohřevů. Musí přitom zůstat zachován potřebný tlak vzduchu, teplota procesu a termíny výroby. Úspora energie, levnější odběr a snížení výkonové špičky jsou různé výsledky. Přesun spotřeby může snížit náklady, aniž by snížil počet odebraných kWh.
 :::
 
 ## Co si zapamatovat
 
-**Dohled**\
-SÚJB (ČR) a MAAE (svět); stupnice INES 0–7, havárie od stupně 4.
+- Energetika 4.0: decentralizovaná soustava a páteřní síť; Smart Grids × HDO.
+- Cena elektřiny a poptávka; prosumer, virtuální elektrárna, flexibilita spotřeby.
+- Teplo: požadavky na dodávku a volba teplonosného média.
+- Zemní plyn: přepočet spotřeby z m³ na MWh.
+- Chlazení: princip a ukazatel EER.
+- Stlačený vzduch: tlak, průtok (FAD), vlhkost, kvalita a úprava.
+- Elektřina: rezervovaný příkon a měsíční čtvrthodinové maximum.
+- Energetický management: PDCA, EnPI, EnB a vyhodnocování úspor.
 
-**Před – při – po**\
-Analýzy, pasivní a aktivní bezpečnostní prvky, havarijní plány.
-
-**Havárie**\
-Bohunice INES 4, TMI 5, Fukušima 7, Černobyl 7.
-
-**Společný jmenovatel**\
-Zbytkové teplo je nutné odvádět i po odstavení; havárie = řetězec selhání techniky i lidí.
+::: notes
+Podle záchytných bodů 8. cvičení (CE-cviceni-9-zachytne-body.docx).
+:::
 
 ## Příště
 
-**Podniková energetika a Energetika 4.0**\
-průmysl 4.0, smart grids, energetické hospodářství podniků, energetický management
+**Vodní energetika**
+
+10\. cvičení
 
 ::: notes
-9. cvičení (podle revidovaného harmonogramu): podniková energetika a Energetika 4.0.
+9. cvičení (podle revidovaného harmonogramu): vodní energetika.
 :::
 
 ## Děkuji za pozornost
 
-**Why Chernobyl Exploded – The Real Physics Behind The Reactor** (Scott Manley, YouTube)\
-<https://www.youtube.com/watch?v=q3d3rzFTrLg>
+**What does the world's largest machine do? – Henry Richardson** (TED-Ed, YouTube)\
+<https://www.youtube.com/watch?v=YomAHwuuQEI>
 
-![](img/video.png)
+![](img/video.jpg)
+
+::: notes
+Video o elektrizační soustavě jako jednom propojeném stroji: vyrovnávání výroby a spotřeby, obnovitelné zdroje, chytré řízení. Navazuje na úvodní část o Energetice 4.0 a chytrých sítích.
+:::

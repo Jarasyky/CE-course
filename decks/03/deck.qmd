@@ -339,7 +339,7 @@ b) W = η · Q~1~ · 10 000 = 0,3 · 0,5 MJ · 10 000 = **1,5 GJ**
 ## Příště
 
 **Mechanika tekutin**\
-Tlak z 1. cvičení a ideální plyn z 2. cvičení rozšíříme na proudící tekutiny a na skutečnou vodu a páru, pracovní látku elektráren. Carnota a T-s diagram znovu potkáme v 6. cvičení.
+Tlak z 1. cvičení a ideální plyn z 2. cvičení rozšíříme na proudící tekutiny a na skutečnou vodu a páru, pracovní látku elektráren. Carnota a T-s diagram znovu potkáme v 5. cvičení.
 
 ## Děkuji za pozornost
 

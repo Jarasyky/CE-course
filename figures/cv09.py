@@ -2,210 +2,165 @@
 # requires-python = "==3.12.*"
 # dependencies = ["matplotlib==3.10.*", "numpy==2.*"]
 # ///
-"""Figures for cv9: wind and solar output, midday surplus, energy management cycle (data: fetch.py), schemes."""
-from datetime import date
+"""Figures for cv9: hydropower production in Czechia (data: fetch.py), the Vltava cascade."""
 from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
 
 import scheme as sch
-from style import ALT, CAPTION, COLD, COLUMN, GREY, HOT, INK, axes, num, save, values
-
-SUN = "#E8A200"
+from style import ALT, CAPTION, COLD, GREY, INK, axes, num, save, values
 
 
-SOURCE = dict(size=12, color=GREY)
-
-
-def load(name):
-    return np.genfromtxt(Path(__file__).parent / name, delimiter=",", skip_header=2, names=True, dtype=None, encoding="utf-8")
-
-
-WEEKDAY = ("po", "út", "st", "čt", "pá", "so", "ne")
-czech = lambda q: f"{q.day}. {q.month}. {q.year}"
-
-
-def vitr_fv():
-    d = load("cz-vitr-fv.csv"); t = np.arange(len(d)) / 4; days = [date.fromisoformat(d["time"][i][:10]) for i in (0, 96, 192)]
+def vyroba():
+    d = np.genfromtxt(Path(__file__).parent / "cz-vodni.csv", delimiter=",", skip_header=2, names=True)
     fig, ax = plt.subplots(1, 2, figsize=CAPTION, layout="constrained"); fig.get_layout_engine().set(wspace=.06, rect=(0, .05, 1, .95))
-    for a, key, color, name, top in zip(ax, ("wind", "solar"), (COLD, SUN), ("větrné elektrárny v ČR", "fotovoltaika v ČR"), (340, 3700)):
-        y = d[key]; k = y.argmax(); axes(a, "", "výkon [MW]", (0, 72), (0, top))
-        a.fill_between(t, y, color=color, alpha=.18, lw=0); a.plot(t, y, color=color, lw=2.4)
-        a.text(1.5, top * .91, name, weight="bold", size=18, va="center")
-        marks = [(0, "", "0")]
-        for k in ([y.argmin(), y.argmax()] if key == "wind" else [96 + y[96:192].argmax(), y.argmax()]):
-            a.plot([0, t[k]], [y[k]] * 2, color=GREY, lw=1.2, ls=(0, (5, 4)), zorder=1); a.plot(t[k], y[k], "o", color=INK, ms=7, zorder=6); marks.append((y[k], "", num(y[k])))
-        values(a, [(12 + 24 * i, "", f"{WEEKDAY[q.weekday()]} {q.day}. {q.month}.") for i, q in enumerate(days)], marks); a.tick_params(axis="x", length=0); a.grid(False, axis="x")
-        for x in (24, 48):
-            a.axvline(x, ymax=.84, color="#C8C8C8", lw=1.2, zorder=0)
-    fig.text(.005, .012, f"Data: energy-charts.info (Fraunhofer ISE), {czech(days[0])} – {czech(days[-1])}, CC BY 4.0", **SOURCE)
-    save(fig, 9, "vitr-fv")
+    x = d["year"]
+    for a, key, color, name in zip(ax, ("hydro", "pumped"), (COLD, ALT), ("klasické vodní", "přečerpávací")):
+        y = d[key]; axes(a, "", "výroba [GWh/rok]", (x[0] - .7, x[-1] + .7), (0, 3800))       # the same scale in both
+        lo, hi = y.argmin(), y.argmax(); a.bar(x, y, .72, color=color, alpha=.45); a.bar(x[[lo, hi]], y[[lo, hi]], .72, color=color)
+        for i in (lo, hi):
+            a.text(x[i] + (.5 if x[i] == x[-1] else 0), y[i] + 60, num(y[i]), ha="right" if x[i] == x[-1] else "center", va="bottom", size=16, weight="bold")
+        a.text(x[0] - .4, 3480, name, weight="bold", size=18, va="center")
+        values(a, [(v, "", str(v)) for v in range(int(x[-1]), int(x[0]) - 1, -4)], [(v, "", num(v)) for v in (0, 1000, 2000, 3000)]); a.grid(False, axis="x")
+    fig.text(.005, .012, "Data: Eurostat (nrg_bal_peh), Česko, hrubá výroba", size=12, color=GREY)
+    save(fig, 9, "vyroba")
 
 
-def prebytek():
-    d = load("de-prebytek.csv"); t = np.arange(len(d)) / 4; other, gen, use, price = d["other"] / 1e3, (d["other"] + d["solar"]) / 1e3, d["load"] / 1e3, d["price"]
-    fig, (a, b) = plt.subplots(2, 1, figsize=COLUMN, height_ratios=(2.1, 1), sharex=True, layout="constrained"); fig.get_layout_engine().set(hspace=.02, rect=(0, .05, 1, .95))
-    k, m = (gen - use).argmax(), price.argmin(); print(f"surplus max {gen[k] - use[k]:.1f} GW at {t[k]} h ({gen[k]:.1f} / {use[k]:.1f}); price min {price[m]} at {t[m]} h, negative {(price < 0).sum() / 4} h")
-    axes(a, "", "výkon [GW]", (0, 24), (0, 68))
-    a.fill_between(t, other, color="#DADADA", lw=0); a.fill_between(t, other, gen, color=SUN, alpha=.45, lw=0)
-    a.fill_between(t, use, gen, where=gen > use, interpolate=True, color=HOT, alpha=.6, lw=0); a.plot(t, use, color=INK, lw=3)
-    a.text(3.6, 12, "ostatní zdroje", ha="center", size=16); a.text(13, 25, "fotovoltaika", ha="center", size=16)
-    a.text(.4, 48.5, "spotřeba", size=16, weight="bold"); a.text(13, 60.5, "přebytek", ha="center", size=17, weight="bold", color=HOT)
-    a.plot([t[k]] * 2, [use[k], gen[k]], "o", color=INK, ms=6, zorder=6)
-    for y in (use[k], gen[k]):
-        a.plot([0, t[k]], [y, y], color=GREY, lw=1.1, ls=(0, (5, 4)), zorder=1.5)
-    values(a, [(h, "", str(h)) for h in (0, 6, 12, 18, 24)], [(0, "", "0"), (use[k], "", num(use[k])), (gen[k], "", num(gen[k]))]); a.grid(False); a.tick_params(labelbottom=False)
-    axes(b, "denní doba [h]", "", (0, 24), (-580, 290)); b.step(t, price, where="post", color=ALT, lw=2.6)
-    b.fill_between(t, price, 0, where=price < 0, step="post", color=ALT, alpha=.2, lw=0); b.axhline(0, color=INK, lw=1.2)
-    b.text(.4, -300, "cena\n[€/MWh]", size=16, va="center", color=ALT, weight="bold")
-    values(b, [(h, "", str(h)) for h in (0, 6, 12, 18, 24)], [(price.max(), "", num(price.max())), (0, "", "0"), (price[m], "", "−" + num(-price[m]))]); b.grid(False)
-    fig.text(.005, .01, f"Německo {czech(date.fromisoformat(d['time'][0][:10]))}, data: energy-charts.info (Fraunhofer ISE), SMARD.de, CC BY 4.0", size=11, color=GREY)
-    save(fig, 9, "prebytek")
+# dam: river km, top water level [m n. m.], max depth [m], reservoir length [km], installed power [MW]
+# cs.wikipedia: Vltavská kaskáda (levels from Povodí Vltavy) and the articles of the power plants; Kořensko: ČEZ
+KASKADA = (("Lipno I", 329.54, 725.6, 21.5, 48.0, 120), ("Lipno II", 319.12, 563.4, 11.5, 7.0, 1.5),
+           ("Hněvkovice", 210.39, 370.1, 27.0, 17.0, 9.6), ("Kořensko", 200.41, 353.6, 8.0, 0, 3.8),
+           ("Orlík", 144.70, 353.6, 74.0, 68.0, 364), ("Kamýk", 134.73, 284.6, 17.0, 10.0, 40),
+           ("Slapy", 91.69, 270.6, 58.0, 43.0, 144), ("Štěchovice", 84.44, 219.4, 22.5, 9.4, 22.5), ("Vrané", 71.33, 200.1, 9.7, 13.0, 13.9))
 
 
-def pdca():
-    fig, a = sch.canvas(*COLUMN); w, h = 2.5, .86; c, d = 3.1, 2.5
-    fills = dict(P=COLD, D="#3E8E41", C=SUN, A=ALT)
-    steps = (("P", 0, 2.05, "měření spotřeby"), ("P", 1.75, .74, "stanovení\npotenciálu úspor"), ("D", 1.75, -.74, "realizace\nopatření"),
-             ("C", 0, -2.05, "vyhodnocení\nspotřeby"), ("C", -1.75, -.74, "porovnání\nvelikosti úspor"), ("A", -1.75, .74, "aktualizace\nkoncepce"))
-    for k, dx, dy, t in steps:
-        x, y = c + dx, d + dy
-        sch.box(a, x - w / 2, y - h / 2, w, h, .14, ec=fills[k], lw=3)
-        sch.box(a, x - w / 2, y - h / 2, .5, h, .14, fc=fills[k], ec=fills[k], lw=3); sch.letter(a, x - w / 2 + .25, y, k, 22); a.patches[-1].set_color("white")
-        sch.label(a, x + .25, y, t, 15, va="center")
-    for x, y, ang in ((1.0, 1.4, -35), (1.75, 0, -90), (1.0, -1.4, -145), (-1.0, -1.4, 145), (-1.75, 0, 90), (-1.0, 1.4, 35)):
-        sch.arrow(a, c + x, d + y, ang, GREY, .13)
-    sch.label(a, c, d, "PDCA", 26, va="center", weight="bold", color=GREY)
-    save(fig, 9, "pdca")
+def kaskada():
+    """Longitudinal profile of the Vltava: reservoirs as wedges from the dam to the end of the backwater."""
+    from matplotlib.patches import Polygon
+    from style import WIDE
+    fig, a = plt.subplots(figsize=WIDE, layout="constrained"); fig.get_layout_engine().set(rect=(0, .04, 1, .96)); a.invert_xaxis()
+    axes(a, "říční kilometr (od soutoku s Labem)", "nadmořská výška [m]", (390, 55), (150, 1060))
+    surf = [(390, 740)]                                                    # water surface, upstream to downstream
+    for name, km, h, d, L, P in KASKADA:
+        if L:
+            surf += [(km + L, h)]
+        surf += [(km, h), (km - .01, None)]
+    for (name, km, h, d, L, P) in KASKADA:
+        if L:
+            a.add_patch(Polygon([(km + L, h), (km, h), (km, h - d)], fc=COLD, alpha=.35, lw=0, zorder=2))
+        a.plot([km, km], [h - d - 8, h + 6], color=INK, lw=3.5 if P > 30 else 2.2, solid_capstyle="butt", zorder=4)
+    # free-flowing river between the reservoirs (straight lines, simplified)
+    river = [(390, 745), (377.5, 725.6), (329.54, 725.6), (329.4, 700), (326.1, 563.4), (319.12, 563.4), (319.0, 552), (227.4, 370.1), (210.39, 370.1),
+             (210.3, 354), (200.41, 353.6), (144.70, 353.6), (144.6, 290), (134.73, 284.6), (134.6, 272), (91.69, 270.6), (91.6, 222), (84.44, 219.4),
+             (84.3, 202), (71.33, 200.1), (71.2, 192), (55, 188)]
+    a.plot(*np.array(river).T, color=COLD, lw=2, zorder=3)
+    lab = {"Lipno I": (333, 745), "Lipno II": (316, 585), "Hněvkovice": (214, 390), "Kořensko": (199, 390), "Orlík": (148, 375),
+           "Kamýk": (133, 375), "Slapy": (97, 290), "Štěchovice": (84, 290), "Vrané": (71, 290)}
+    for name, km, h, d, L, P in KASKADA:
+        lx, ly = lab[name]; a.plot([km, km, lx], [h + 7, ly - 22, ly - 6], color=GREY, lw=.8, zorder=3)
+        a.text(lx, ly, f"{name} {num(P, 0 if P == int(P) else 1)} MW", size=12, rotation=90, ha="center", va="bottom", weight="bold" if P > 100 else None)
+    values(a, [(v, "", str(v)) for v in (350, 300, 250, 200, 150, 100, 60)], [(v, "", str(v)) for v in (200, 300, 400, 500, 600, 700)])
+    tot = sum(k[-1] for k in KASKADA)
+    a.text(385, 168, f"celkem {num(tot)} MW + přečerpávací Štěchovice II 45 MW", size=14, va="bottom")
+    fig.text(.005, .01, "Hladiny, hloubky a délky vzdutí: Povodí Vltavy (podle Wikipedie), výkony: ČEZ, Wikipedie. Úseky volné řeky zjednodušeně jako přímky.", size=11, color=GREY)
+    save(fig, 9, "kaskada-profil")
 
 
-def teplovodni():
-    """Two-pipe hot water heating."""
-    fig, a = sch.canvas(*COLUMN); p, t = sch.pipe, sch.label; xs, ys, w, h = (1.75, 3.95), (3.85, 2.5), 1.35, .62
-    for y in ys:
-        p(a, [(.85, y + .95), (xs[1] + .15, y + .95), (xs[1] + .15, y + h)], HOT, arrows=(.22,)); p(a, [(xs[0] + .15, y + .95), (xs[0] + .15, y + h)], HOT, arrows=())
-        p(a, [(xs[0] + w - .15, y), (xs[0] + w - .15, y - .2), (5.95, y - .2)], COLD, arrows=(.45,)); p(a, [(xs[1] + w - .15, y), (xs[1] + w - .15, y - .2)], COLD, arrows=())
-        for x in xs:
-            sch.box(a, x, y, w, h); [a.plot([q, q], [y + .1, y + h - .1], color="#B5B5B5", lw=2, zorder=5) for q in np.linspace(x + .15, x + w - .15, 8)]
-    p(a, [(.85, 1.3), (.85, ys[0] + .95)], HOT, arrows=(.5,)); p(a, [(5.95, ys[0] - .2), (5.95, .55), (1.6, .55)], COLD, arrows=(.25, .62))
-    sch.box(a, .1, .25, 1.5, 1.1); t(a, .85, .8, "kotel", 18, weight="bold"); sch.pump(a, .85, 1.85, 90)
-    p(a, [(3.15, .55), (3.15, .85)], COLD, arrows=()); sch.condenser(a, 2.85, .85, .6, .85, .42, COLD, .28)
-    t(a, 1.2, 1.85, "oběhové čerpadlo", 15, ha="left"); t(a, 3.58, 1.28, "expanzní\nnádoba", 15, ha="left")
-    t(a, .42, 3.1, "přívod\n70 °C", 16, color=HOT, weight="bold"); t(a, 4.75, .28, "zpátečka 50 °C", 16, color=COLD, weight="bold")
-    t(a, 3.52, ys[0] + .31, "otopná\ntělesa", 14)
-    save(fig, 9, "teplovodni-soustava")
+WATER_FILL, CONCRETE, GROUND, DEEP = "#BFE3F5", "#CFCFCF", "#D8C3A0", "#1F6E99"
 
 
-def chlazeni():
-    """Numbers are those of the example on the slide."""
-    fig, a = sch.canvas(*COLUMN); p, t = sch.pipe, sch.label; l, r, b, tp = 1.15, 4.55, 1.35, 3.65; m = (b + tp) / 2
-    p(a, [(r, m), (r, tp), (l, tp), (l, m)], HOT, arrows=(.16, .9)); p(a, [(l, m), (l, b), (r, b), (r, m)], COLD, arrows=(.1, .84))
-    for y, name, c in ((tp, "kondenzátor", HOT), (b, "výparník", COLD)):
-        sch.box(a, 1.85, y - .42, 2.0, .84, .08); t(a, 2.85, y + .2, name, 16, weight="bold"); a.plot([1.85, 2.05, 2.2, 2.4, 2.6, 2.8, 3.0, 3.2, 3.4, 3.6, 3.7, 3.85], y - .14 + np.array([.14, .14, .14, -.12, .12, -.12, .12, -.12, .12, -.12, .14, .14]) * 1, color=c, lw=2.6, zorder=5, solid_joinstyle="round")
-    sch.valve(a, l, m, vertical=True, s=.24); a.add_patch(plt.Circle((r, m), .34, fc=sch.BODY, ec=INK, lw=2, zorder=5))
-    a.plot([r - .3, r - .17], [m - .15, m + .29], color=INK, lw=2, zorder=6); a.plot([r + .3, r + .17], [m - .15, m + .29], color=INK, lw=2, zorder=6)
-    t(a, l + .35, m, "škrticí\nventil", 16, ha="left"); t(a, r - .45, m, "kompresor", 16, ha="right")
-    for x in (2.35, 2.85, 3.35):
-        p(a, [(x, tp + .46), (x, tp + .78)], HOT, arrows=()); sch.arrow(a, x, tp + .82, 90, HOT, .11); p(a, [(x, b - .85), (x, b - .58)], COLD, arrows=()); sch.arrow(a, x, b - .55, 90, COLD, .11)
-    p(a, [(5.75, m), (5.1, m)], "#2E7D32", arrows=()); sch.arrow(a, 5.04, m, 180, "#2E7D32", .12)
-    t(a, 3.75, tp + .72, "125 kW do okolí", 16, ha="left", color=HOT, weight="bold"); t(a, 3.65, b - .78, "100 kW z procesu", 16, ha="left", color=COLD, weight="bold"); t(a, 5.5, m + .36, "25 kW\nelektřina", 15, color="#2E7D32", weight="bold")
-    for x, y, n, dx, dy in ((r, b, "1", .25, -.05), (r, tp, "2", .25, .05), (l, tp, "3", -.25, .05), (l, b, "4", -.25, -.05)):
-        sch.state(a, x, y, n, dx, dy)
-    t(a, .42, tp - .55, "vysoký\ntlak", 15, color=HOT); t(a, .42, b + .5, "nízký\ntlak", 15, color=COLD)
-    save(fig, 9, "chladici-okruh")
+def poly(a, pts, fc, z=2, ec="none", lw=0, **kw):
+    from matplotlib.patches import Polygon
+    a.add_patch(Polygon(pts, closed=True, fc=fc, ec=ec, lw=lw, zorder=z, **kw))
 
 
-def revoluce():
-    """Christoph Roser's Industry 4.0 picture (CC BY-SA 4.0, text-free version) with the Czech text as vector text."""
-    from matplotlib.patches import Rectangle
-    img = plt.imread(Path(__file__).with_name("prumysl-4.0.png")); H = 470; BOX, NAVY = 165, "#17375E"
-    fig = plt.figure(figsize=(7.9, 3.9)); a = fig.add_axes([0, 0, 1, 1]); a.set_axis_off()
-    a.set_xlim(0, 1332); a.set_ylim(H + BOX + 40, 0); a.imshow(img, extent=(0, 1332, H, 0), zorder=1)
-    items = ("mechanizace,\nvodní energie,\nparní energie", "masová produkce,\nmontážní linky,\nelektřina", "počítače,\nautomatizace", "kyberneticko-\nfyzikální systémy")
-    for k, text in enumerate(items):
-        x = 8 + k * 320; cx = 175 + k * 320
-        a.add_patch(Rectangle((cx - 60, 345), 120, 100, fc=NAVY, lw=0, zorder=2))
-        a.text(cx, 395, f"{k + 1}. průmyslová\nrevoluce", size=15, color="white", weight="bold", ha="center", va="center", linespacing=1.1, zorder=3)
-        a.add_patch(Rectangle((x, H + 10), 312, BOX, fc="#DCDCDC", lw=0, zorder=2)); a.text(x + 156, H + 10 + BOX / 2, text, size=14, ha="center", va="center", color=INK, zorder=3)
-    a.text(1332, H + BOX + 35, "Obrázek: Christoph Roser, AllAboutLean.com, CC BY-SA 4.0 (česky upraveno)", size=9, color=GREY, ha="right", va="bottom")
-    save(fig, 9, "prumyslove-revoluce")
+def unit(a, x, y_run, y_gen, s=1.0):
+    """Vertical Kaplan set: runner (hub and two blades seen from the side), shaft, generator."""
+    from matplotlib.patches import Ellipse, FancyBboxPatch
+    a.plot([x, x], [y_run, y_gen], color=INK, lw=3.5 * s, zorder=5)
+    a.add_patch(Ellipse((x, y_run), .14 * s, .2 * s, fc="#8C8C8C", ec=INK, lw=1.5, zorder=7))
+    for d in (-1, 1):
+        poly(a, [(x + d * .06 * s, y_run + .06 * s), (x + d * .28 * s, y_run + .03 * s), (x + d * .28 * s, y_run - .07 * s), (x + d * .06 * s, y_run - .06 * s)], "#A8A8A8", 6.5, INK, 1.3)
+    w, h = .62 * s, .38 * s
+    a.add_patch(FancyBboxPatch((x - w / 2, y_gen), w, h, boxstyle="round,pad=0,rounding_size=.05", fc=sch.BODY, ec=INK, lw=2, zorder=5.5)); sch.letter(a, x, y_gen + h / 2, "G", 17 * s)
 
 
-def flame(a, x, y, length, h=.2, sign=-1):
-    """Burner flame from x, y, pointing left (sign=-1) or right: orange outside, yellow core."""
-    q = np.linspace(0, 1, 50)
-    for L, H, c in ((length, h, "#F08A1C"), (.6 * length, .5 * h, "#FFD23F")):
-        r = H * np.sqrt(np.sin(np.pi * np.clip(q * .5 + .5 * q ** 2, 0, 1)) + 1e-9) * (1 - q) ** .3
-        a.fill(np.r_[x + sign * q * L, (x + sign * q * L)[::-1]], np.r_[y + r, (y - r)[::-1]], color=c, lw=0, zorder=4.6)
+def rack(a, x0, y0, x1, y1, n=7):
+    """Trash rack: inclined bars."""
+    a.plot([x0, x1], [y0, y1], color=INK, lw=2.2, ls=(0, (1.2, 1.2)), zorder=6)
 
 
-def furnace(a, x0, y0, w, h, flue_x):
-    """Chamber with a lined wall (refractory, hatched) and an opening in the roof at flue_x. Returns the inside."""
-    from matplotlib.patches import Rectangle
-    d = .2; BRICK = "#D9C3A5"
-    roof = [(x0, y0 + h - d, w, d)] if flue_x is None else [(x0, y0 + h - d, flue_x - .2 - x0, d), (flue_x + .2, y0 + h - d, x0 + w - flue_x - .2, d)]
-    for r in [(x0, y0, w, d), (x0, y0, d, h), (x0 + w - d, y0, d, h)] + roof:
-        a.add_patch(Rectangle(r[:2], *r[2:], fc=BRICK, ec=INK, lw=1.5, hatch="////", zorder=3))
-    a.add_patch(Rectangle((x0 + d, y0 + d), w - 2 * d, h - 2 * d, fc="#FFF6EC", lw=0, zorder=1))
-    return x0 + d, y0 + d, x0 + w - d, y0 + h - d
+def flow(a, x, y, angle=0):
+    sch.arrow(a, x, y, angle, DEEP, .1)
 
 
-def billets(a, x0, x1, y):
-    """Three steel billets on piers."""
-    from matplotlib.patches import Rectangle
-    xs = np.linspace(x0, x1, 3)
-    for x in xs:
-        a.add_patch(Rectangle((x - .38, y + .18), .76, .42, fc="#7A7A7A", ec=INK, lw=1.8, zorder=5))
-        for dx in (-.25, .25):
-            a.add_patch(Rectangle((x + dx - .05, y), .1, .18, fc="#B0B0B0", ec=INK, lw=1, zorder=4))
-    return xs
+def remap(a, f):
+    """Move everything drawn in a along x by f (a piecewise-linear squeeze); shapes keep their own size where f has slope 1."""
+    from matplotlib.patches import Polygon
+    for p in a.patches:
+        if isinstance(p, Polygon):
+            xy = p.get_xy(); xy[:, 0] = f(xy[:, 0]); p.set_xy(xy)
+        elif hasattr(p, "set_center"):
+            x, y = p.get_center(); p.set_center((float(f(x)), y))
+        elif hasattr(p, "get_width"):
+            c = p.get_x() + p.get_width() / 2; p.set_x(p.get_x() + float(f(c)) - c)
+        else:                                                        # PathPatch (letters): shift its path
+            from matplotlib.path import Path as MPath
+            v = p.get_path().vertices.copy(); c = (v[:, 0].min() + v[:, 0].max()) / 2; v[:, 0] += float(f(c)) - c; p.set_path(MPath(v, p.get_path().codes))
+    for l in a.lines:
+        l.set_xdata(f(np.asarray(l.get_xdata(), float)))
+    for t in a.texts:
+        x, y = t.get_position(); t.set_position((f(x), y))
+        if hasattr(t, "xy"):
+            t.xy = (f(t.xy[0]), t.xy[1])
 
 
-def smooth(pts, n=300):
-    """Chaikin-smoothed polyline through pts, resampled evenly along its length."""
-    p = np.array(pts, float)
-    for _ in range(5):
-        q = np.empty((2 * len(p) - 2, 2)); q[0::2] = .75 * p[:-1] + .25 * p[1:]; q[1::2] = .25 * p[:-1] + .75 * p[1:]; p = np.r_[p[:1], q, p[-1:]]
-    c = np.r_[0, np.cumsum(np.hypot(*np.diff(p, axis=0).T))]; u = np.linspace(0, c[-1], n)
-    return np.c_[np.interp(u, c, p[:, 0]), np.interp(u, c, p[:, 1])]
+def prutocna():
+    """Diversion (derivation) small hydro plant along the headrace, after the original; example values. Photo of a real plant on the left."""
+    fig, a = sch.canvas(*CAPTION); t = sch.label; G = 2.65
+    poly(a, [(0, .25), (12.7, .25), (12.7, G), (0, G)], GROUND, 1)
+    poly(a, [(0, 1.9), (1.45, 1.9), (1.45, G), (0, G)], "white", 1.5); poly(a, [(0, 1.9), (1.45, 1.9), (1.45, 2.55), (0, 2.55)], WATER_FILL, 2)   # river above the weir
+    poly(a, [(2.1, 1.95), (7.7, 1.95), (7.7, G), (2.1, G)], "white", 1.5); poly(a, [(2.1, 1.95), (7.7, 1.95), (7.7, 2.43), (2.1, 2.5)], WATER_FILL, 2)  # headrace
+    poly(a, [(3.7, 1.5), (4.7, 1.5), (4.9, 1.95), (3.5, 1.95)], WATER_FILL, 2)                                                       # sand trap
+    for k in range(40):
+        rng = np.random.default_rng(k); a.plot(3.75 + .9 * rng.random(), 1.53 + .12 * rng.random(), ".", color="#9C7A4A", ms=3, zorder=2.5)
+    # intake: sill with the stone trap, coarse rack, gate, deck
+    poly(a, [(1.4, 1.9), (2.15, 1.9), (2.15, G), (1.4, G)], "white", 1.5); poly(a, [(1.4, 1.9), (2.15, 1.9), (2.15, 2.51), (1.4, 2.54)], WATER_FILL, 2)
+    poly(a, [(1.4, 1.6), (2.15, 1.6), (2.15, 1.95), (1.85, 1.95), (1.85, 1.68), (1.55, 1.68), (1.55, 1.95), (1.4, 1.95)], CONCRETE, 3, INK, 1.5); poly(a, [(1.55, 1.68), (1.85, 1.68), (1.85, 1.95), (1.55, 1.95)], WATER_FILL, 3.2)
+    rack(a, 1.45, 1.95, 1.6, 2.75); poly(a, [(1.95, 2.18), (2.05, 2.18), (2.05, 3.0), (1.95, 3.0)], "#6E6E6E", 5, INK, 1.2)
+    poly(a, [(1.35, 2.75), (2.2, 2.75), (2.2, 2.85), (1.35, 2.85)], CONCRETE, 4, INK, 1.2); a.plot([1.38, 1.38, 2.17, 2.17], [G, 2.75, 2.75, G], color=INK, lw=1.2, zorder=4)
+    # powerhouse: substructure with the forebay (kašna), draft tube, tailrace
+    poly(a, [(7.7, .25), (10.2, .25), (10.2, G), (7.7, G)], CONCRETE, 3, INK, 1.5)
+    poly(a, [(7.75, 1.45), (9.55, 1.45), (9.55, 2.43), (7.75, 2.43)], WATER_FILL, 3.2); poly(a, [(7.75, 2.43), (9.55, 2.43), (9.55, G), (7.75, G)], "white", 3.2)
+    poly(a, [(8.72, 1.46), (9.08, 1.46), (9.08, 1.25), (9.3, .95), (10.25, .95), (10.25, .55), (8.55, .55), (8.6, 1.0), (8.72, 1.25)], WATER_FILL, 3.2)
+    rack(a, 7.78, 1.45, 7.95, 2.6); poly(a, [(7.65, G), (9.95, G), (9.95, 3.35), (7.65, 3.35)], "white", 3.5, INK, 2); poly(a, [(7.5, 3.35), (10.1, 3.35), (8.8, 3.8)], "#9E9E9E", 3.6, INK, 2)
+    unit(a, 8.9, 1.35, 2.85)
+    poly(a, [(10.2, .55), (12.7, .55), (12.7, G), (10.2, G)], "white", 1.5); poly(a, [(10.2, .55), (12.7, .55), (12.7, 1.15), (10.2, 1.15)], WATER_FILL, 2)
+    for x0, x1, y in ((0, 1.45, 2.55), (2.1, 7.7, 2.5), (7.75, 9.55, 2.43), (10.2, 12.7, 1.15)):
+        a.plot([x0, x1], [y, y - (.07 if x0 == 2.1 else 0)], color=COLD, lw=2, zorder=4)
+    for x, y in ((.7, 2.2), (2.9, 2.2), (5.6, 2.2), (8.2, 1.9), (11.3, .85)):
+        flow(a, x, y)
+    flow(a, 9.6, .75)
+    # spillway for surplus water (back to the river)
+    a.plot([6.75, 7.25], [2.47, 2.47], color=INK, lw=4, zorder=4.5, solid_capstyle="butt")
+    # head
+    a.annotate("", (10.55, 1.15), (10.55, 2.43), arrowprops=dict(arrowstyle="<|-|>,head_width=.25,head_length=.45", color=INK, lw=1.5), zorder=6)
+    a.plot([9.55, 10.75], [2.43, 2.43], color=INK, lw=.8, ls=(0, (4, 3)), zorder=5); t(a, 10.65, 1.8, "H = 5 m", 15, ha="left")
+    knots = np.array([(0, 0), (2.3, 2.3), (7.5, 4.48), (10.4, 7.38), (12.7, 8.81)])   # headrace and tailrace shortened, structures kept
+    W = 12.7 - .2 - 8.81; X = lambda x: W + .2 + np.interp(x, *knots.T); remap(a, X)     # photo width W
+    for x, y, txt, xy, ha in ((X(0) + .05, 3.25, "řeka nad jezem", (X(.6), 2.55), "left"), (X(1.5), 3.65, "hrubé česle", (X(1.55), 2.5), "center"),
+                              (X(2.05) + .2, 3.25, "stavidlo", (X(2.03), 2.9), "left"), (X(7.0) + .05, 3.25, "jalový přepad", (X(7.0), 2.5), "right"),
+                              (X(7.5) - .1, 3.65, "jemné česle", (X(7.92), 2.45), "right"), (X(1.7), .9, "lapač kamenů", (X(1.7), 1.72), "center"),
+                              (X(4.2), .9, "lapač písku", (X(4.2), 1.55), "center"), (X(7.6) - .05, .9, "kašna", (X(8.0), 1.6), "right"),
+                              (X(8.75), .45, "Kaplanova turbína", (X(8.75), 1.3), "center"), (X(8.9) + .4, 3.05, "generátor", (X(8.9) + .32, 3.05), "left"),
+                              (12.65, .4, "odpadní kanál", (X(11.3), .85), "right")):
+        a.annotate(txt, xy, (x, y), size=13, ha=ha, va="center", arrowprops=dict(arrowstyle="-", color=GREY, lw=.8, shrinkA=2, shrinkB=0), zorder=9)
+    t(a, X(4.6), 2.2, "náhon", 13, color=DEEP)
+    t(a, 12.68, 3.6, "příklad: Q = 4 m³/s, η = 0,85\nP = ρ·g·Q·H·η ≈ 167 kW", 12, ha="right")
+    img = plt.imread(Path(__file__).with_name("prutocna-foto.jpg")); h = W * img.shape[0] / img.shape[1]
+    a.imshow(img, extent=(0, W, (3.9 - h) / 2, (3.9 + h) / 2), zorder=1, interpolation="lanczos"); a.set(xlim=(0, 12.7), ylim=(0, 3.9))
+    save(fig, 9, "prutocna")
 
 
-def stream(a, pts, color, at=(.35, .75), lw=2.2, z=5.5):
-    """Smooth flow line with arrowheads along it."""
-    p = smooth(pts); a.plot(*p.T, color=color, lw=lw, zorder=z, solid_capstyle="round")
-    for f in at:
-        k = int(f * (len(p) - 3)); d = p[k + 2] - p[k]; sch.arrow(a, *p[k + 1], np.degrees(np.arctan2(d[1], d[0])), color, .1)
-
-
-def ohrev():
-    """Direct-fired chamber furnace vs radiant-tube furnace, section."""
-    fig, a = sch.canvas(*CAPTION); t = sch.label; GAS, RAD, TUBE = HOT, "#E07B00", "#F2C9C2"; Y, W = .5, 5.0
-    # direct: the flue gas sweeps over the billets and leaves through the roof
-    X = .2; fx = X + .8; l, b, r, top = furnace(a, X, Y, W, 2.7, fx); xs = billets(a, l + .75, r - 1.0, b)
-    sch.box(a, X + W, 1.95, .75, .55); t(a, X + W + .37, 2.22, "hořák", 13); flame(a, r, 2.22, 1.4, .2)
-    a.plot([r, X + W], [2.22, 2.22], color=INK, lw=7, zorder=4, solid_capstyle="butt"); f0 = r - 1.45
-    for k, (yy, at) in enumerate(((2.45, (.45,)), (1.93, (.3, .65)), (1.43, (.25, .55, .8)))):
-        stream(a, [(f0, 2.22 + (1 - k) * .06), (f0 - .7, yy), (xs[0] - .1 * k, yy), (l + .12 + .12 * (2 - k), min(yy + .4, top - .4)), (fx + .1 - .1 * k, top - .3), (fx + .1 - .1 * k, top - .1)], GAS, at)
-    sch.pipe(a, [(fx, top - .2), (fx, top + .75)], GAS, arrows=(.8,)); t(a, fx + .2, top + .55, "spaliny do komína", 13, ha="left", color=GAS)
-    t(a, xs[1] + .2, 2.78, "spaliny obtékají materiál", 13, color=GAS, weight="bold")
-    t(a, X + W / 2, .15, "přímý ohřev (např. kovací pec)", 16, weight="bold")
-    # indirect: the flame and the flue gas stay inside a U-shaped radiant tube
-    X, W = 6.55, 4.75; l, b, r, top = furnace(a, X, Y, W, 2.7, None); xs = billets(a, l + .75, r - .75, b)
-    yi, yo, R = 2.6, 2.05, .275; cx = l + .55; ch = X + W + 1.05
-    q = np.linspace(np.pi / 2, 3 * np.pi / 2, 40); arc = np.c_[cx + R * np.cos(q), (yi + yo) / 2 + R * np.sin(q)]
-    path = np.r_[[(X + W + .05, yi)], arc, [(ch, yo), (ch, 3.55)]]
-    a.plot(*path.T, color=INK, lw=23, solid_joinstyle="round", solid_capstyle="butt", zorder=4); a.plot(*path.T, color=TUBE, lw=19.5, solid_joinstyle="round", solid_capstyle="butt", zorder=4.1)
-    sch.box(a, X + W + .05, yi - .28, .75, .56, z=4.5); t(a, X + W + .42, yi, "hořák", 13); flame(a, r, yi, 1.2, .1)
-    sch.pipe(a, np.r_[[(r - 1.3, yi)], arc, [(ch, yo), (ch, 3.85)]], GAS, arrows=(.15, .62, .9), lw=2, z=5)
-    t(a, ch - .3, 3.45, "spaliny\ndo komína", 13, ha="right", color=GAS); t(a, (l + r) / 2 - .3, yi + .3, "sálavá trubka", 13)
-    for x in xs:                                                       # heat by radiation through the tube wall
-        for dx in (-.2, .2):
-            qq = np.linspace(0, 1, 30); y0 = yo - .22; y1 = b + .72
-            a.plot(x + dx + .045 * np.sin(qq * 5 * np.pi), y0 - qq * (y0 - y1), color=RAD, lw=1.8, zorder=5); sch.arrow(a, x + dx, y1, -90, RAD, .07)
-    t(a, (xs[1] + xs[2]) / 2, (yo + b + .5) / 2, "sálání", 13, color=RAD, weight="bold")
-    t(a, X + W / 2, .15, "nepřímý ohřev (pec se sálavými trubkami)", 16, weight="bold")
-    save(fig, 9, "primy-neprimy-ohrev")
-
-
-vitr_fv(); prebytek(); pdca(); teplovodni(); chlazeni(); revoluce(); ohrev()
+vyroba(); kaskada(); prutocna()
