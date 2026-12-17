@@ -13,6 +13,8 @@ Obrázky sNN = snímek NN původní prezentace; víc obrázků z jednoho snímku
 
 ## Plán cvičení – mechanika tekutin
 
+:::: {.columns}
+::: {.column}
 - Opakování
 - Statika
   - Archimédův zákon, Pascalův zákon
@@ -22,17 +24,20 @@ Obrázky sNN = snímek NN původní prezentace; víc obrázků z jednoho snímku
   - charakter proudění, obtékání těles
 - Reálné tekutiny – voda a vodní pára
 - Příklady 1–3
+:::
+::: {.column}
+![](img/mapa.svg)
+:::
+::::
 
 ## Opakování
 
-- Tlak: **p = F / S** – síla působící kolmo na jednotku plochy.
-- Ideální plyn – dokonale stlačitelný, nevazký.
-- Izo-křivky v p-V a T-s diagramu.
-- pVT diagram.
+**Kruhový děj** – W = Q~1~ − |Q~2~|; práce = plocha uzavřená cyklem.\
+**Carnot** – η~C~ = 1 − T~2~ / T~1~, nejvyšší možná účinnost.\
+**2. věta** – tepelný stroj potřebuje ohřívač i chladič.\
+**T-s diagram** – teplo je plocha pod křivkou.
 
-**p = F / S**\
-[p] = Pa = N·m^−2^\
-1 bar = 10^5^ Pa
+**Dnes:** tlak p = F / S (1. cv.) a ideální plyn (2. cv.) rozšíříme na tekutiny v klidu i v pohybu a na skutečnou vodu a páru.
 
 ## Mechanika tekutin
 

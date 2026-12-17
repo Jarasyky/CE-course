@@ -12,6 +12,8 @@ Převedeno z 8cviceni-CE-Sýkora-2026.pptx (ruční verze na NASu).
 
 ## Plán cvičení – jaderná bezpečnost
 
+:::: {.columns}
+::: {.column}
 - Opakování – tlakovodní jaderná elektrárna
 - Bezpečnostní dohled a stupnice INES
 - Bezpečnost JE – před, při, po
@@ -19,6 +21,11 @@ Převedeno z 8cviceni-CE-Sýkora-2026.pptx (ruční verze na NASu).
 - Nejvýznamnější jaderné havárie
   - Jaslovské Bohunice, Three Mile Island, Fukušima, Černobyl
 - Rychlokurz jaderné fyziky II – xenon a jodová jáma
+:::
+::: {.column}
+![](img/mapa.svg)
+:::
+::::
 
 ## Opakování – tlakovodní JE
 

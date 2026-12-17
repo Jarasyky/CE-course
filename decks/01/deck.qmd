@@ -43,6 +43,27 @@ Převedeno z 1cviceni-CE-Sýkora-2026.pptx (ruční verze na NASu). Tabulky jedn
 :::
 ::::
 
+## Co nás v kurzu čeká
+
+:::: {.columns}
+::: {.column}
+**Každé cvičení staví na předchozích.**
+
+Od jednotek a veličin přes termodynamiku a proudění tekutin k elektrárnám: tepelným, jaderným, vodním, slunečním a větrným.
+
+Šipka ← říká, odkud si látku bereme. Na snímcích to značí **(N. cv.)**.
+
+**Dnešní tlak, teplo, práce a výkon budeme potřebovat až do konce.**
+:::
+::: {.column}
+![](img/mapa-cela.svg)
+:::
+::::
+
+::: notes
+Mapa kurzu. Vpravo u každého cvičení je, na co hlavně navazuje. Kdo zameškal, podle mapy pozná, co si má doplnit. Na každém dalším cvičení je na úvodním snímku stejná mapa s vyznačeným dnešním tématem a šipkami od cvičení, ze kterých vychází.
+:::
+
 ## Soustava SI – základní jednotky
 
 | Fyzikální veličina | Značka veličiny | Jednotka |
@@ -288,6 +309,20 @@ Když plynu dodáme malé množství tepla dQ, zvětší se jeho tlak, síla ply
 - Střídavý výkon závisí navíc na tvaru signálu a fázovém posuvu napětí a proudu:
 - **P = U · I · cos φ**   (cos φ – účiník)
 
+## Co si zapamatovat
+
+**Soustava SI**\
+7 základních jednotek; odvozené vznikají jen součinem a podílem; předpony po 10^3^.
+
+**Tlak**\
+p = F / S [Pa]; absolutní = relativní + atmosférický (101 325 Pa).
+
+**Teplo a práce**\
+Q = m · c · ΔT; W = F · s · cos α, práce plynu W = ∫ p dV. Nejsou to stavové veličiny.
+
+**Výkon**\
+P = W / t; rotační P = M · ω; elektrický P = U · I · cos φ.
+
 ## Příklady – přepočty jednotek
 
 - 0 K = −273,15 °C (absolutní nula)
@@ -321,6 +356,11 @@ Když plynu dodáme malé množství tepla dQ, zvětší se jeho tlak, síla ply
 ::: notes
 Řešení: f = 2 000 / 60 = 33,3 Hz; ω = 2π · f ≈ 209,4 rad/s; P = M · ω = 200 · 209,4 ≈ **41,9 kW**.
 :::
+
+## Příště
+
+**Ideální plyn a 1. věta termodynamiky**\
+Z tlaku, teploty a objemu sestavíme stavovou rovnici. Teplo a práci z dneška spojí 1. věta termodynamiky.
 
 ## Děkuji za pozornost
 

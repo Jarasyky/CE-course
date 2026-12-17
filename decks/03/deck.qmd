@@ -12,6 +12,9 @@ Převedeno z 3cviceni-CE-Sýkora-2026.pptx (ruční verze na NASu).
 
 ## Plán cvičení – termodynamika
 
+:::: {.columns}
+::: {.column}
+- Opakování
 - Teplo a práce jako procesní veličiny
 - Kruhový děj a tepelný stroj
 - Carnotův cyklus
@@ -22,6 +25,24 @@ Převedeno z 3cviceni-CE-Sýkora-2026.pptx (ruční verze na NASu).
 - Entropie
   - vratně dodané teplo, T-s diagram
 - Příklady 1–5
+:::
+::: {.column}
+![](img/mapa.svg)
+:::
+::::
+
+## Opakování
+
+**Ideální plyn** – bodové částice bez vzájemných sil; nikdy nezkapalní.\
+**Stavová rovnice** – p · V = n · R · T; izoterma, izobara, izochora, adiabata.\
+**1. věta** – Q = ΔU + W; perpetuum mobile 1. druhu nelze sestrojit.\
+**Tepelná kapacita** – c~p~ > c~V~, κ = c~p~ / c~V~ > 1.
+
+**Dnes:** 1. větu použijeme na kruhový děj. Kolik práce lze z tepla získat?
+
+::: notes
+Navázání na 2. cvičení. Práce W = ∫ p dV (1. a 2. cv.) je plocha pod křivkou v p-V diagramu – na tom stojí celý dnešní výklad.
+:::
 
 ## Teplo a práce jako procesní veličiny
 
@@ -31,18 +52,18 @@ Převedeno z 3cviceni-CE-Sýkora-2026.pptx (ruční verze na NASu).
 :::
 ::: {.column}
 - Ze stavu 1 do stavu 2 vedou různé cesty – např. **a** nebo **b**.
-- Práce je plocha pod křivkou (A = ∫p dV) → po každé cestě jiná.
-- Podle 1. věty (Q = ΔU + A) je pak jiné i dodané teplo.
+- Práce je plocha pod křivkou (W = ∫p dV) → po každé cestě jiná.
+- Podle 1. věty (Q = ΔU + W) je pak jiné i dodané teplo.
 - Teplo a práce: **procesní veličiny** – závisí na cestě. U, p, V, T: **stavové veličiny**.
 
 **Teplo Q** – Q > 0 látka přijímá, Q < 0 odevzdává
 
-**Práce A** – A > 0 koná plyn, A < 0 koná okolí (plyn je stlačován)
+**Práce W** – W > 0 koná plyn, W < 0 koná okolí (plyn je stlačován)
 :::
 ::::
 
 ::: notes
-Hodnoty v diagramu: oba konce mají stejný součin p·V, tedy i stejnou teplotu, a proto ΔU = 0 a Q = A na obou cestách. Po cestě a (přímka) vykoná plyn 4,0 kJ, po cestě b (izoterma) 3,3 kJ: stejné stavy, jiná práce i teplo. Práce A~b~ je světle zelená plocha pod křivkou b, u cesty a se k ní přidá ještě tmavší zelená plocha.
+Hodnoty v diagramu: oba konce mají stejný součin p·V, tedy i stejnou teplotu, a proto ΔU = 0 a Q = W na obou cestách. Po cestě a (přímka) vykoná plyn 4,0 kJ, po cestě b (izoterma) 3,3 kJ: stejné stavy, jiná práce i teplo. Práce W~b~ je světle zelená plocha pod křivkou b, u cesty a se k ní přidá ještě tmavší zelená plocha.
 :::
 
 ## Kruhový děj → tepelný stroj
@@ -50,11 +71,11 @@ Hodnoty v diagramu: oba konce mají stejný součin p·V, tedy i stejnou teplotu
 :::: {.columns}
 ::: {.column}
 - Kruhový děj: plyn jde z 1 do 2 po jedné křivce a zpět po druhé – vrátí se do výchozího stavu.
-- Za cyklus vykoná práci rovnou ploše uzavřené křivkou: ∮dA ≠ 0.
-- U je stavová veličina ⇒ ∮dU = 0 ⇒ z 1. věty **A = Q**.
+- Za cyklus vykoná práci rovnou ploše uzavřené křivkou: ∮dW ≠ 0.
+- U je stavová veličina ⇒ ∮dU = 0 ⇒ z 1. věty **W = Q**.
 - Celkové teplo Q = Q~1~ + Q~2~: stroj přijímá teplo Q~1~ z ohřívače a část |Q~2~| musí odevzdat chladiči:
 
-**Q~1~ = A + |Q~2~|**
+**Q~1~ = W + |Q~2~|**
 
 **Jaký cyklus získá z tepla Q~1~ co nejvíce práce?** → Carnotův cyklus
 :::
@@ -87,16 +108,16 @@ Příklad v diagramu: 1 mol helia (κ = 5/3), T~1~ = 450 K, T~2~ = 300 K. Účin
 
 ## Carnotův cyklus – bilance tepla a práce
 
-Adiabatické práce se vyruší (A~2~ + A~4~ = 0): **A = Q~1~ + Q~2~ = nR·ln(V~2~/V~1~)·(T~1~ − T~2~)**
+Adiabatické práce se vyruší (W~2~ + W~4~ = 0): **W = Q~1~ + Q~2~ = nR·ln(V~2~/V~1~)·(T~1~ − T~2~)**
 
 Q~2~ < 0 je teplo odevzdané do chladiče = **ztracené teplo, nikdy není nulové**.
 
-| Děj | Podmínka | Teplo Q | Práce A | Znaménko |
+| Děj | Podmínka | Teplo Q | Práce W | Znaménko |
 |---|---|---|---|---|
-| 1 → 2 izotermická expanze | T~1~ = konst., dU = 0 | Q~1~ = nRT~1~·ln(V~2~/V~1~) | A~1~ = Q~1~ | **Q~1~ > 0**, A~1~ > 0 |
-| 2 → 3 adiabatická expanze | Q = 0 | 0 | A~2~ = −nC~V~(T~2~ − T~1~) | A~2~ > 0 |
-| 3 → 4 izotermická komprese | T~2~ = konst., dU = 0 | Q~2~ = nRT~2~·ln(V~4~/V~3~) | A~3~ = Q~2~ | **Q~2~ < 0**, A~3~ < 0 |
-| 4 → 1 adiabatická komprese | Q = 0 | 0 | A~4~ = −nC~V~(T~1~ − T~2~) | A~4~ < 0 |
+| 1 → 2 izotermická expanze | T~1~ = konst., dU = 0 | Q~1~ = nRT~1~·ln(V~2~/V~1~) | W~1~ = Q~1~ | **Q~1~ > 0**, W~1~ > 0 |
+| 2 → 3 adiabatická expanze | Q = 0 | 0 | W~2~ = −nC~V~(T~2~ − T~1~) | W~2~ > 0 |
+| 3 → 4 izotermická komprese | T~2~ = konst., dU = 0 | Q~2~ = nRT~2~·ln(V~4~/V~3~) | W~3~ = Q~2~ | **Q~2~ < 0**, W~3~ < 0 |
+| 4 → 1 adiabatická komprese | Q = 0 | 0 | W~4~ = −nC~V~(T~1~ − T~2~) | W~4~ < 0 |
 
 ::: notes
 Odvození není nutné znát (záchytné body: účinnost bez odvození). Důležité jsou znaménka tepla a práce v jednotlivých dějích.
@@ -105,7 +126,7 @@ Odvození není nutné znát (záchytné body: účinnost bez odvození). Důle�
 ## Carnotův cyklus – účinnost
 
 - Účinnost tepelného stroje = vykonaná práce / teplo přijaté od ohřívače:
-  - η = A / Q~1~ = (Q~1~ − |Q~2~|) / Q~1~ = **1 − |Q~2~| / Q~1~**
+  - η = W / Q~1~ = (Q~1~ − |Q~2~|) / Q~1~ = **1 − |Q~2~| / Q~1~**
 - Pro Carnotův cyklus závisí jen na teplotách ohřívače a chladiče (v kelvinech!) – nezávisí na druhu plynu ani na délce větví cyklu.
 - Protože T~2~ ≠ 0, je účinnost vždy menší než 100 %.
 - Carnotova věta: stroje s nevratnými (reálnými) cykly mají v témže teplotním rozsahu účinnost nižší: η < η~C~
@@ -116,7 +137,7 @@ Odvození není nutné znát (záchytné body: účinnost bez odvození). Důle�
 
 ## 2. věta termodynamiky
 
-Dodané teplo se zčásti přemění na práci a zčásti je odvedeno do chladiče: **Q~1~ = A + |Q~2~|**. Teplo Q~2~ nikdy není rovno nule.
+Dodané teplo se zčásti přemění na práci a zčásti je odvedeno do chladiče: **Q~1~ = W + |Q~2~|**. Teplo Q~2~ nikdy není rovno nule.
 
 **Kelvin, Planck**\
 Nelze periodicky odebírat teplo z jednoho tělesa a přeměňovat ho na stejně velkou mechanickou práci.
@@ -205,18 +226,32 @@ Příklad v diagramu: 1 kg helia se ohřívá při stálém tlaku 100 kPa z 300 
 ::: {.column}
 - Vratná adiabata je zároveň **izoentropa** (svislé úsečky) – teplo je nulové.
 - Izotermy jsou vodorovné úsečky:\
-  Q~p~ = T~1~(S~2~ − S~1~), Q~o~ = T~2~(S~2~ − S~1~)
-- Práce A = Q~p~ − Q~o~ = plocha obdélníku 1-2-3-4.
+  Q~1~ = T~1~(S~2~ − S~1~), |Q~2~| = T~2~(S~2~ − S~1~)
+- Práce W = Q~1~ − |Q~2~| = plocha obdélníku 1-2-3-4.
 
-**η~C~ = (Q~p~ − Q~o~) / Q~p~ = 1 − T~2~ / T~1~**
+**η~C~ = (Q~1~ − |Q~2~|) / Q~1~ = 1 − T~2~ / T~1~**
 
 - Reálná adiabatická expanze (turbína) není izoentropická – entropie roste → udává se izoentropická účinnost.
 :::
 ::::
 
 ::: notes
-Stejný cyklus jako v p-V diagramu (1 mol helia). Kontrola: A = 5,19 − 3,46 = 1,73 kJ, η = 1,73 / 5,19 = 33 %. Osa S nezačíná v nule.
+Stejný cyklus jako v p-V diagramu (1 mol helia). Kontrola: W = 5,19 − 3,46 = 1,73 kJ, η = 1,73 / 5,19 = 33 %. Osa S nezačíná v nule.
 :::
+
+## Co si zapamatovat
+
+**Kruhový děj**\
+ΔU = 0 ⇒ W = Q~1~ − |Q~2~|; práce = plocha uzavřená cyklem.
+
+**Carnotův cyklus**\
+η~C~ = 1 − T~2~ / T~1~ – nejvyšší možná účinnost mezi teplotami T~1~ a T~2~.
+
+**2. věta termodynamiky**\
+Teplo samo nepřejde z chladnějšího na teplejší; tepelný stroj potřebuje i chladič.
+
+**Entropie a T-s diagram**\
+dQ = T · dS; teplo je plocha pod křivkou v T-s diagramu.
 
 ## Příklad 1
 
@@ -262,9 +297,14 @@ m~o~c~o~(t~o~ − t) = (m~v~c~v~ + C~k~)(t − t~v~)
 
 **Zadání:** Plyn v tepelném motoru přijal od ohřívače 0,5 MJ tepla a chladiči odevzdal 350 kJ tepla. a) Jaká je účinnost motoru? b) Jakou celkovou práci motor vykonal při 10 000 cyklech?
 
-**Nápověda:** η = 1 − Q~2~ / Q~1~; práce jednoho cyklu A = η·Q~1~.
+**Nápověda:** η = 1 − Q~2~ / Q~1~; práce jednoho cyklu W = η·Q~1~.
 
-**Výsledek:** η = 30 %, A~celk~ = 1,5 GJ
+**Výsledek:** η = 30 %, W~celk~ = 1,5 GJ
+
+## Příště
+
+**Mechanika tekutin**\
+Tlak z 1. cvičení a ideální plyn z 2. cvičení rozšíříme na proudící tekutiny a na skutečnou vodu a páru, pracovní látku elektráren. Carnota a T-s diagram znovu potkáme v 6. cvičení.
 
 ## Děkuji za pozornost
 

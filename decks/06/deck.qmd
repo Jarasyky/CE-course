@@ -12,6 +12,8 @@ Převedeno z 6cviceni-CE-Sýkora-2026.pptx (ruční verze na NASu).
 
 ## Plán cvičení – R-C cyklus a turbína
 
+:::: {.columns}
+::: {.column}
 - Opakování – voda a vodní pára
 - Rankin-Clausiův cyklus
   - čtyři děje, T-s diagram, účinnost
@@ -19,6 +21,11 @@ Převedeno z 6cviceni-CE-Sýkora-2026.pptx (ruční verze na NASu).
 - Virtuální exkurze – Elektrárna Ledvice
 - Turbína – ohlédnutí za exkurzí Doosan Škoda Power
 - Příklady 1–2
+:::
+::: {.column}
+![](img/mapa.svg)
+:::
+::::
 
 ## Opakování – voda a vodní pára
 
@@ -89,9 +96,9 @@ p-V diagram je pro R-C cyklus v praxi nezajímavý; používá se T-s (případn
 ## Účinnost a vliv kondenzace
 
 **η = W / Q~in~ = 1 − Q~out~ / Q~in~**\
-W = W~turbine~ − W~pump~ … užitečná práce cyklu
+W = W~turbine~ − W~pump~; Q~in~ a Q~out~ jsou Q~1~ a |Q~2~| ze 3. cvičení
 
-**Stejně jako u Carnota**\
+**Stejně jako u Carnota (3. cv.): η~C~ = 1 − T~2~ / T~1~**\
 Účinnost roste s **vyšší teplotou přívodu** tepla a **nižší teplotou odvodu** tepla.
 
 **Proč mají tepelné elektrárny v zimě vyšší účinnost?**

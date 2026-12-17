@@ -14,6 +14,8 @@ přeneseno do šablony ZČU. Obrázky sNN-* = snímek NN původní prezentace.
 
 ## Plán cvičení – podniková energetika
 
+:::: {.columns}
+::: {.column}
 - Opakování – jaderná bezpečnost
 - Průmysl 4.0 a Energetika 4.0
   - chytré sítě, prosumer, virtuální elektrárna, HDO
@@ -21,6 +23,11 @@ přeneseno do šablony ZČU. Obrázky sNN-* = snímek NN původní prezentace.
   - teplo, zemní plyn, chlazení, stlačený vzduch, elektřina
 - Energetický management
   - EnPI, EnB, PDCA
+:::
+::: {.column}
+![](img/mapa.svg)
+:::
+::::
 
 ## Opakování – jaderná bezpečnost
 
@@ -376,7 +383,7 @@ V teplárenském členění do 110 °C.\
 70/50 °C = přívod / zpátečka.\
 Voda předává teplo ochlazením a vrací se ke zdroji.
 
-**Q̇ = ṁ · c · (t₁ − t₂)**
+**Q̇ = ṁ · c · (t₁ − t₂)** – kalorimetrická rovnice (1. cv.)
 
 Čerpadlo zajišťuje oběh.\
 Expanzní nádoba vyrovnává změny objemu vody.\
@@ -469,7 +476,7 @@ lᵥ = 2 256,5 kJ/kg
 
 **Q = 1 · 2 256,5 ≈ 2,26 MJ**
 
-**h′ a h″ odečteme z parních tabulek.** Porovnáváme teplo, nikoli účinnost soustav.
+**h′ a h″ odečteme z parních tabulek (voda a pára, 4. cv.).** Porovnáváme teplo, nikoli účinnost soustav.
 :::
 ::: {.column}
 | 100 °C | Hodnota |

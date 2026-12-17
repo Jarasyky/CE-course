@@ -14,6 +14,8 @@ jako text, protože LibreOffice je v PDF z pandocu nevykreslí.
 
 ## Plán cvičení – termodynamika
 
+:::: {.columns}
+::: {.column}
 - Opakování
 - Termika a molekulová fyzika
 - Ideální plyn
@@ -24,6 +26,11 @@ jako text, protože LibreOffice je v PDF z pandocu nevykreslí.
 - Tepelná kapacita (Mayerův vztah, Poissonova konstanta)
 - Tepelný stroj (úvod ke 3. cvičení)
 - Příklady 1–3
+:::
+::: {.column}
+![](img/mapa.svg)
+:::
+::::
 
 ::: notes
 Termika a molekulová fyzika se zabývá studiem vlastností látek a jejich změn souvisejících s teplotou. Pro popis stavů těles a látek (ve formě tuhé látky, kapalné, plynné a ve formě plazmy) a termodynamických dějů v termice slouží molekulová (molekulární) fyzika. Molekulová fyzika využívá nástroje teorie matematické pravděpodobnosti a statistiky, protože se často zabývá obrovským množstvím částic látky.
@@ -33,10 +40,12 @@ Základem molekulové fyziky je kinetická teorie látek. Molekulová fyzika se 
 
 ## Opakování
 
-- **Tepelná energie** – je dána kinetickou energií chaotického pohybu mikročástic hmotnosti, tj. částic atomů samotných a molekul,
-- **Teplo** – je to přenášená tepelná energie – mírou je tepelný tok [W/m^2^]. Lidské smysly vnímají právě tepelný tok nikoli teplotu.
-- **Práce** – práce plynu (soustavy) souvisí se změnou objemu a ten je vyvolán tlakem, který vyvolá sílu F posouvající pohyblivý píst.
-- **Stavové veličiny** – popisuje stav termodynamického systému. Stavová veličina tedy závisí pouze na počátečním a konečném stavu, ale nikoliv na způsobu, jakým se systém dostal z počátečního stavu do stavu konečného.
+**Tlak** – p = F / S [Pa]; absolutní = relativní + atmosférický (101 325 Pa).\
+**Teplo** – Q = m · c · ΔT; teplo je přenášená energie, ne stavová veličina.\
+**Práce plynu** – W = ∫ p dV: plyn tlačí na píst a posune ho o dl.\
+**Stavové veličiny** – p, V, T, U závisí jen na stavu, ne na cestě do něj.
+
+**Dnes:** p, V a T svážeme stavovou rovnicí, teplo a práci 1. větou termodynamiky.
 
 ::: notes
 Tepelná energie je dána kinetickou energií chaotického pohybu mikročástic hmotnosti, tj. částic atomů samotných a molekul, které konají nějaký pohyb, který si dneska ukážeme. Neuspořádanost zařazuje tepelnou energii na nejnižší stupeň hierarchie energií, protože ostatní energie jsou uspořádanější. Uspořádanost se snadno mění na neuspořádanost a tedy všechny energie se lehce, často samovolně mění na tepelnou energii. Naopak přeměna tepelné energie na ostatní druhy probíhá obtížně a vyžaduje speciální zařízení. Tepelná energie vypovídá o momentálním stavu látky, je to tedy stavová veličina. Mírou tepelné energie je teplota.
@@ -181,7 +190,7 @@ V diagramu je 1 mol ideálního plynu. Kontrola: 100 · 24,9 / 300 = 160 · 31,2
 ## 1. věta termodynamiky
 
 - Vztah mezi předaným teplem, vykonanou/dodanou prací a vnitřní energií.
-- Dodané teplo Q zvyšuje vnitřní energii plynu (soustavy) o stejnou hodnotu a naopak práce plynu vykonaná A vnitřní energii o stejnou hodnotu snižuje. **1. věta termodynamická tak vlastně představuje zákon zachování energie termodynamické soustavy (plynu)!**
+- Dodané teplo Q zvyšuje vnitřní energii plynu (soustavy) o stejnou hodnotu a naopak práce plynu vykonaná W vnitřní energii o stejnou hodnotu snižuje. **1. věta termodynamická tak vlastně představuje zákon zachování energie termodynamické soustavy (plynu)!**
 - **Zobecnění: Termodynamická soustava může konat mechanickou práci pouze přeměnou z jiných forem energie => není možné sestrojit perpetuum mobile 1. druhu, tedy stroj, který by konal práci, aniž by spotřebovával ekvivalentní množství jiné energie !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!**
 
 ::: notes
@@ -190,11 +199,11 @@ Již víme, že látka při vyšší teplotě obsahuje částice (atomy, molekul
 
 ## 1. věta termodynamiky – další zápisy
 
-- Diferenciální tvar:  dU = dQ − dA
-- Integrální tvar (přechod ze stavu 1 do stavu 2):  ΔU = Q − A
-- Z pohledu okolí (−A = práce vykonaná okolím):  ΔU = Q + (−A)
-- Dodané teplo se spotřebuje na zvýšení vnitřní energie a na práci soustavy:  Q = ΔU + A
-- Soustava koná práci přeměnou dodaného tepla nebo na úkor své vnitřní energie (technicky nejvýznamnější zápis):  A = Q − ΔU
+- Diferenciální tvar:  dU = dQ − dW
+- Integrální tvar (přechod ze stavu 1 do stavu 2):  ΔU = Q − W
+- Z pohledu okolí (−W = práce vykonaná okolím):  ΔU = Q + (−W)
+- Dodané teplo se spotřebuje na zvýšení vnitřní energie a na práci soustavy:  Q = ΔU + W
+- Soustava koná práci přeměnou dodaného tepla nebo na úkor své vnitřní energie (technicky nejvýznamnější zápis):  W = Q − ΔU
 - ⇒ **nelze sestrojit perpetuum mobile 1. druhu**
 
 ## Adiabatický děj
@@ -239,10 +248,24 @@ Vztah mezi těmito tepelnými kapacitami (při konstantním tlaku a objemu) udá
 
 - Zařízení, které přeměňuje dodávanou tepelnou energii (teplo) na mechanickou práci.
 - Pracuje periodicky (cyklicky) – využívá uzavřený (kruhový) termodynamický cyklus.
-- Pro uzavřený cyklus by z 1. věty termodynamiky platilo A = Q, tj. 100% účinnost…
+- Pro uzavřený cyklus by z 1. věty termodynamiky platilo W = Q, tj. 100% účinnost…
 - …v praxi (parní stroje) je však tepelná účinnost mnohem menší.
 - Vysvětlení dává **2. věta termodynamiky** – doplňuje 1. větu o podmínky, které musí termodynamické procesy splňovat.
 - Tepelný stroj a 2. věta termodynamiky → **téma 3. cvičení**
+
+## Co si zapamatovat
+
+**Ideální plyn**\
+Bodové částice bez vzájemných sil; nikdy nezkapalní.
+
+**Stavová rovnice**\
+p · V = n · R · T; izoterma, izobara, izochora; adiabata p · V^κ^ = konst.
+
+**1. věta termodynamiky**\
+Q = ΔU + W – zákon zachování energie; perpetuum mobile 1. druhu nelze sestrojit.
+
+**Tepelná kapacita**\
+c~p~ > c~V~, κ = c~p~ / c~V~ > 1.
 
 ## Příklad 1
 
@@ -264,9 +287,9 @@ Vztah mezi těmito tepelnými kapacitami (při konstantním tlaku a objemu) udá
 
 **Zadání:** Pára je napuštěna do válce parního stroje při stálém tlaku 3 MPa. Zdvih pístu je 0,3 m a příslušná změna objemu je 9·10^−3^ m^3^. Jakou práci vykoná pára při jednom zdvihu? Jakou tlakovou silou působí pára na píst?
 
-**Nápověda:** A = p·ΔV, plocha pístu S = ΔV / zdvih, F = p·S
+**Nápověda:** W = p·ΔV, plocha pístu S = ΔV / zdvih, F = p·S
 
-**Výsledek:** A = 27 kJ, F = 90 kN
+**Výsledek:** W = 27 kJ, F = 90 kN
 
 ## Opakování – otázky
 
@@ -275,6 +298,11 @@ Vztah mezi těmito tepelnými kapacitami (při konstantním tlaku a objemu) udá
 - Vyjádřete min. 3 odvozené jednotky pomocí základních jednotek SI.
 - Uveďte vztah pro výpočet práce plynu při stálém tlaku.
 - Napište Daltonův zákon.
+
+## Příště
+
+**Tepelné stroje a 2. věta termodynamiky**\
+Stavovou rovnici a 1. větu použijeme na kruhový děj: kolik práce dá Carnotův cyklus z dodaného tepla a proč nikdy ne 100 %.
 
 ## Děkuji za pozornost
 

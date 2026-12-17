@@ -23,7 +23,7 @@ Q1, Q2 = T1 * (S2 - S1) / 1e3, T2 * (S2 - S1) / 1e3                 # kJ
 
 
 def cesty():
-    """Two ways from 1 to 2. Both ends have the same T, so dU = 0 and Q = A on each.
+    """Two ways from 1 to 2. Both ends have the same T, so dU = 0 and Q = W on each.
 
     The paths are called a and b: indexes 1 and 2 belong to the states only.
     """
@@ -72,7 +72,7 @@ def carnot_ts():
         point(a, *c[i], str(i + 1), *d)
     m = (S1 + S2) / 2
     a.text(m, T1 + 25, f"$Q_p = T_1·(S_2 - S_1)$ = {num(Q1, 2)} kJ", color=HOT, ha="center", size=17)
-    a.text(m, 375, f"A = {num(Q1 - Q2, 2)} kJ", ha="center", va="center", weight="bold")
+    a.text(m, 375, f"W = {num(Q1 - Q2, 2)} kJ", ha="center", va="center", weight="bold")
     a.text(m, 150, f"$Q_o = T_2·(S_2 - S_1)$\n= {num(Q2, 2)} kJ", color=COLD, ha="center", va="center", size=17)
     values(a, [(S1, "$S_1$", num(S1, 1)), (S2, "$S_2$", num(S2, 1))], [(T1, "$T_1$", "450"), (T2, "$T_2$", "300"), (0, "", "0")])
     save(fig, 3, "carnot-ts")

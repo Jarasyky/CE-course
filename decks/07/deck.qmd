@@ -12,6 +12,8 @@ Převedeno z 7cviceni-CE-Sýkora-2026.pptx (ruční verze na NASu).
 
 ## Plán cvičení – jaderná elektrárna
 
+:::: {.columns}
+::: {.column}
 - Opakování – Rankin-Clausiův cyklus
 - Tlakovodní jaderná elektrárna – tři okruhy
   - primární, sekundární a terciální okruh
@@ -19,6 +21,11 @@ Převedeno z 7cviceni-CE-Sýkora-2026.pptx (ruční verze na NASu).
 - Reaktor
   - palivo, palivová kazeta, rychlokurz jaderné fyziky
 - Příklad 1
+:::
+::: {.column}
+![](img/mapa.svg)
+:::
+::::
 
 ## Opakování – Rankin-Clausiův cyklus
 
@@ -55,7 +62,7 @@ Vlevo schéma R-C cyklu, vpravo stejný cyklus se sytou párou v T-s diagramu (k
 Odvádí teplo z reaktoru, voda pod vysokým tlakem; předává teplo do II. O.
 
 **Sekundární okruh (II. O.)**\
-Teplem z I. O. vyrábí páru, která roztáčí turbínu – **R-C cyklus**.
+Teplem z I. O. vyrábí páru, která roztáčí turbínu – **R-C cyklus** (6. cv.).
 
 **Terciální okruh**\
 Odvádí teplo z kondenzátoru turbíny do chladicích věží.

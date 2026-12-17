@@ -12,6 +12,8 @@ Sestaveno zpět z vydané 11cviceni-CE-Sýkora-2026.pptx (NAS, 9. 12. 2026); na 
 
 ## Plán cvičení – využívání sluneční energie
 
+:::: {.columns}
+::: {.column}
 - Opakování – vodní elektrárny
 - Solární tepelné kolektory a soustavy
   - konstrukce, zapojení, zásobník, **výpočet: kolik kolektorů a jak velký zásobník**
@@ -20,6 +22,11 @@ Sestaveno zpět z vydané 11cviceni-CE-Sýkora-2026.pptx (NAS, 9. 12. 2026); na 
 - Od článku k fotovoltaické elektrárně
   - **výpočet: fotovoltaika vs. blok Temelína**
 - Koncentrační sluneční elektrárny (CSP)
+:::
+::: {.column}
+![](img/mapa.svg)
+:::
+::::
 
 ## Opakování – vodní elektrárny
 
@@ -217,7 +224,7 @@ Vlevo ohřev bazénu: bazénová voda a solární kapalina jsou ve dvou okruzíc
 vysoká pohltivost **α ≥ 95 %**\
 nízká emisivita **ε ≤ 5 %**
 
-**Proč obojí?** Pohltit co nejvíc záření a co nejméně ho sálat zpět.
+**Proč obojí?** Pohltit co nejvíc záření a co nejméně ho sálat zpět (sálání, 9. cv.).
 :::
 ::::
 
@@ -283,7 +290,7 @@ Nechat studenty spočítat (2–3 minuty), pak ukázat řešení na dalším sn�
 
 Kolik m² kolektorů a jak velký zásobník?
 
-Kolik tepla je potřeba na ohřev plného zásobníku z 10 °C na 50 °C? (kalorimetrická rovnice z 9. cvičení)
+Kolik tepla je potřeba na ohřev plného zásobníku z 10 °C na 50 °C? (kalorimetrická rovnice z 1. cvičení, Q = m · c · Δt)
 :::
 
 ## Výpočet: řešení
@@ -447,41 +454,40 @@ Natáčení za Sluncem zvyšuje výrobu, ale pro tisíce panelů je drahé na po
 Účinnost článků klesá s rostoucí teplotou – horký letní den není pro FV ideální. Znečištěná atmosféra rozptyluje záření na difúzní složku, kterou panely využívají hůř.
 :::
 
-## Výpočet: FVE vs. blok Temelína
+## Výpočet: FVE vs. blok Temelína
 
-**Zadání:** účinnost panelů η = 20 %, blok Temelína ≈ 1 GW.
+**Zadání:** účinnost panelů η = 20 %, blok Temelína 1 080 MW (7. cv.).
 
-**a)** Jaká plocha panelů dá **špičkový** výkon 1 GW? (ozáření ve špičce 1 000 W/m²)
+**a)** Jaká plocha panelů dá **špičkový** výkon 1 080 MW? (ozáření ve špičce 1 000 W/m²)
 
-**b)** Jaká plocha dá **průměrně** 1 GW jako blok Temelína? (průměrná denní intenzita v ČR E = 300 W/m², v noci slunce nesvítí)
+**b)** Jaká plocha dá 1 080 MW **v ročním průměru**? V Plzni dopadne na panel se sklonem 45° za rok 1 332 kWh/m² (PVGIS, průměr 2005–2023); ztráty (teplota, střídač, nečistoty) asi 26 %.
 
-**c)** Kolik elektřiny za rok vyrobí FVE 1 GWp a kolik blok Temelína?
+**c)** Kolik elektřiny za rok vyrobí FVE 1 080 MWp a kolik blok Temelína (využití 90 %)?
 
 ::: notes
 Nechat studenty počítat po skupinách (5 minut), každá skupina jedna část. Řešení na dalším snímku.
 
-Tip pro c): FVE 1 kWp vyrobí v ČR \~980 kWh za rok; Temelín běží většinu roku – počítejte s využitím asi 90 % z 8 760 h.
+Tip pro b): rok má 8 760 h. Tip pro c): FVE 1 kWp vyrobí v ČR asi 980 kWh za rok, což je 1 332 kWh/m² · 0,74.
 :::
 
 ## Výpočet: řešení
 
-**a)** P₁ = η · 1 000 W/m² = 200 W/m² → S = 10⁹ / 200 = 5 · 10⁶ m² = **5 km²**
+**a)** P₁ = η · 1 000 W/m² = 200 W/m² → S = 1,08 · 10⁹ / 200 = **5,4 km²**
 
-**b)** P₁ = ½ · η · E = ½ · 0,2 · 300 = 30 W/m² → S = 10⁹ / 30 ≈ 33 · 10⁶ m² = **33 km²**
+**b)** E = 1 332 kWh/m² / 8 760 h ≈ 152 W/m² (průměr dne i noci)\
+P₁ = η · E · 0,74 = 0,2 · 152 · 0,74 ≈ 22,5 W/m² → S = 1,08 · 10⁹ / 22,5 ≈ **48 km²**
 
-**c)** FVE: 1 GWp · 980 h ≈ **1 TWh/rok**\
-Temelín (1 blok): 1 GW · 8 760 h · 0,9 ≈ **7,9 TWh/rok**
+**c)** FVE: 1 080 MWp · 980 h ≈ **1,06 TWh/rok**\
+Temelín (1 blok): 1 080 MW · 8 760 h · 0,9 ≈ **8,5 TWh/rok**
 
-**Stejný instalovaný výkon ≠ stejné množství elektřiny.**
+**Stejný instalovaný výkon ≠ stejné množství elektřiny: 980 h proti 7 900 h na plný výkon.**
 
 ::: notes
-Ve slunečném poledni stačí na 1 GW asi 5 km² panelů (bez mezer mezi řadami, cest a střídačů – skutečný areál je asi dvakrát větší).
+Ve slunečném poledni stačí na blok Temelína asi 5,4 km² panelů (bez mezer mezi řadami, cest a střídačů – skutečný areál je asi dvakrát větší). V ročním průměru je potřeba asi devětkrát víc, 48 km², a výroba je jen přes den a hlavně v létě.
 
-To je výpočet z podkladu: faktor ½ zohledňuje, že v noci slunce nesvítí. Plocha 33 km² by průměrně dávala stejný výkon jako blok Temelína.
+Kontrola: 48 km² · 200 W/m² ≈ 9,6 GWp, a to · 980 h ≈ 9,4 TWh – zhruba roční výroba bloku Temelína. Části b) a c) se shodují, protože obě vycházejí z téhož ozáření z PVGIS.
 
-Ekvivalentní doba využití: FVE \~980 h ročně, jaderný blok \~7 900 h ročně. Proto FVE o stejném instalovaném výkonu vyrobí zhruba osmkrát méně elektřiny, a navíc jen přes den a hlavně v létě. Na to navazuje celá diskuse o akumulaci a flexibilitě z 9. cvičení.
-
-Části b) a c) dávají řádově podobný výsledek, ale ne stejný (33 km² vs. asi 45 km² z ročního výnosu) – protože E = 300 W/m² je hrubý odhad. Dobrá otázka pro studenty: který odhad je přesnější a proč?
+Ekvivalentní doba využití: FVE asi 980 h ročně, jaderný blok asi 7 900 h. Na to navazuje diskuse o akumulaci a flexibilitě z 9. cvičení a o větru ve 12. cvičení.
 :::
 
 ## Životnost a recyklace panelů
@@ -512,7 +518,7 @@ Hlavní materiály (sklo, hliník, křemík) jdou recyklovat téměř úplně. T
 
 ## Koncentrační sluneční elektrárny (CSP)
 
-**Zrcadla → ohnisko → teplo → pára → turbína → generátor**\
+**Zrcadla → ohnisko → teplo → pára → turbína → generátor** – R-C cyklus (6. cv.)\
 Výhoda proti FV: tepelná akumulace (roztavené soli) → výroba i v noci.
 
 | Typ | Zrcadla | Ohnisko | Teplota |
@@ -536,7 +542,7 @@ Velká výhoda: teplo lze levně uložit (roztavené soli) a vyrábět i po záp
 ::: {.column}
 **Parabolický žlab** soustředí záření na trubku s tmavým absorbérem (vakuová izolace jako termoska). Zrcadla: hliník nebo stříbro.
 
-**Teplonosný olej \~400 °C** → výměník → pára (nebo ORC) → turbína.
+**Teplonosný olej \~400 °C** (9. cv.) → výměník → pára (nebo ORC) → turbína.
 
 **Orientace S–J**, žlab sleduje Slunce v podélné ose. V–Z: nižší účinnost, jen sezónní úpravy.
 
@@ -579,7 +585,7 @@ Porovnat se solárním zásobníkem z domácí soustavy – princip je stejný, 
 ::: {.column}
 **Heliostaty** – rovinná zrcadla kolem věže, každé natáčené ve **2 osách**; počítač upravuje polohu každých pár sekund.
 
-**Absorbér na věži** – až **1 000 °C** → vyšší účinnost přeměny na elektřinu.
+**Absorbér na věži** – až **1 000 °C** → vyšší účinnost přeměny na elektřinu (Carnot, 3. cv.).
 
 Přímý ohřev pracovní látky, nebo ukládání do roztavených solí.
 

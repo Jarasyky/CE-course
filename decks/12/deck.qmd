@@ -15,6 +15,8 @@ Navíc oproti podkladům: výkonová křivka (tools/plot_power_curve.py), oba v�
 
 ## Plán cvičení – větrné elektrárny
 
+:::: {.columns}
+::: {.column}
 - Opakování – sluneční energie
 - Vítr: jak ho měříme a kolik nese energie
   - **výpočet: výkon větrné elektrárny**
@@ -24,6 +26,11 @@ Navíc oproti podkladům: výkonová křivka (tools/plot_power_curve.py), oba v�
   - **výpočet: rychlost větru ve výšce rotoru**
 - Výstavba, provoz a vliv na okolí
 - Virtuální prohlídka VtE Janov
+:::
+::: {.column}
+![](img/mapa.svg)
+:::
+::::
 
 ## Opakování – sluneční energie
 
@@ -96,7 +103,8 @@ Na obrázku si všimněte hmotností: list asi 6,5 t, rotor asi 40 t, strojovna 
 
 ## Kolik výkonu dá vítr
 
-**P = ½ · ρ · C~p~ · A · v³**
+**P = ½ · ρ · C~p~ · A · v³**\
+kinetická energie ½ · ṁ · v², kde ṁ = ρ · A · v (rovnice kontinuity, 4. cv.)
 
 | Veličina | Význam |
 |---|---|
@@ -123,10 +131,10 @@ Betzův limit 16/27 ≈ 59,3 % je teoretické maximum pro volně obtékaný roto
 
 **c)** Stroj vyrobí přibližně 4 GWh za rok. Kolik hodin by musel běžet na plný výkon a jaký je jeho koeficient ročního využití?
 
-**d)** Kolik takových strojů vyrobí za rok tolik co jeden blok Temelína (7,9 TWh)?
+**d)** Kolik takových strojů vyrobí za rok tolik co jeden blok Temelína (8,5 TWh, 11. cv.)?
 
 ::: notes
-Nechat studenty počítat asi 5–8 minut. Údaje o Janově jsou od ČEZ: dva stroje Wikov W 2000 SPG, 2 × 2 MW, výška osy rotoru 80 m, průměr rotoru 80 m, předpokládaná výroba asi 8 GWh za rok dohromady. Hodnota 7,9 TWh je z výpočtu v 11. cvičení.
+Nechat studenty počítat asi 5–8 minut. Údaje o Janově jsou od ČEZ: dva stroje Wikov W 2000 SPG, 2 × 2 MW, výška osy rotoru 80 m, průměr rotoru 80 m, předpokládaná výroba asi 8 GWh za rok dohromady. Hodnota 8,5 TWh je z výpočtu v 11. cvičení (1 080 MW · 8 760 h · 0,9).
 :::
 
 ## Výpočet: řešení
@@ -139,7 +147,7 @@ A = π · 80² / 4 ≈ 5 027 m²
 
 **c)** 4 000 MWh / 2 MW = **2 000 h** → 2 000 / 8 760 ≈ **23 %**
 
-**d)** 7 900 GWh / 4 GWh ≈ **2 000 strojů**
+**d)** 8 500 GWh / 4 GWh ≈ **2 100 strojů**
 
 **Dvakrát rychlejší vítr = osmkrát větší výkon.**
 
@@ -574,6 +582,28 @@ Při prohlídce se vraťte ke strojovně: hledejte převodovku, brzdu a generát
 
 ::: notes
 Záchytné body pro 12. cvičení nebyly k dispozici, výběr vychází z podkladů.
+:::
+
+## Kurz v kostce
+
+:::: {.columns}
+::: {.column}
+**Od jednotek k elektrárnám**
+
+- jednotky a veličiny → plyny a 1. věta → tepelné stroje a 2. věta → tekutiny, voda a pára
+- tepelná elektrárna → jaderná elektrárna a její bezpečnost
+- energie v podniku a v síti
+- voda, slunce, vítr
+
+**Stejné vzorce se vracejí:** Q = m · c · Δt, η = 1 − T~2~ / T~1~, rovnice kontinuity, P = W / t.
+:::
+::: {.column}
+![](img/mapa-cela.svg)
+:::
+::::
+
+::: notes
+Závěrečné shrnutí celého kurzu. Vpravo u každého cvičení je, na co hlavně navazuje. Dobrá příprava na zkoušku: projít šipky pozpátku – co z dřívějších cvičení potřebuji, abych rozuměl větrné elektrárně? (kontinuita a Bernoulli ze 4. cv., výkon a energie z 1. cv., srovnání s FVE a Temelínem z 11. a 7. cv.)
 :::
 
 ## Děkuji za pozornost

@@ -12,6 +12,8 @@ Zdroje: CE_CV12_text.docx a CE_CV12_prez.pptx (Pospíchal, staré číslování:
 
 ## Plán cvičení – vodní elektrárny
 
+:::: {.columns}
+::: {.column}
 - Opakování – podniková energetika
 - Vodní elektrárny v ČR, typy a vodní turbíny
   - **výpočet: výkon vodní elektrárny**
@@ -19,6 +21,11 @@ Zdroje: CE_CV12_text.docx a CE_CV12_prez.pptx (Pospíchal, staré číslování:
 - Virtuální exkurze
   - Lipno I, Štěchovice I a II, Dlouhé stráně
   - **výpočet: kolik energie uloží Dlouhé stráně**
+:::
+::: {.column}
+![](img/mapa.svg)
+:::
+::::
 
 ## Opakování – podniková energetika
 
@@ -38,7 +45,8 @@ Navázání na 9. cvičení. Vodní elektrárny jsou v tom výjimečné: akumula
 
 **Polohová energie vody → kinetická a tlaková energie → rotace turbíny → elektřina**
 
-**P = ρ · g · Q · H · η**
+**P = ρ · g · Q · H · η**\
+za sekundu proteče ṁ = ρ · Q (rovnice kontinuity, 4. cv.) a klesne o spád H
 
 | Veličina | Význam |
 |---|---|
@@ -181,7 +189,7 @@ Na fotografii Dlouhé stráně: nahoře horní nádrž, v údolí dolní.
 
 **Kaplanova** – malý spád, velký průtok; natáčivé lopatky. **Francisova** – střední spády. **Peltonova** – velký spád, malý průtok; paprsek z trysky. **Bánkiho** – malé průtoky, MVE.
 
-Zleva: Bánki, Francis, Kaplan, Pelton
+Rozváděcí lopatky vodu usměrní, oběžné kolo jí odebere energii – jako stupeň parní turbíny (6. cv.). Zleva: Bánki, Francis, Kaplan, Pelton.
 
 ![](img/turbiny.jpg)
 
@@ -457,7 +465,7 @@ Vyrobená elektřina: 0,9 · 3 780 ≈ **3 400 MWh**
 
 **c)** 3 400 / 0,75 ≈ **4 500 MWh** → ztráta asi 1 100 MWh na cyklus
 
-**Pro srovnání:** blok Temelína (1 080 MW) vyrobí 3 400 MWh zhruba za 3 hodiny.
+**Pro srovnání:** blok Temelína (1 080 MW, 7. cv.) vyrobí 3 400 MWh zhruba za 3 hodiny.
 
 ::: notes
 Počítáme s celým objemem nádrže. Ve skutečnosti se nevypouští až na dno, takže výsledek je horní odhad.
