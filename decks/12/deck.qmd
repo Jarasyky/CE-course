@@ -335,7 +335,7 @@ Proč transformovat: při nízkém napětí je proud velký a ztráty rostou s d
 
 **Na moři (offshore):** kolem 10 MW a více. Větší rotor = větší A, vyšší stožár = větší v.
 
-![](img/vyvoj-velikosti.jpg)
+![](img/vyvoj-velikosti.svg)
 
 ::: notes
 Vysvětlení je ve vzorci P = ½ · ρ · Cp · A · v³. Větší rotor zachytí víc energie (plocha roste s D²) a vyšší stožár dosáhne do silnějšího a klidnějšího větru, který méně ovlivňují překážky v terénu.

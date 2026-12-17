@@ -5,7 +5,7 @@
 """Figures for cv12: Beaufort scale, flow around a blade profile, forces on the profile, the turbine, drive train, grid connection, wind profile."""
 import matplotlib.pyplot as plt
 import numpy as np
-from matplotlib.patches import Arc, Polygon, Rectangle
+from matplotlib.patches import Arc, Circle, Polygon, Rectangle
 
 import scheme as sch
 from style import CAPTION, COLD, COLUMN, GREY, HOT, INK, WIDE, WORK, num, save
@@ -385,4 +385,45 @@ def vyska():
     save(fig, 12, "vyska-turbulence")
 
 
-beaufort(); obtekani(); sily(); list_rez(); zivotni_cyklus(); hluk(); schema(); prevod(); vyvedeni(); vyska()
+# year, name, rated power, rotor diameter [m], hub height [m], where; data from the makers and the Czech wind farm list
+TURBINES = (("1985", "Vestas V15", "55 kW", 15, 20, ""), ("1996", "Vestas V66", "1,65 MW", 66, 65, ""),
+            ("2007", "Enercon E-126", "6 MW", 127, 135, "prototyp, Emden"), ("2009", "Vestas V90", "2 MW", 90, 105, "Krásná u Aše"),
+            ("2019", "Vestas V150", "4,2 MW", 150, 166, "na pevnině"), ("2022", "Vestas V236", "15 MW", 236, 162, "na moři"))
+
+
+def velikost():
+    """Turbines from 1985 to today side by side, all to the same scale; the swept area A is shaded. Behind them, pale,
+    the Žižkov TV tower (216 m, pods at 66 and 93 m) and a Temelín cooling tower (155 m, 130 m across at the foot)."""
+    fig, a = sch.canvas(*CAPTION); k = .0098; g = .64; Y = lambda h: g + h * k; PALE = "#DCE6EC"
+    a.add_patch(Rectangle((0, .05), 12.7, g - .05, fc="#E9E1D3", lw=0, zorder=1)); a.plot([0, 12.7], [g, g], color=INK, lw=1.2, zorder=2)
+    for h in range(50, 300, 50):
+        a.plot([.55, 12.7], [Y(h)] * 2, color="#EDEDED", lw=1, zorder=0); sch.label(a, .5, Y(h), f"{h} m", 12, ha="right", color=GREY)
+    def cooling_tower(x):
+        t = np.linspace(0, 1, 40); r = 65 * k * (.6 + .4 * np.abs((t - .75) / .75) ** 1.7)
+        a.add_patch(Polygon([*zip(x - r, Y(155 * t)), *zip((x + r)[::-1], Y(155 * t)[::-1])], fc=PALE, lw=0, zorder=.5))
+        sch.label(a, x, Y(155) + .12, "chladicí věž\nTemelín 155 m", 10, color=GREY, va="bottom")
+    def zizkov(x):
+        for dx, h in ((-6, 134), (0, 168), (6, 134)):
+            a.add_patch(Rectangle((x + (dx - 3.2) * k, g), 6.4 * k, h * k, fc=PALE, lw=0, zorder=.5))
+        a.add_patch(Polygon([(x - 2 * k, Y(168)), (x + 2 * k, Y(168)), (x, Y(216))], fc=PALE, lw=0, zorder=.5))
+        for h in (66, 93):
+            a.add_patch(Rectangle((x - 13 * k, Y(h)), 26 * k, 11 * k, fc=PALE, lw=0, zorder=.5))
+        sch.label(a, x, Y(216) + .08, "Žižkovský\nvysílač 216 m", 10, color=GREY, va="bottom")
+    cooling_tower(2.35)
+    x = .75
+    for year, name, P, D, H, where in TURBINES:
+        R = D / 2 * k; x += max(R, .8); tip = H + D / 2; A = np.pi / 4 * D ** 2
+        a.add_patch(Circle((x, Y(H)), R, fc=COLD, alpha=.1, lw=0, zorder=1.5))
+        a.add_patch(Circle((x, Y(H)), R, fc="none", ec=COLD, lw=.8, ls=(0, (3, 3)), zorder=2))
+        vte(a, x, g, H, D, k, 95)
+        sch.label(a, x, Y(tip) + .27, P, 13, weight="bold", color=BLUE); sch.label(a, x, Y(tip) + .1, f"{num(tip)} m", 10, color=GREY)
+        sch.label(a, x, .5, f"{year}  {name}", 11, weight="bold")
+        sch.label(a, x, .32, f"rotor {D} m, A = {num(A if A < 1000 else round(A, -2))} m²", 10); sch.label(a, x, .15, where, 10, color=GREY)
+        x += max(R, .8) + .1
+        if name == "Enercon E-126":
+            zizkov(x + .35); x += .7
+    a15, a236 = np.pi / 4 * 15 ** 2, np.pi / 4 * 236 ** 2
+    sch.label(a, .62, Y(282), f"Výšky v měřítku, nad stroji výkon a výška špičky listu. Rotor V236 zachytí\nvítr z {num(a236 / a15)}× větší plochy než V15. E-126 později 7,5 MW; V236: prototyp v Østerildu.", 10, ha="left", va="top", color=GREY)
+    save(fig, 12, "vyvoj-velikosti")
+
+beaufort(); obtekani(); sily(); list_rez(); zivotni_cyklus(); hluk(); schema(); prevod(); vyvedeni(); vyska(); velikost()

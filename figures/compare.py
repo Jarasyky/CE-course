@@ -137,11 +137,13 @@ APPROVED = [    # already in the decks for good; move entries here after approva
      "Všechna vedení propojena: generátor – trafo – zemní kabel – rozvodna – 22 kV – transformovna – 400 kV; proudy I = P/(√3 U) 1 673 / 52 / 2,9 A."),
     ("B49", 12, 19, "Výška a turbulence", "vyska-turbulence.png", "vyska-turbulence.svg",
      "Výšky v měřítku, skutečný profil v = v₀(h/h₀)ⁿ pro n = 0,20: 4,0 → 5,4 → 6,3 m/s; stromy (smrky, listnáč) a dům."),
+    ("B48", 12, 18, "Vývoj velikosti větrných elektráren", "vyvoj-velikosti.jpg", "vyvoj-velikosti.svg",
+     "Všechny stroje v jednom měřítku, údaje ověřené u výrobců: E-126 má špičku 198 m (dřív 173 m), V66 1,65 MW (dřív 1,5). Přibyly V90 z Krásné u Aše a V236 15 MW (280 m). Místo Sochy svobody a Kolína Žižkovský vysílač a věž Temelína."),
 ]
 
 FIGURES = [
 ]
-WIDE = {"B47", "B31", "B33", "B23", "B29", "B43", "A3", "A14", "A17", "A21a", "A24", "A27", "A28", "A29", "A31", "A34"}
+WIDE = {"B48", "B47", "B31", "B33", "B23", "B29", "B43", "A3", "A14", "A17", "A21a", "A24", "A27", "A28", "A29", "A31", "A34"}
 
 
 def uri(data, name):
