@@ -2,7 +2,7 @@
 # requires-python = "==3.12.*"
 # dependencies = ["matplotlib==3.10.*", "numpy==2.*"]
 # ///
-"""Figures for cv3: work, heat, Carnot cycle. Units: V [l], p [kPa], T [K]."""
+"""Figures for cv3: work, heat, heat engine, Carnot cycle. Units: V [l], p [kPa], T [K]."""
 from math import log
 
 import matplotlib.pyplot as plt
@@ -130,5 +130,27 @@ def priklad1():
     save(fig, 3, "priklad1")
 
 
-cesty(); carnot_pv(); carnot_ts(); ts_teplo(); priklad1()
+def tepelny_stroj():
+    """Heat engine as an energy flow, widths to scale: the Carnot cycle of this deck (Q1 = W + |Q2|)."""
+    from matplotlib.patches import Circle, FancyBboxPatch, Polygon
+    W_ = Q1 - Q2; k = .62 / Q1                                         # inches of arrow width per kJ
+    fig = plt.figure(figsize=(4.4, 5.0)); a = fig.add_axes([0, 0, 1, 1]); a.set(xlim=(0, 4.4), ylim=(0, 5)); a.axis("off")
+    for y, fc, ec, text in ((4.25, "#F8DEDB", HOT, "Ohřívač  $T_1$ = 450 K"), (.2, "#D9ECF7", COLD, "Chladič  $T_2$ = 300 K")):
+        a.add_patch(FancyBboxPatch((.25, y + .1), 3.3, .5, boxstyle="round,pad=0,rounding_size=.1", fc=fc, ec=ec, lw=1.6))
+        a.text(1.9, y + .35, text, ha="center", va="center", size=17, weight="bold", color=ec)
+    cx, cy = 1.9, 2.5; w1, ww, w2 = Q1 * k, W_ * k, Q2 * k
+    a.add_patch(Polygon([(cx - w1 / 2, 4.25), (cx + w1 / 2, 4.25), (cx + w1 / 2, cy), (cx - w1 / 2, cy)], fc=HOT, lw=0, zorder=1))
+    x0 = cx - w1 / 2                                                    # |Q2| leaves on the left part, W on the right part
+    a.add_patch(Polygon([(x0, cy), (x0 + w2, cy), (x0 + w2, 1.1), (x0 + w2 + .12, 1.1), (x0 + w2 / 2, .8), (x0 - .12, 1.1), (x0, 1.1)], fc=COLD, lw=0, zorder=1))
+    y0 = cy - .05
+    a.add_patch(Polygon([(cx, y0 + ww / 2), (3.75, y0 + ww / 2), (3.75, y0 + ww / 2 + .12), (4.15, y0), (3.75, y0 - ww / 2 - .12), (3.75, y0 - ww / 2), (cx, y0 - ww / 2)], fc="#2E7D32", lw=0, zorder=1))
+    a.add_patch(Circle((cx, cy), .62, fc="white", ec=INK, lw=2, zorder=3)); a.text(cx, cy, "tepelný\nstroj", ha="center", va="center", size=15, zorder=4)
+    a.text(cx + w1 / 2 + .12, 3.6, f"$Q_1$ = {num(Q1, 2)} kJ", va="center", size=16, color=HOT, weight="bold")
+    a.text(3.35, y0 + ww / 2 + .3, f"W = {num(W_, 2)} kJ", ha="center", va="center", size=16, color="#2E7D32", weight="bold")
+    a.text(x0 + w2 + .15, 1.45, f"$|Q_2|$ = {num(Q2, 2)} kJ", va="center", size=16, color=COLD, weight="bold")
+    a.text(4.35, .02, "šířky šipek v měřítku, Carnotův cyklus\nz tohoto cvičení: η = 1/3", size=9.5, color=GREY, ha="right")
+    save(fig, 3, "tepelny-stroj")
+
+
+tepelny_stroj(); cesty(); carnot_pv(); carnot_ts(); ts_teplo(); priklad1()
 print(f"Carnot: p {[round(x, 1) for x in P]} V {[round(x, 2) for x in V]} S {S1:.1f} {S2:.1f} Q {Q1:.3f} {Q2:.3f} eta {1 - T2 / T1:.3f}")

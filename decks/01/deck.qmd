@@ -99,15 +99,16 @@ Dřív tvořily samostatnou skupinu, protože nebylo rozhodnuto, zda patří mez
 
 ## Soustava SI – odvozené jednotky
 
-- Vznikají kombinací (výhradně součin nebo podíl) základních jednotek; dělení se zapisuje zápornou mocninou.
-- Některé mají vlastní název (podle fyziků): hertz, joule, newton, pascal – jiné ne: m², m/s
-- **Příklady:**
-  - Hz = s⁻¹
-  - N = kg·m·s⁻²
-  - Pa = N·m⁻² = kg·m⁻¹·s⁻²
-  - J = N·m = kg·m²·s⁻²
-  - W = J·s⁻¹ = kg·m²·s⁻³
-  - rychlost m·s⁻¹, zrychlení m·s⁻², plocha m², objem m³
+**Součin nebo podíl základních jednotek**\
+Dělení se zapisuje zápornou mocninou. Některé mají vlastní název podle fyziků.
+
+| Jednotka | Veličina | V základních jednotkách |
+|---|---|---|
+| Hz | frekvence | s^−1^ |
+| N | síla | kg·m·s^−2^ |
+| Pa = N·m^−2^ | tlak | kg·m^−1^·s^−2^ |
+| J = N·m | práce, energie | kg·m^2^·s^−2^ |
+| W = J·s^−1^ | výkon | kg·m^2^·s^−3^ |
 
 ::: notes
 Odvozené jednotky SI - Odvozené jednotky jsou jednotky fyzikálních veličin soustavy SI odvozené ze základních jednotek na základě definičních vztahů, v nichž se vyskytuje násobení, příp. dělení. Dělení je v zápise odvozené jednotky obvykle nahrazeno násobením se zápornou mocninou. Některé odvozené jednotky mají vlastní názvy, převážně podle jmen významných fyziků. Jsou to např. hertz, joule, newton, pascal ale i m2, m/s apod.
@@ -190,11 +191,13 @@ Kreslíme je **orientovanou úsečkou**: délka = velikost, šipka = směr, poč
 
 ## Stavové veličiny
 
-- Popisují okamžitý (termodynamický) stav látky / soustavy – jejich hodnota závisí jen na stavu, ne na tom, jakým dějem se soustava do stavu dostala.
-- Používají se k popisu stavu soustavy a jeho změn (stavová rovnice, výpočet změn energie mezi dvěma stavy).
-- **Základní stavové veličiny:** tlak p [Pa], teplota T [K], objem V [m³] (měrný objem v [m³/kg])
-  - další: vnitřní energie U, entalpie H, entropie S
-- **Nejsou stavové:** teplo Q a práce W – závisí na průběhu děje (dějové veličiny)
+**Závisí jen na stavu, ne na cestě**\
+Popisují okamžitý stav soustavy; změnu mezi dvěma stavy spočítáme bez znalosti děje.
+
+**Základní:** tlak p [Pa], teplota T [K], objem V [m³] (měrný objem v [m³/kg])\
+**Další:** vnitřní energie U, entalpie H, entropie S
+
+**Nejsou stavové:** teplo Q a práce W – závisí na průběhu děje (dějové veličiny).
 
 ## Základní veličiny – tlak
 
@@ -234,11 +237,14 @@ Každé měření tlaku a to i například měření tlaku v pneumatikách, se v
 
 ## Teplota
 
-- Stavová veličina vyjadřující tepelný stav látky, t [°C].
-- Teplota vyjadřuje střední kinetickou energii chaotického pohybu jedné částice (posuvného, kmitavého a otáčivého). Tepelná energie je součet přes všechny částice – horká jehla má vyšší teplotu, ale méně tepelné energie než vlažná vana.
-- Musíme zohlednit absolutní nulu – používá se **termodynamická teplota T [K]**:
-  - 0 °C = 273,15 K
-  - 0 K = −273,15 °C = absolutní nula
+**Stavová veličina tepelného stavu látky**, t [°C]\
+Míra střední kinetické energie neuspořádaného pohybu částic.
+
+**Teplota ≠ tepelná energie**\
+Horká jehla má vyšší teplotu, ale méně tepelné energie než vlažná vana.
+
+**Termodynamická teplota T [K]** – počítá se od absolutní nuly\
+0 °C = 273,15 K; 0 K = −273,15 °C
 
 ::: notes
 Teplota není totéž co tepelná energie: teplota odpovídá střední energii jedné částice, tepelná energie je součet přes všechny. Tepelná energie je dána kinetickou energií chaotického pohybu mikročástic hmotnosti, tj. částic atomů samotných a molekul, které konají obecně translační, vibrační a rotační pohyby. Neuspořádanost zařazuje tepelnou energii na nejnižší stupeň hierarchie energií, protože ostatní energie jsou uspořádanější. Uspořádanost se snadno mění na neuspořádanost a tedy všechny energie se lehce, často samovolně mění na tepelnou energii. Naopak přeměna tepelné energie na ostatní druhy probíhá obtížně, vyžaduje speciální zařízení. Tepelná energie vypovídá o momentálním stavu látky, je to tedy stavová veličina.
@@ -257,12 +263,13 @@ Teplo je energie předána mezi termodynamickou soustavou a okolím. Není to st
 
 ## Práce – definice
 
-- Práce = dráhový účinek síly: síla F působící po dráze s koná práci.
-- **W = F · s · cos α**   [J = N·m = kg·m²·s⁻²]
-  - α – úhel mezi směrem síly a směrem pohybu
-- Práce plynu souvisí se změnou objemu:
-- **dW = F · dl = p · S · dl = p · dV   ⇒   W = ∫ p dV**
-- Práce (stejně jako teplo) není stavová veličina – závisí na průběhu děje.
+**Dráhový účinek síly**\
+**W = F · s · cos α** [J = N·m], α – úhel mezi silou a směrem pohybu
+
+**Práce plynu** – píst plochy S se posune o dl:\
+dW = F · dl = p · S · dl = p · dV → **W = ∫ p dV**
+
+Práce (stejně jako teplo) **není stavová veličina** – závisí na průběhu děje.
 
 ## Práce – odvození (práce plynu)
 
@@ -293,21 +300,24 @@ Když plynu dodáme malé množství tepla dQ, zvětší se jeho tlak, síla ply
 
 ## Výkon – mechanický a rotační
 
-- Skalární veličina – práce vykonaná za jednotku času.
-- **P = W / t**   [J·s⁻¹ = W (watt)]
-- **Mechanický výkon:** stálá síla F, stálá rychlost v
-  - P = dW/dt = F · dl/dt = F · v · cos α
-- **Rotační pohyb:**
-  - P = M · ω,   ω = 2π · f   (f = n / 60 při n v ot./min)
-  - M – moment síly [N·m], ω – úhlová rychlost [rad·s⁻¹]
+**Výkon = práce za čas**\
+**P = W / t** [J/s = W (watt)]
+
+**Posuvný pohyb** – síla F, rychlost v\
+**P = F · v · cos α**
+
+**Rotační pohyb** – moment M [N·m], úhlová rychlost ω [rad/s]\
+**P = M · ω**, ω = 2π · f, f = n / 60 (n v ot./min)
 
 ## Výkon – elektrický
 
-- Stejnosměrný výkon = součin napětí a proudu; změnu práce lze vyjádřit jako změnu náboje při daném napětí:
-  - ΔW = U · ΔQ = U · I · Δt
-- **P = dW/dt = U · dQ/dt = U · I = I² · R = U² / R**
-- Střídavý výkon závisí navíc na tvaru signálu a fázovém posuvu napětí a proudu:
-- **P = U · I · cos φ**   (cos φ – účiník)
+**Stejnosměrný proud**\
+Práce = napětí × přenesený náboj: W = U · Q = U · I · t\
+**P = U · I = I² · R = U² / R**
+
+**Střídavý proud**\
+Napětí a proud mohou být fázově posunuty:\
+**P = U · I · cos φ** (cos φ – účiník, 9. cv.)
 
 ## Co si zapamatovat
 

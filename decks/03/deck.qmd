@@ -80,7 +80,7 @@ Hodnoty v diagramu: oba konce mají stejný součin p·V, tedy i stejnou teplotu
 **Jaký cyklus získá z tepla Q~1~ co nejvíce práce?** → Carnotův cyklus
 :::
 ::: {.column}
-![](img/tepelny-stroj.png)
+![](img/tepelny-stroj.svg)
 :::
 ::::
 
@@ -125,11 +125,10 @@ Odvození není nutné znát (záchytné body: účinnost bez odvození). Důle�
 
 ## Carnotův cyklus – účinnost
 
-- Účinnost tepelného stroje = vykonaná práce / teplo přijaté od ohřívače:
-  - η = W / Q~1~ = (Q~1~ − |Q~2~|) / Q~1~ = **1 − |Q~2~| / Q~1~**
-- Pro Carnotův cyklus závisí jen na teplotách ohřívače a chladiče (v kelvinech!) – nezávisí na druhu plynu ani na délce větví cyklu.
-- Protože T~2~ ≠ 0, je účinnost vždy menší než 100 %.
-- Carnotova věta: stroje s nevratnými (reálnými) cykly mají v témže teplotním rozsahu účinnost nižší: η < η~C~
+**Účinnost = práce / přijaté teplo**\
+η = W / Q~1~ = (Q~1~ − |Q~2~|) / Q~1~ = **1 − |Q~2~| / Q~1~**
+
+**Carnotův cyklus** – účinnost závisí jen na teplotách ohřívače a chladiče (v kelvinech), ne na plynu. Protože T~2~ > 0, je vždy menší než 100 %. Reálné (nevratné) cykly mají η < η~C~.
 
 **η~C~ = (T~1~ − T~2~) / T~1~ = 1 − T~2~ / T~1~**
 
@@ -175,11 +174,13 @@ Nelze sestrojit perpetuum mobile 2. druhu – tepelný stroj potřebuje vždy oh
 
 :::: {.columns}
 ::: {.column}
-- Stavová veličina – **míra neurčitosti** systému (kolika způsoby lze daný stav uskutečnit).
-- Populární „míra neuspořádanosti“ je nepřesná – neuspořádanost sama není definována.
-- Samovolné děje vedou do pravděpodobnějších (méně využitelných) stavů – entropie roste.
-- V rovnováze je entropie izolované soustavy maximální.
-- Princip růstu entropie = nejobecnější formulace 2. věty.
+**Stavová veličina – míra neurčitosti**\
+Kolika způsoby lze daný stav uskutečnit. („Neuspořádanost“ je jen přibližný obraz.)
+
+**Samovolné děje vedou k pravděpodobnějším stavům**\
+Entropie roste, využitelnost energie klesá; v rovnováze je maximální.
+
+**Princip růstu entropie** = nejobecnější znění 2. věty.
 :::
 ::: {.column}
 **dS = dQ / T**\
