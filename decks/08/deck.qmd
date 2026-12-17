@@ -312,7 +312,7 @@ Bagatelizace jaderných havárií není jen doména „východu“ – viz dokum
 
 **Výpadek čerpadla** – čerpadlo II. O. selže, turbína se odpojí, SCRAM, otevře se pojistný ventil.\
 **Zaseknutý ventil** – zůstal otevřený, signalizace hlásí „zavřeno“, uniká chladivo.\
-**Vypnuté chlazení** – operátoři ručně vypnou havarijní chlazení → tavení aktivní zóny.
+**Omezené chlazení** – operátoři ručně omezí havarijní doplňování → tavení aktivní zóny.
 
 ![](img/tmi-prubeh.png)
 
@@ -326,19 +326,19 @@ Pára se dostala k ventilu, operátoři usoudili, že vody je příliš, a ručn
 
 ## Three Mile Island – krok za krokem
 
-1. čerpadlo II. O. selže, turbína se odpojí – reaktor jede dál na plný výkon
+1. napájecí čerpadlo II. O. selže, turbína se odpojí – reaktor ještě několik sekund jede na plný výkon
 2. I. O. se nechladí: roste p a T → otevře se pojistný ventil, SCRAM
-3. ventil zůstane otevřený, signalizace hlásí „zavřeno“ – tlak klesá, záložní čerpadla v údržbě
+3. ventil zůstane otevřený, signalizace hlásí „zavřeno“ – tlak klesá; havarijní napájení II. O. běží, ale jeho ventily zůstaly po údržbě zavřené (prvních 8 min)
 4. zbytkový výkon 6 % – naběhne havarijní chlazení
-5. var: voda vystoupá k ventilu – operátoři ručně vypnou havarijní čerpadlo
+5. var: kompenzátor objemu ukazuje plno – operátoři ručně omezí havarijní doplňování (HPI)
 6. AZ v páře → praskání a tavení paliva, únik plynů, ucpané filtry
 
 ::: notes
 Havárie začala poměrně nevinně – službu vypovědělo čerpadlo sekundárního potrubí a turbína se automaticky odpojila. Reaktor dál pracoval na plný výkon. Zastavila se cirkulace v sekundárním okruhu, přestal se chladit primární okruh – rostl tlak a teplota. Otevřel se přetlakový pojistný ventil, to nestačilo, a tak se plně spustily havarijní tyče a reaktor se zastavil. Takové události nebyly neobvyklé.
 
-Pojistný ventil se ale zablokoval v otevřené poloze a tlak neustále klesal. Nádrž, do níž ventil ústil, se přeplnila a radioaktivní voda zaplavila prostor kolem reaktoru. Náhradní čerpadla pro chlazení byla odstavena kvůli údržbě. Signalizační světla hlásila, že ventil je uzavřen.
+Pojistný ventil se ale zablokoval v otevřené poloze a tlak neustále klesal. Nádrž, do níž ventil ústil, se přeplnila a radioaktivní voda zaplavila prostor kolem reaktoru. Havarijní napájecí čerpadla sekundárního okruhu se rozběhla, ale ventily za nimi zůstaly po údržbě zavřené – parogenerátory byly prvních 8 minut bez vody. Signalizační světla hlásila, že ventil je uzavřen.
 
-Odstavený reaktor stále produkoval 6 % tepelného výkonu (zbytkový výkon). Zapojil se havarijní systém chlazení. Vlivem varu se voda dostala až k pojistnému ventilu – operátoři to interpretovali tak, že vody je v reaktoru příliš, a ručně zastavili havarijní čerpadlo.
+Odstavený reaktor stále produkoval 6 % tepelného výkonu (zbytkový výkon). Zapojil se havarijní systém chlazení. Vlivem varu se kompenzátor objemu zaplnil vodou až k pojistnému ventilu – operátoři to interpretovali tak, že vody je v okruhu příliš, a ručně omezili vysokotlaké havarijní doplňování (HPI) asi 4,5 minuty po začátku havárie. Ventil uzavřeli až po 2 h 22 min. Zdroj: NRC, Backgrounder on the Three Mile Island Accident.
 
 Teplota stoupala, horní části reaktoru byly jen v páře, palivové tyče začaly praskat a tavit se. Radioaktivní plyny unikaly pod tlakem nad elektrárnu, filtry na větracích komínech se ucpaly a přestaly fungovat.
 :::

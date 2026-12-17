@@ -44,10 +44,10 @@ Obrázky sNN = snímek NN původní prezentace; víc obrázků z jednoho snímku
 - Používá **model kontinua** – neuvažuje se částicový charakter, předpokládá se spojité prostředí.
 
 **Statika**\
-Tekutina je v relativním klidu (žádné změny v čase).
+Tekutina je v klidu – částice se vůči sobě nepohybují.
 
 **Dynamika**\
-Tekutina je v relativním pohybu (dějí se změny v čase).
+Tekutina proudí – i při ustáleném proudění, kdy se v daném místě nic nemění v čase.
 
 **Dynamika plynů**\
 Úzká souvislost s termodynamikou a stavovou rovnicí.
@@ -159,8 +159,8 @@ Když se to nepovede: <https://m.youtube.com/watch?v=lU04l5c2Bfk>
 
 **Podle stlačitelnosti**
 
-- **nestlačitelná** – kapaliny při běžných stlačeních, plyny (Ma < 0,2)
-- **stlačitelná** – kapaliny při velkých tlacích, plyny při rychlostech zvuku a vyšších (Ma ≫ 1)
+- **nestlačitelná** – kapaliny při běžných tlacích, plyny pomalé (Ma < 0,3)
+- **stlačitelná** – kapaliny při velkých tlacích a rázech, plyny při Ma > 0,3 (nad Ma = 1 nadzvukové)
 
 Ma = v / c  (rychlost proudění / rychlost zvuku)
 :::
@@ -257,11 +257,13 @@ nestlačitelné proudění: S~1~·v~1~ = S~2~·v~2~
 
 **Re = v·L / ν**   (v … rychlost, L … charakteristický rozměr, ν … kinematická vazkost)
 
-**Re < 2 000 – laminární:** vrstvy se nemíchají, převládají třecí síly
+Hodnoty pro proudění v potrubí (L = průměr trubky):
 
-**Re 2 000 – 20 000 – přechodová oblast:** kritické Re ≈ 2 300 (voda, vzduch)
+**Re < 2 300 – laminární:** vrstvy se nemíchají, převládají třecí síly
 
-**Re > 10^5^ – turbulentní:** víry, promíchávání, převládají setrvačné síly
+**Re 2 300 – 4 000 – přechodová oblast:** kritické Re ≈ 2 300 platí pro každou tekutinu
+
+**Re > 4 000 – turbulentní:** víry, promíchávání, převládají setrvačné síly
 :::
 ::: {.column}
 ![](img/s17.png)
@@ -342,12 +344,18 @@ Fázové přechody – kapalina, mokrá pára, pára.
 
 **Nápověda:** Pascalův zákon F~1~/S~1~ = F~2~/S~2~, S = π·r^2^.
 
-**Výsledek:** S~2~/S~1~ = 144 ⇒ r~2~ = 12·r~1~ = 48 cm ⇒ d~2~ = 96 cm.
 :::
 ::: {.column}
 ![](img/zvedak.svg)
 :::
 ::::
+
+## Příklad 1 – řešení
+
+**Zadání:** Hydraulický lis má menší píst s kruhovou podstavou o poloměru 4 cm. Jaký průměr musí mít kruhová podstava většího pístu, abychom silou 80 N vyvolali tlakovou sílu 11 520 N?
+
+S~2~ / S~1~ = F~2~ / F~1~ = 11 520 / 80 = 144\
+r~2~ = r~1~ · √144 = 12 · 4 cm = 48 cm ⇒ **d~2~ = 96 cm**
 
 ## Příklad 2
 
@@ -355,7 +363,16 @@ Fázové přechody – kapalina, mokrá pára, pára.
 
 **Nápověda:** p~h~ = ρ·g·h;  p~s~ = p~v~ + p~h~;  h = p / (ρ~vody~·g);  g = 9,81 m·s^−2^, ρ~vody~ = 1 000 kg·m^−3^.
 
-**Výsledek:** a) p~h~ ≈ 23,5 kPa;  b) p~s~ ≈ 48,5 kPa;  c) h ≈ 2,55 m;  d) h ≈ 4,95 m. (S hustotou kapaliny 1 200 kg·m^−3^ by vyšlo 2,12 m a 4,12 m.)
+
+## Příklad 2 – řešení
+
+**Zadání:** V tlakové nádobě se nachází kapalina a nad kapalinou je vzduchový polštář o tlaku 0,025 MPa. Kapalina má hladinu dva metry ode dna nádoby a její hustota činí 1,2 kg/l. Vypočítejte: a) hydrostatický tlak vyvolaný kapalinou u dna, b) celkový (statický) tlak u dna, c) výšku vodního sloupce, který by vyvolal tlak vzduchového polštáře (tlaková výška), d) výšku vodního sloupce, který by vyvolal celkový tlak (statická výška).
+
+a) p~h~ = ρ · g · h = 1 200 · 9,81 · 2 ≈ **23,5 kPa**\
+b) p~s~ = p~v~ + p~h~ = 25 + 23,5 ≈ **48,5 kPa**\
+c) h = p~v~ / (ρ~vody~ · g) = 25 000 / (1 000 · 9,81) ≈ **2,55 m**\
+d) h = p~s~ / (ρ~vody~ · g) = 48 500 / 9 810 ≈ **4,95 m**\
+(S hustotou kapaliny 1 200 kg·m^−3^ by vyšlo 2,12 m a 4,12 m.)
 
 ## Příklad 3
 
@@ -365,12 +382,19 @@ Fázové přechody – kapalina, mokrá pára, pára.
 
 **Nápověda:** rovnováha tlaků v srovnávací hladině: p~v~ + ρ~1~·g·h~1~ = p~b~ + ρ~2~·g·h~2~ + ρ~1~·g·h~0~.
 
-**Výsledek:** p~v~ ≈ 152 kPa;  p~s~ = p~v~ + ρ~1~·g·h~1~ ≈ 165 kPa.
 :::
 ::: {.column}
 ![](img/manometr.svg)
 :::
 ::::
+
+## Příklad 3 – řešení
+
+**Zadání:** Určete vnější a statický tlak v kapalině v dané hladinové ploše tlakové nádoby. h~1~ = 1,2 m; h~2~ = 0,45 m; h~0~ = 0,3 m; ρ~1~ = 1 150 kg·m^−3^ (roztok); ρ~2~ = 13 600 kg·m^−3^ (Hg); atmosférický tlak p~b~ = 1,02 bar.
+
+p~v~ = p~b~ + ρ~2~ · g · h~2~ + ρ~1~ · g · h~0~ − ρ~1~ · g · h~1~\
+p~v~ = 102 000 + 60 040 + 3 380 − 13 540 ≈ **152 kPa**\
+p~s~ = p~v~ + ρ~1~ · g · h~1~ ≈ **165 kPa**
 
 ## Příště
 

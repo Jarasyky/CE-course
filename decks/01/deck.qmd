@@ -235,13 +235,13 @@ Každé měření tlaku a to i například měření tlaku v pneumatikách, se v
 ## Teplota
 
 - Stavová veličina vyjadřující tepelný stav látky, t [°C].
-- Teplota je míra tepelné energie, tedy kinetické energie chaotického pohybu částic (posuvného, kmitavého a otáčivého).
+- Teplota vyjadřuje střední kinetickou energii chaotického pohybu jedné částice (posuvného, kmitavého a otáčivého). Tepelná energie je součet přes všechny částice – horká jehla má vyšší teplotu, ale méně tepelné energie než vlažná vana.
 - Musíme zohlednit absolutní nulu – používá se **termodynamická teplota T [K]**:
   - 0 °C = 273,15 K
   - 0 K = −273,15 °C = absolutní nula
 
 ::: notes
-Teplota je míra tepelné energie. Tepelná energie je dána kinetickou energií chaotického pohybu mikročástic hmotnosti, tj. částic atomů samotných a molekul, které konají obecně translační, vibrační a rotační pohyby. Neuspořádanost zařazuje tepelnou energii na nejnižší stupeň hierarchie energií, protože ostatní energie jsou uspořádanější. Uspořádanost se snadno mění na neuspořádanost a tedy všechny energie se lehce, často samovolně mění na tepelnou energii. Naopak přeměna tepelné energie na ostatní druhy probíhá obtížně, vyžaduje speciální zařízení. Tepelná energie vypovídá o momentálním stavu látky, je to tedy stavová veličina.
+Teplota není totéž co tepelná energie: teplota odpovídá střední energii jedné částice, tepelná energie je součet přes všechny. Tepelná energie je dána kinetickou energií chaotického pohybu mikročástic hmotnosti, tj. částic atomů samotných a molekul, které konají obecně translační, vibrační a rotační pohyby. Neuspořádanost zařazuje tepelnou energii na nejnižší stupeň hierarchie energií, protože ostatní energie jsou uspořádanější. Uspořádanost se snadno mění na neuspořádanost a tedy všechny energie se lehce, často samovolně mění na tepelnou energii. Naopak přeměna tepelné energie na ostatní druhy probíhá obtížně, vyžaduje speciální zařízení. Tepelná energie vypovídá o momentálním stavu látky, je to tedy stavová veličina.
 :::
 
 ## Teplo
@@ -339,6 +339,14 @@ P = W / t; rotační P = M · ω; elektrický P = U · I · cos φ.
 Řešení: Q = m · c · Δt = 2 · 4,18 · 80 ≈ 669 kJ; užitečný výkon 669 / 900 s ≈ 0,743 kW; příkon P = 0,743 / 0,5 ≈ **1,49 kW**.
 :::
 
+## Příklad 1 – řešení
+
+**Zadání:** Jaký musí být příkon tepelného zařízení, chceme-li ohřát m = 2 kg vody za t = 15 min na bod varu? Účinnost energetické přeměny je η = 50 %, počáteční teplota vody t₁ = 20 °C.
+
+Q = m · c · Δt = 2 · 4 180 · (100 − 20) = 668 800 J\
+užitečný výkon P = Q / t = 668 800 / 900 s ≈ 743 W\
+příkon P~p~ = P / η = 743 / 0,5 ≈ **1,5 kW**
+
 ## Příklad 2
 
 **Zadání:** Brzděním motoru o výkonu P = 25 kW se veškerá energie motoru přeměnila v teplo. Vypočítejte potřebné množství chladicí vody za 1 minutu, je-li teplota přivedené vody t₁ = 15 °C a odvedené vody t₂ = 45 °C.
@@ -346,6 +354,13 @@ P = W / t; rotační P = M · ω; elektrický P = U · I · cos φ.
 ::: notes
 Řešení: Q = P · t = 25 · 60 = 1 500 kJ; m = Q / (c · Δt) = 1 500 / (4,18 · 30) ≈ **12 kg** vody za minutu.
 :::
+
+## Příklad 2 – řešení
+
+**Zadání:** Brzděním motoru o výkonu P = 25 kW se veškerá energie motoru přeměnila v teplo. Vypočítejte potřebné množství chladicí vody za 1 minutu, je-li teplota přivedené vody t₁ = 15 °C a odvedené vody t₂ = 45 °C.
+
+teplo za minutu Q = P · t = 25 000 · 60 = 1,5 · 10^6^ J\
+m = Q / (c · Δt) = 1,5 · 10^6^ / (4 180 · 30) ≈ **12 kg vody za minutu** (asi 12 l)
 
 ## Příklad 3
 
@@ -356,6 +371,13 @@ P = W / t; rotační P = M · ω; elektrický P = U · I · cos φ.
 ::: notes
 Řešení: f = 2 000 / 60 = 33,3 Hz; ω = 2π · f ≈ 209,4 rad/s; P = M · ω = 200 · 209,4 ≈ **41,9 kW**.
 :::
+
+## Příklad 3 – řešení
+
+**Zadání:** Jaký je výkon motoru, jestliže je na hřídeli při n = 2 000 ot./min kroutící moment M = 200 N·m?
+
+f = 2 000 / 60 ≈ 33,3 Hz, ω = 2π · f ≈ 209 rad/s\
+P = M · ω = 200 · 209 ≈ **41,9 kW**
 
 ## Příště
 

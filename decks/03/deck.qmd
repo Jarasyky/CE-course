@@ -261,12 +261,20 @@ dQ = T · dS; teplo je plocha pod křivkou v T-s diagramu.
 
 **Nápověda:** plochy lichoběžníku a kosodélníku rozdělte na obdélníky a trojúhelníky; teploty převeďte na kelviny.
 
-**Výsledek:** η ≈ 0,364
 :::
 ::: {.column}
 ![](img/priklad1.svg)
 :::
 ::::
+
+## Příklad 1 – řešení
+
+**Zadání:** Obecný tepelný cyklus (viz obrázek) pracuje mezi teplotami t~1~ = 450 °C a t~2~ = 100 °C a entropiemi s~1~ = 1,56 kJ·kg^−1^·K^−1^ a s~2~ = 6,85 kJ·kg^−1^·K^−1^. Jaká je účinnost cyklu, jestliže přírůstek entropie vlivem ztrát je Δs = 1,59 kJ·kg^−1^·K^−1^?
+
+T~1~ = 723,15 K, T~2~ = 373,15 K; šířka obdélníků s~2~ − s~1~ − Δs = 3,70 kJ/(kg·K)\
+Q~1~ = Δs · (T~1~ + T~2~) / 2 + T~1~ · 3,70 = 872 + 2 676 ≈ 3 547 kJ/kg\
+|Q~2~| = Δs · (T~1~ + T~2~) / 2 + T~2~ · 3,70 = 872 + 1 381 ≈ 2 252 kJ/kg\
+W = Q~1~ − |Q~2~| ≈ 1 295 kJ/kg; η = W / Q~1~ ≈ **0,365**
 
 ## Příklad 2
 
@@ -275,7 +283,13 @@ dQ = T · dS; teplo je plocha pod křivkou v T-s diagramu.
 **Nápověda:** kalorimetrická rovnice – teplo odevzdané ocelí = teplo přijaté vodou a kalorimetrem:\
 m~o~c~o~(t~o~ − t) = (m~v~c~v~ + C~k~)(t − t~v~)
 
-**Výsledek:** t ≈ 40,5 °C
+
+## Příklad 2 – řešení
+
+**Zadání:** V kalorimetru o tepelné kapacitě 220 J·K^−1^ je 300 ml vody o teplotě 20 °C. Do vody hodíme ocelový předmět o teplotě 470 °C a hmotnosti 150 g. Určete výslednou teplotu soustavy (voda, kalorimetr, ocel) po ustálení. c~vody~ = 4180 J·kg^−1^·K^−1^, c~oceli~ = 469 J·kg^−1^·K^−1^.
+
+m~o~c~o~ = 0,15 · 469 = 70,4 J/K; m~v~c~v~ + C~k~ = 0,3 · 4 180 + 220 = 1 474 J/K\
+t = (70,4 · 470 + 1 474 · 20) / (70,4 + 1 474) ≈ **40,5 °C**
 
 ## Příklad 3
 
@@ -283,7 +297,14 @@ m~o~c~o~(t~o~ − t) = (m~v~c~v~ + C~k~)(t − t~v~)
 
 **Nápověda:** m~Cu~c~Cu~(t~Cu~ − t) = m~v~c~v~(t − t~v~); 5 l vody ≈ 5 kg.
 
-**Výsledek:** Δt ≈ 0,28 °C (příklad ukazuje, jak obtížné je ohřát vodu)
+
+## Příklad 3 – řešení
+
+**Zadání:** Do 5 litrů vody o teplotě 18 °C hodíme 300 g měděný váleček o teplotě 70 °C. O kolik stupňů se voda ohřeje po ustálení teploty? Tepelná výměna nastane jen mezi vodou a válečkem. c~vody~ = 4180 J·kg^−1^·K^−1^, c~mědi~ = 383 J·kg^−1^·K^−1^.
+
+m~Cu~c~Cu~ = 0,3 · 383 = 115 J/K; m~v~c~v~ = 5 · 4 180 = 20 900 J/K\
+t = (115 · 70 + 20 900 · 18) / (115 + 20 900) ≈ 18,28 °C ⇒ **Δt ≈ 0,28 °C**\
+Voda má velkou tepelnou kapacitu – ohřát ji je obtížné.
 
 ## Příklad 4
 
@@ -291,7 +312,14 @@ m~o~c~o~(t~o~ − t) = (m~v~c~v~ + C~k~)(t − t~v~)
 
 **Nápověda:** Q = m·c·Δt; spotřebovaná energie E = Q / η; 1 kWh = 3,6 MJ.
 
-**Výsledek:** cena ≈ 0,52 Kč
+
+## Příklad 4 – řešení
+
+**Zadání:** Kolik bude stát ohřátí 1 litru vody na čaj v rychlovarné konvici z 18 °C na 100 °C? c~vody~ = 4180 J·kg^−1^·K^−1^, příkon konvice 2000 W, účinnost 85 %, cena elektřiny 4,61 Kč/kWh.
+
+Q = m · c · Δt = 1 · 4 180 · 82 = 342 760 J\
+E = Q / η = 342 760 / 0,85 ≈ 403 000 J ≈ 0,112 kWh (konvice běží asi 200 s)\
+cena = 0,112 · 4,61 ≈ **0,52 Kč**
 
 ## Příklad 5
 
@@ -299,7 +327,13 @@ m~o~c~o~(t~o~ − t) = (m~v~c~v~ + C~k~)(t − t~v~)
 
 **Nápověda:** η = 1 − Q~2~ / Q~1~; práce jednoho cyklu W = η·Q~1~.
 
-**Výsledek:** η = 30 %, W~celk~ = 1,5 GJ
+
+## Příklad 5 – řešení
+
+**Zadání:** Plyn v tepelném motoru přijal od ohřívače 0,5 MJ tepla a chladiči odevzdal 350 kJ tepla. a) Jaká je účinnost motoru? b) Jakou celkovou práci motor vykonal při 10 000 cyklech?
+
+a) η = 1 − |Q~2~| / Q~1~ = 1 − 350 / 500 = **30 %**\
+b) W = η · Q~1~ · 10 000 = 0,3 · 0,5 MJ · 10 000 = **1,5 GJ**
 
 ## Příště
 

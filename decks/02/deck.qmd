@@ -61,7 +61,7 @@ Mezi stavové veličiny vnější patří objem, hmotnost, látkové množství,
 Mezi stavové veličiny vnitřní patří tlak, teplota, hustota
 :::
 
-## Termika - dělení
+## Termika – dělení
 
 - **Termometrie** – Zabývá se měřením teploty a používanými měřícími metodami.
 - **Kalorimetrie** – Zabývá se určováním tepelného obsahu (tepla) látek z makroskopického hlediska.
@@ -168,7 +168,7 @@ V diagramu je 1 mol ideálního plynu. Kontrola: 100 · 24,9 / 300 = 160 · 31,2
 
 ## Látkové množství a plynová konstanta
 
-- **Látkové množství** n [mol] – 1 mol obsahuje tolik částic, kolik je atomů ve 12 g izotopu ^12^C
+- **Látkové množství** n [mol] – 1 mol obsahuje přesně N~A~ = 6,022 140 76 · 10^23^ částic (definice od 2019, 1. cv.)
   - Avogadrova konstanta N~A~ = 6,022·10^23^ mol^−1^
   - n = N / N~A~ = m / M~mol~ = V~0~ / V~mol~   (M~mol~ … molární hmotnost [g/mol])
 - **Molární objem** za normálních podmínek (p~0~ = 101 325 Pa, T~0~ = 273,15 K): V~mol~ = 22,414 l/mol
@@ -191,7 +191,7 @@ V diagramu je 1 mol ideálního plynu. Kontrola: 100 · 24,9 / 300 = 160 · 31,2
 
 - Vztah mezi předaným teplem, vykonanou/dodanou prací a vnitřní energií.
 - Dodané teplo Q zvyšuje vnitřní energii plynu (soustavy) o stejnou hodnotu a naopak práce plynu vykonaná W vnitřní energii o stejnou hodnotu snižuje. **1. věta termodynamická tak vlastně představuje zákon zachování energie termodynamické soustavy (plynu)!**
-- **Zobecnění: Termodynamická soustava může konat mechanickou práci pouze přeměnou z jiných forem energie => není možné sestrojit perpetuum mobile 1. druhu, tedy stroj, který by konal práci, aniž by spotřebovával ekvivalentní množství jiné energie !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!**
+- **Zobecnění: Termodynamická soustava může konat mechanickou práci pouze přeměnou z jiných forem energie => není možné sestrojit perpetuum mobile 1. druhu, tedy stroj, který by konal práci, aniž by spotřebovával ekvivalentní množství jiné energie.**
 
 ::: notes
 Již víme, že látka při vyšší teplotě obsahuje částice (atomy, molekuly) pohybující se většími rychlostmi (tj. látka má větší vnitřní energii) než látka o nižší teplotě, v níž se částice pohybují pomaleji, tj. látka má nižší vnitřní energii. Z toho plyne, že dodáme-li/odebereme-li plynu (termodynamické soustavě) určité množství tepla, zvýší/sníží se jeho vnitřní energie o stejnou hodnotu. Z definice práce navíc víme, že s dodáním určitého množství tepla termodynamické soustavě částice plynu narážejí na pohyblivou stěnu nádoby (tj. plyn působí tlakem) a předávají ji část své kinetické energie (plyn koná práci), čímž se částice plynu zpomalují, tj. klesá vnitřní energie plynu o stejnou hodnotu. Naopak při dodávání práce (stlačování plynu) se částice plynu urychlí, tj. zvýší se vnitřní energie plynu o stejnou hodnotu.
@@ -229,13 +229,13 @@ Již víme, že látka při vyšší teplotě obsahuje částice (atomy, molekul
 
 ## Tepelná kapacita
 
-- Tepelná kapacita je množství tepla potřebného k ohřátí 1 kilogramu látky o 1 teplotní stupeň.
-  - Měrná tepelná kapacita jednotkové hmotnosti látky (v SI 1 kg). Bývá označováno malým „c“.
-  - Molární tepelná kapacita jednotkového látkového množství (v SI 1 mol). Označováno velkým „C“.
+- **Tepelná kapacita** C = Q / ΔT [J/K] – teplo potřebné k ohřátí celého tělesa o 1 K.
+  - **Měrná** tepelná kapacita c = C / m [J/(kg·K)] – na 1 kg látky; v kalorimetrické rovnici Q = m · c · ΔT (1. cv.).
+  - **Molární** tepelná kapacita C~m~ = C / n [J/(mol·K)] – na 1 mol.
 - U plynů se rozlišuje tepelná kapacita definovaná při stálém tlaku, která se označuje c~p~ (C~p~) a tepelná kapacita při stálém objemu, která se označuje c~V~ (C~V~).
 
 ::: notes
-Tepelná kapacita (ve starší literatuře též měrné teplo nebo specifické teplo) je množství tepla potřebného k ohřátí 1 kilogramu látky o 1 teplotní stupeň (1 kelvin nebo 1 stupeň Celsia). Měrná tepelná kapacita je mírně teplotně závislá, proto je nutné u přesnějších hodnot uvádět, k jaké teplotě látky se vztahuje.
+Měrná tepelná kapacita (ve starší literatuře též měrné teplo nebo specifické teplo) je množství tepla potřebného k ohřátí 1 kilogramu látky o 1 teplotní stupeň; tepelná kapacita bez přívlastku se vztahuje k celému tělesu (např. kalorimetr ve 3. cvičení, 220 J/K) (1 kelvin nebo 1 stupeň Celsia). Měrná tepelná kapacita je mírně teplotně závislá, proto je nutné u přesnějších hodnot uvádět, k jaké teplotě látky se vztahuje.
 :::
 
 ## Tepelná kapacita – Poissonova konstanta + Mayerův vztah
@@ -273,7 +273,12 @@ c~p~ > c~V~, κ = c~p~ / c~V~ > 1.
 
 **Nápověda:** molární objem V~mol~ = 22,414 l/mol, Avogadrova konstanta N~A~
 
-**Výsledek:** N ≈ 2,7·10^19^ molekul
+
+## Příklad 1 – řešení
+
+**Zadání:** Zjistěte, kolik molekul obsahuje 1 cm^3^ libovolného plynu za normálních podmínek.
+
+N = N~A~ · V / V~mol~ = 6,022 · 10^23^ · 0,001 l / 22,414 l ≈ **2,7 · 10^19^ molekul**
 
 ## Příklad 2
 
@@ -281,7 +286,13 @@ c~p~ > c~V~, κ = c~p~ / c~V~ > 1.
 
 **Nápověda:** M~mol~(H~2~) = 2 g/mol, stavová rovnice p·V = n·R·T, teplotu převést na K
 
-**Výsledek:** p ≈ 30 kPa
+
+## Příklad 2 – řešení
+
+**Zadání:** V nádobě s vnitřním objemem 8,3 m^3^ je vodík H~2~ s hmotností 200 g a teplotou 27 °C. Určete jeho tlak.
+
+n = m / M~mol~ = 200 / 2 = 100 mol; T = 27 + 273,15 = 300,15 K\
+p = n · R · T / V = 100 · 8,314 · 300,15 / 8,3 ≈ **30 kPa**
 
 ## Příklad 3
 
@@ -289,7 +300,13 @@ c~p~ > c~V~, κ = c~p~ / c~V~ > 1.
 
 **Nápověda:** W = p·ΔV, plocha pístu S = ΔV / zdvih, F = p·S
 
-**Výsledek:** W = 27 kJ, F = 90 kN
+
+## Příklad 3 – řešení
+
+**Zadání:** Pára je napuštěna do válce parního stroje při stálém tlaku 3 MPa. Zdvih pístu je 0,3 m a příslušná změna objemu je 9·10^−3^ m^3^. Jakou práci vykoná pára při jednom zdvihu? Jakou tlakovou silou působí pára na píst?
+
+W = p · ΔV = 3 · 10^6^ · 9 · 10^−3^ = **27 kJ**\
+S = ΔV / zdvih = 9 · 10^−3^ / 0,3 = 0,03 m²; F = p · S = 3 · 10^6^ · 0,03 = **90 kN**
 
 ## Opakování – otázky
 

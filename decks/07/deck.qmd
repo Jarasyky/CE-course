@@ -247,14 +247,14 @@ Zasunutím regulačních tyčí se neutrony pohltí a reakce utichá. Neutrony u
 
 ## Rychlokurz jaderné fyziky: zpožděné neutrony
 
-**0,6 %** neutronů je zpožděných – poločas až 55–90 s.
+**0,6 %** neutronů je zpožděných – vznikají z rozpadu štěpných produktů s poločasem až asi 55 s. Díky nim je reaktor řiditelný.
 
-**≈ 6 %** – zbytkový výkon po SCRAMu (Trip) reaktoru.
+**≈ 6 %** – zbytkový výkon hned po SCRAMu: teplo z rozpadu štěpných produktů, ne ze štěpení.
 
 ![](img/zpozdene.png)
 
 ::: notes
-Zbylých 0,6 % neutronů jsou zpožděné neutrony – vznikají z rozpadu štěpných produktů s poločasem až 55–90 s. Díky nim je reaktor řiditelný. Při SCRAMu (Trip, rychlém odstavení) výkon prudce klesne, ale zůstane zbytkový (reziduální) výkon cca 6 % – proto se musí reaktor chladit i po odstavení.
+Zbylých 0,6 % neutronů jsou zpožděné neutrony – vznikají z rozpadu štěpných produktů s poločasem až asi 55 s (brom-87; nejdelší skupina zpožděných neutronů). Díky nim je reaktor řiditelný. Při SCRAMu (Trip, rychlém odstavení) štěpení rychle ustane, ale zůstane zbytkový (reziduální) výkon cca 6 % z radioaktivního rozpadu štěpných produktů – to je jiný jev než zpožděné neutrony – proto se musí reaktor chladit i po odstavení.
 :::
 
 ## Co si zapamatovat

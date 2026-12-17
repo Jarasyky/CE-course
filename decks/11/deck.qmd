@@ -34,7 +34,7 @@ Sestaveno zpět z vydané 11cviceni-CE-Sýkora-2026.pptx (NAS, 9. 12. 2026); na 
 
 **Akumulační** – nádrž, pološpičkové zatížení; další funkce: voda, povodně, rekreace.
 
-**Přečerpávací** – akumulace energie (účinnost cca 75 %), špičky; Dlouhé Stráně.
+**Přečerpávací** – akumulace energie (účinnost cca 75 %), špičky; Dlouhé stráně.
 
 **Vltavská kaskáda** – 9 přehrad, celkem asi 750 MW.
 
@@ -300,13 +300,13 @@ S = 4 · (1 až 1,5) m² = **4–6 m²**\
 V = 50 l/m² · (4 až 6) m² = **200–300 l**
 
 **b) Teplo na ohřev 200 l z 10 °C na 50 °C**\
-Q = m · c · Δt = 200 kg · 4,19 kJ/(kg·K) · 40 K = 33 520 kJ\
-**Q ≈ 33,5 MJ ≈ 9,3 kWh**
+Q = m · c · Δt = 200 kg · 4,18 kJ/(kg·K) · 40 K = 33 440 kJ\
+**Q ≈ 33,4 MJ ≈ 9,3 kWh**
 
 **Kontrola:** kolik by stál ohřev elektřinou? → 9,3 kWh × cena za kWh.
 
 ::: notes
-Hustota vody \~1 kg/l, takže 200 l ≈ 200 kg. 1 kWh = 3,6 MJ → 33,5 / 3,6 ≈ 9,3 kWh.
+Hustota vody \~1 kg/l, takže 200 l ≈ 200 kg. 1 kWh = 3,6 MJ → 33,4 / 3,6 ≈ 9,3 kWh.
 
 Pokud v zásobníku sdílí teplo více zdrojů (kotel, tepelné čerpadlo), musí se při dimenzování zohlednit také výkon a způsob provozu druhého zdroje.
 
@@ -359,8 +359,7 @@ Ohřev vody – přebytek ohřeje bojler topnou spirálou.
 :::
 ::: {.column}
 **Síť**\
-Net-metering – obousměrný elektroměr; platí se rozdíl mezi spotřebou a výrobou.\
-Prodej přebytků, sdílení elektřiny.
+Prodej přebytků obchodníkovi; sdílení elektřiny (od 2024); virtuální baterie jako služba obchodníka. Net-metering v ČR zaveden není.
 
 **Navázání na 9. cvičení**\
 Prosumer, flexibilita, záporné ceny: přesunout spotřebu (pračka, ohřev, nabíjení auta) do poledne.
