@@ -342,6 +342,8 @@ Licence je nutná při podnikání, další výrobně ve stejném odběrném mí
 **Nová zelená úsporám 2026** – FVE s akumulací: bezúročný úvěr až **400 000 Kč**.\
 **NZÚ Light** – zranitelné domácnosti: dotace až **120 000 Kč** na FV systém ≥ 3 kWp s ohřevem vody.
 
+*Zdroj: ERÚ (Lex OZE III, od srpna 2025); novazelenausporam.cz, pravidla 2026 – každý rok ověřit.*
+
 ::: notes
 Údaje podle podkladu (pravidla pro rok 2026). Podstatné je pochopit logiku: malá domácí výrobna pro vlastní potřebu je administrativně jednoduchá, podnikání s elektřinou podléhá licenci. Podpora se dnes zaměřuje na FVE s akumulací (baterie, ohřev vody) – tedy na vlastní spotřebu, ne na prodej do sítě. Srovnej s rokem 2010, kdy se podporoval hlavně prodej (výkupní ceny) – viz snímek o životnosti panelů.
 :::

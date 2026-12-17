@@ -731,21 +731,21 @@ Vyšší napěťová hladina může nabídnout výhodnější distribuci, ale p�
 Vedle energie záleží na souběhu odběrů. Dva stroje o příkonu 100 kW pracující každý hodinu spotřebují celkem 200 kWh. Při současném chodu požadují 200 kW, při postupném jen 100 kW. Spotřeba energie je stejná, zatížení přípojky jiné.
 :::
 
-## Rezervovaný příkon a kapacita
+## Rezervovaný příkon a maximum
 
-**Příklad: příkon 800 kW, kapacita 500 kW** – při menší výrobě podnik platí kapacitu 500 kW. Čtvrthodinový odběr 550 kW překročí kapacitu o 50 kW, ale nepřekročí rezervovaný příkon.
+**Příklad: rezervovaný příkon 800 kW, nejvyšší čtvrthodinový odběr v měsíci 550 kW** – platí se za příkon 800 kW a za naměřené maximum 550 kW. Snížit maximum řízením souběhu strojů se vyplatí každý měsíc. *Zdroj: ERÚ, tarifní struktura VN a VVN od 2027.*
 
-| Rezervovaný příkon | Rezervovaná kapacita – VN / VVN do konce 2026 |
+| Rezervovaný příkon | Maximální odebraný výkon – VN / VVN od 2027 |
 |---|---|
-| Dlouhodobě smluvně zajištěný rozsah odběru ve smlouvě o připojení. | Rozsah maximálního čtvrthodinového odběru sjednaný a placený pro dané období. |
-| NN: hlavní jistič, např. 3 × 63 A. VN / VVN: např. 800 kW. | Roční, měsíční nebo kombinace. Součet nesmí překročit rezervovaný příkon. |
+| Dlouhodobě smluvně zajištěný rozsah odběru ve smlouvě o připojení. | Nejvyšší čtvrthodinový průměr v měsíci, naměřený a placený. |
+| NN: hlavní jistič, např. 3 × 63 A. VN / VVN: např. 800 kW. | Nic se předem nesjednává; nahradil rezervovanou kapacitu. |
 
 ::: notes
 Rezervovaný příkon stanovuje dlouhodobě smluvně zajištěný rozsah odběru. Na NN jej vyjadřuje hlavní jistič, například 3 × 63 A; na VN a VVN jde o hodnotu v kW nebo MW. Podle jističe a sazby se na NN odvíjí stálá měsíční distribuční platba.
 
-Na VN a VVN se do konce roku 2026 vedle příkonu sjednává rezervovaná kapacita pro příslušné období. Podnik si tak zachová dlouhodobou možnost odběru, ale placenou kapacitu přizpůsobí aktuální výrobě. Roční kapacita má nižší jednotkovou cenu a menší pružnost; měsíční může pokrýt sezonní zvýšení.
+Do konce roku 2026 se na VN a VVN navíc sjednávala rezervovaná kapacita (roční nebo měsíční) a platilo se za její překročení. Od 1. 1. 2027 ERÚ kapacitu zrušil: platí se cena za rezervovaný příkon a cena za maximální odebraný výkon, tedy nejvyšší čtvrthodinový průměr v měsíci. Platbu za příkon nově hradí i výrobci, kteří byli dosud osvobozeni. NN se změna netýká.
 
-Při příkonu 800 kW a kapacitě 500 kW překročí čtvrthodinový průměr 550 kW kapacitu o 50 kW, příkon však nepřekročí. Příliš vysokou kapacitu platíme zbytečně, za překročení nízké vzniká další platba. Součet roční a měsíční kapacity nesmí překročit příkon.
+Příliš vysoký rezervovaný příkon se platí zbytečně – ERÚ vyzýval podniky, aby ho do konce 2026 upravily podle skutečné potřeby.
 :::
 
 ## Maximální čtvrthodinový průměr
@@ -758,7 +758,7 @@ Při příkonu 800 kW a kapacitě 500 kW překročí čtvrthodinový průměr 55
 
 Měsíční maximum je nejvyšší z těchto průměrů. Krátká okamžitá špička není totéž co čtvrthodinové maximum.
 
-**Od 1. 1. 2027 na VN/VVN: rezervovaný příkon a naměřené maximum místo rezervované kapacity.**
+**Na VN a VVN se od 2027 platí za toto měsíční maximum (předchozí snímek).**
 :::
 ::: {.column}
 | Průběh během čtvrthodiny | Odebraná energie |
@@ -773,7 +773,7 @@ Měsíční maximum je nejvyšší z těchto průměrů. Krátká okamžitá šp
 
 V příkladu podnik odebírá pět minut 600 kW a dalších deset minut 300 kW. První část představuje 50 kWh a druhá také 50 kWh. Celkových 100 kWh vydělíme 0,25 hodiny a dostaneme průměr 400 kW. Maximem za měsíc je nejvyšší z takto stanovených čtvrthodinových průměrů.
 
-Řízením souběhu strojů lze toto maximum omezit, i když se celková energie nezmění. Od 1. ledna 2027 mají na VN a VVN platby podle rezervovaného příkonu a naměřeného čtvrthodinového maxima nahradit roční a měsíční rezervovanou kapacitu.
+Řízením souběhu strojů lze toto maximum omezit, i když se celková energie nezmění. Od 1. ledna 2027 se na VN a VVN za toto maximum přímo platí, místo dřívější rezervované kapacity.
 :::
 
 ## Účiník a kompenzace
@@ -917,7 +917,7 @@ Propojení měření a řízení umožňuje také flexibilitu: například odlo�
 - Zemní plyn: přepočet spotřeby z m³ na MWh.
 - Chlazení: princip a ukazatel EER.
 - Stlačený vzduch: tlak, průtok (FAD), vlhkost, kvalita a úprava.
-- Elektřina: rezervovaný příkon, rezervovaná kapacita, čtvrthodinové maximum.
+- Elektřina: rezervovaný příkon a měsíční čtvrthodinové maximum.
 - Energetický management: PDCA, EnPI, EnB a vyhodnocování úspor.
 
 ::: notes

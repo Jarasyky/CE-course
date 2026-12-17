@@ -2,6 +2,8 @@
 
 1. A27 (cv10): new years from Eurostat into cz-vodni.csv; redraws the figure and rebuilds the deck.
 2. A24, A25 (cv9): looks for better example days in the last 365 days and only prints them.
+3. Every link in the decks: prints the ones that no longer answer.
+The rest of the yearly check is by hand, from YEARLY.md.
 """
 import csv
 import re
@@ -69,5 +71,27 @@ def examples():
     print("  To use other days: change CZ_DAYS or DE_DAY in figures/fetch.py, then\n    python3 figures/fetch.py 9 && make figures N=9 && make N=9\n  and rewrite the notes of the slide.")
 
 
-hydro(); examples()
+def links():
+    """Asks every URL in the decks for its headers; prints those that fail. A site that refuses robots shows up too: open it by hand."""
+    import urllib.request
+    found = {}
+    for qmd in sorted((HERE.parent / "decks").glob("*/deck.qmd")):
+        for url in re.findall(r"https?://[^\s)>\]]+", qmd.read_text()):
+            found.setdefault(url.rstrip(".,"), qmd.parent.name)
+    print(f"\n=== links: {len(found)} in the decks ===")
+    bad = 0
+    for url, deck in found.items():
+        try:
+            req = urllib.request.Request(url, method="HEAD", headers={"User-Agent": "Mozilla/5.0 (link check)"})
+            urllib.request.urlopen(req, timeout=15)
+        except Exception as e:
+            code = getattr(e, "code", None)
+            if code in (403, 405, 429):                     # refuses HEAD or robots, not necessarily dead
+                continue
+            bad += 1; print(f"  cv{int(deck)}: {url}  ({code or type(e).__name__})")
+    print("  all answer" if not bad else "  Open these by hand and replace the dead ones.")
+
+
+hydro(); examples(); links()
+print("\nThen go through YEARLY.md.")
 print("\nNew deck: _output/decks/10. Nothing is committed; git diff shows what changed.")

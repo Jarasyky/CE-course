@@ -26,7 +26,7 @@ Source materials (college decks, Richter's podklady) stay on the NAS in `~/nas/0
 Needs `quarto` (pinned in `mise.toml`: `mise install`) and LibreOffice (`soffice`, for the PDF) and `rsvg-convert`.
 
     make N=9           # -> _output/decks/09/9cviceni-CE-Sýkora-2026.{pptx,pdf}
-    make update       # once a year: new data for the figures, see figures/update.py
+    make update       # once a year: new data for the figures and a link check; then go through YEARLY.md
     make figures N=2   # redraw deck 2's generated figures (needs uv)
     make publish N=9   # copy both to ~/nas/02_Projects/12_PhD/Teaching/CE/9/
 

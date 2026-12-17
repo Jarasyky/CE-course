@@ -308,18 +308,18 @@ Voda má velkou tepelnou kapacitu – ohřát ji je obtížné.
 
 ## Příklad 4
 
-**Zadání:** Kolik bude stát ohřátí 1 litru vody na čaj v rychlovarné konvici z 18 °C na 100 °C? c~vody~ = 4180 J·kg^−1^·K^−1^, příkon konvice 2000 W, účinnost 85 %, cena elektřiny 4,61 Kč/kWh.
+**Zadání:** Kolik bude stát ohřátí 1 litru vody na čaj v rychlovarné konvici z 18 °C na 100 °C? c~vody~ = 4180 J·kg^−1^·K^−1^, příkon konvice 2000 W, účinnost 85 %, cena elektřiny 7 Kč/kWh (průměr pro domácnosti s distribucí a DPH, Eurostat, 1. pololetí 2026).
 
 **Nápověda:** Q = m·c·Δt; spotřebovaná energie E = Q / η; 1 kWh = 3,6 MJ.
 
 
 ## Příklad 4 – řešení
 
-**Zadání:** Kolik bude stát ohřátí 1 litru vody na čaj v rychlovarné konvici z 18 °C na 100 °C? c~vody~ = 4180 J·kg^−1^·K^−1^, příkon konvice 2000 W, účinnost 85 %, cena elektřiny 4,61 Kč/kWh.
+**Zadání:** Kolik bude stát ohřátí 1 litru vody na čaj v rychlovarné konvici z 18 °C na 100 °C? c~vody~ = 4180 J·kg^−1^·K^−1^, příkon konvice 2000 W, účinnost 85 %, cena elektřiny 7 Kč/kWh (průměr pro domácnosti s distribucí a DPH, Eurostat, 1. pololetí 2026).
 
 Q = m · c · Δt = 1 · 4 180 · 82 = 342 760 J\
 E = Q / η = 342 760 / 0,85 ≈ 403 000 J ≈ 0,112 kWh (konvice běží asi 200 s)\
-cena = 0,112 · 4,61 ≈ **0,52 Kč**
+cena = 0,112 · 7 ≈ **0,78 Kč**
 
 ## Příklad 5
 

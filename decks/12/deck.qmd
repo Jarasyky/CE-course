@@ -339,16 +339,15 @@ Proč transformovat: při nízkém napětí je proud velký a ztráty rostou s d
 
 ## Vývoj velikosti větrných elektráren
 
-**90. léta:** do 100 kW, rotor 20–30 m. **Dnes na pevnině:** běžně 2 MW a více, rotor 90 m a více.
-
-**Na moři (offshore):** kolem 10 MW a více. Větší rotor = větší A, vyšší stožár = větší v.
+**1985:** 55 kW, rotor 15 m → **dnes na pevnině** 4–7 MW, rotor 150–170 m, **na moři** až 15 MW.\
+Větší rotor = větší A, vyšší stožár = větší v. *Zdroj: údaje výrobců (Vestas, Enercon).*
 
 ![](img/vyvoj-velikosti.svg)
 
 ::: notes
 Vysvětlení je ve vzorci P = ½ · ρ · Cp · A · v³. Větší rotor zachytí víc energie (plocha roste s D²) a vyšší stožár dosáhne do silnějšího a klidnějšího větru, který méně ovlivňují překážky v terénu.
 
-Údaje v podkladech (2 MW na pevnině, 10 MW na moři, 20 MW ve vývoji) jsou spíš konzervativní, dnešní nové stroje bývají větší.
+Údaje odpovídají obrázku: V15 (1985), V90 v Krásné u Aše (2009, nejčastější typ v ČR), V150 4,2 MW (2019), na moři V236 15 MW (prototyp 2022). V Číně se na moři zkoušejí stroje kolem 20 MW.
 :::
 
 ## Proč stavět vysoko
@@ -447,7 +446,8 @@ Vlevo větrná mapa Ústavu fyziky atmosféry AV ČR, vpravo mapa elektráren. O
 
 ## Potenciál a omezení v ČR
 
-**Dnes:** asi 380 MW instalovaného výkonu, podíl na výrobě elektřiny kolem **1 %**.
+**Konec 2025:** 378 MW instalovaného výkonu, výroba 666 GWh, tedy asi **0,9 %** výroby elektřiny (76,4 TWh).\
+*Zdroj: ČSVE; ERÚ, Roční zpráva o provozu ES ČR 2025.*
 
 **Co rozvoj omezuje**
 
@@ -476,7 +476,7 @@ Podklady říkají, že významný rozmach se v ČR čekat nedá. Je to jeden z 
 | Financování, objednání elektráren | 6 měsíců |
 | Stavba (montáž jednoho stroje 3–5 dní) | 3 měsíce |
 | Zkušební provoz a kolaudace | 8 měsíců |
-| **Provoz** | **20 let** |
+| **Provoz** | **20–30 let** |
 
 ::: notes
 Zjednodušeno podle schématu v podkladech. Příprava do stavebního povolení trvá 3–5 let, někdy i déle; samotná montáž jedné elektrárny jen 3–5 dní podle počasí. Součet do zahájení provozu je 56 měsíců, tedy asi 4 a půl roku. Nejdelší částí je posouzení vlivu na životní prostředí (EIA). Při výběru lokality investor zjišťuje, zda dost fouká, zda místo není chráněné a zda je kam elektrárnu připojit; ideálně aspoň rok měří vítr. Klíčovým partnerem je obec, která rozhoduje o využití svého území.

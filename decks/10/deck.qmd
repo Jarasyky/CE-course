@@ -66,7 +66,8 @@ Stejný výkon dá velký průtok při malém spádu i malý průtok při velké
 
 ## Vodní elektrárny v ČR
 
-Přibližně **3 %** výroby elektřiny (2018). Velké elektrárny (nad 10 MW): 11 zdrojů, 1 918 MW. Malé vodní elektrárny (MVE, do 10 MW): asi 1 600 zdrojů, 340 MW.
+**3,5 %** výroby elektřiny v roce 2025, z toho přečerpávací 1,4 % (suchý rok: klasické vodní o 40 % méně než 2024). Velké elektrárny (nad 10 MW): 11 zdrojů, 1 918 MW. Malé vodní elektrárny (MVE, do 10 MW): asi 1 600 zdrojů, 348 MW.\
+*Zdroj: Eurostat nrg_bal_peh; ERÚ, Roční zpráva o provozu ES ČR 2024 a 2025.*
 
 | Elektrárna | Typ | Výkon [MW] | Spuštění | Řeka |
 |---|---|---|---|---|
@@ -110,6 +111,7 @@ Data: Eurostat, tabulky nrg_bal_peh (výroba) a nrg_inf_epc (výkon), staženo 1
 | 1990 | 900 | 65 | 170 000 |
 | 1995 | 1 200 | 200 | 500 000 |
 | 2001 | 1 380 | 275 | 710 000 |
+| 2024 | 1 614 | 348 | – |
 
 ::: notes
 Malé vodní elektrárny dřív zásobovaly obce, podniky i jednotlivce. V 50. až 70. letech jich většina skončila z politických a hospodářských důvodů: v roce 1953 jich bylo 4 392, v roce 1966 už jen 450 a na konci 70. let 109. Často se rušily jen administrativně a objekty pak chátraly.
